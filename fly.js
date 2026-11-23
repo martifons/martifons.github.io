@@ -85,6 +85,7 @@
   //   float — sube despacio y el viento la empuja a la derecha meciéndola de lado, como un globo aerostático al amanecer
   //   chain — una espiral d'Arquímedes cap a dins, com la cadena de dòmino del reel101: cada parada una mica més a prop del centre i més avall
   //   snake — baixa fent una serp, com les boles del reel102 vistes des de dalt: cada parada desfasada de l anterior
+  //   chimney — una ona quadrada, com un trineu de teulada en teulada: avança per la teulada, baixa per la xemeneia, avança i torna a pujar
   //   quad — salta por las cuatro esquinas de un cuadrado (los cuatro mundos) y cada vuelta baja y se aleja, como cortes secos entre mundos
   //   orbit — un anillo: se aleja dando la vuelta y vuelve al punto de partida, como quien rodea un coche
   const modo = document.documentElement.dataset.fly || "drift";
@@ -233,6 +234,8 @@
   // y las cúspides en él; devuelve también el ángulo
   // quad: las cuatro esquinas de un cuadrado de lado "lado"; cada vuelta de cuatro baja "baja" px y avanza a la derecha
   const esquina = (k, lado, baja) => { const j = Math.floor(k / 4), c = [[0, 0], [1, 0], [1, 1], [0, 1]][k % 4]; return [c[0] * lado + j * lado * .35, c[1] * lado * .78 + j * baja, [-3, 3, -2, 2][k % 4]]; };
+  // chimney: de cada quatre passos, teulada, baixar, terra i pujar
+  const xemeneia = (k, px, py) => { const j = Math.floor(k / 4), c = [[0, 0], [1, 0], [1, 1], [2, 1]][k % 4]; return [(j * 2 + c[0]) * px, c[1] * py, [0, -2, 2, 0][k % 4]]; };
   // chain: espiral d'Arquímedes que es tanca; "R" el radi de la primera, "tanca" el que perd per parada, "pas" l'angle per parada
   const cadena = (k, R, tanca, pas, baixa) => { const a = k * pas, r = Math.max(R * .25, R - k * tanca); return [r * Math.sin(a), k * baixa, r * Math.cos(a) - R, Math.sin(a) * 4]; };
   const rueda = (k, R, paso) => { const a = k * paso; return [R * (a - Math.sin(a)), -R * (1 - Math.cos(a)), a]; };
@@ -312,6 +315,8 @@
     ? ((v) => [v[0], v[1], v[2] - si * 200])(cadena(si, 2600, 200, 1.05, 260))
     : modo === "snake"
     ? [Math.sin(si * 1.15) * 900, si * 1100, -si * 240]
+    : modo === "chimney"
+    ? ((v) => [v[0], v[1], -si * 200])(xemeneia(si, 1450, 1150))
     : modo === "quad"
     ? ((v) => [v[0], v[1], -si * 240])(esquina(si, 1500, 2300))
     : modo === "float"
@@ -395,6 +400,8 @@
     ? ((v) => [v[0], v[1], v[2] - g * 120, v[3]])(cadena(g, 1500, 70, 1.1, 300))
     : modo === "snake"
     ? [Math.sin(g * 1.15) * 380, g * 820, -g * 200, Math.cos(g * 1.15) * 5]
+    : modo === "chimney"
+    ? ((v) => [v[0], v[1], -g * 140, v[2]])(xemeneia(g, 760, 980))
     : modo === "quad"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(esquina(g, 780, 1500))
     : modo === "float"

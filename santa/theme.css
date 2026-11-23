@@ -1,0 +1,114 @@
+/* SANTA (reel104) — la paret de fitxes de la comissaria: línies d'alçada amb el número, llums de patrulla vermells i blaus
+   que l'escombren, i petjades de sutge que pugen cap a la reixeta a mesura que s'avança. Tocar la paret fa una foto de
+   fitxa. Cada prompt va tapat amb una multa taronja que es dona al ren: es llisca cap a la seva boca i se la menja. */
+
+.reel-santa body { background: #14181B; }
+.reel-santa body::before { background: none; }
+
+#wall { position: fixed; inset: 0; z-index: 1; overflow: hidden; background: linear-gradient(180deg, #39434A 0%, #2A3238 45%, #171B1F 100%); }
+#wall .lines { position: absolute; inset: 24px 0 0; }
+#wall .ln { position: absolute; left: 0; right: 0; border-top: 2px solid rgba(243, 238, 235, .1); font: 800 13px/1 var(--mono); color: rgba(243, 238, 235, .28); }
+#wall .ln.half { border-top-width: 1px; border-top-color: rgba(243, 238, 235, .05); }
+#wall .ln b { position: absolute; left: 10px; top: 6px; }
+#wall .ln b + b { left: auto; right: 10px; }
+#wall .beam { position: absolute; inset: -20%; opacity: .8; mix-blend-mode: screen; pointer-events: none; }
+#wall .beam.r { background: radial-gradient(38% 60% at 15% 40%, rgba(255, 42, 31, .34), transparent 70%); animation: patrulla 2.6s ease-in-out infinite alternate; }
+#wall .beam.b { background: radial-gradient(38% 60% at 85% 40%, rgba(50, 110, 255, .34), transparent 70%); animation: patrulla 2.6s ease-in-out -1.3s infinite alternate-reverse; }
+@keyframes patrulla { from { transform: translateX(-12%); opacity: .25; } to { transform: translateX(12%); opacity: .95; } }
+#wall .vent { position: absolute; top: 74px; left: 50%; width: 92px; height: 34px; margin-left: -46px; background: #050505; border: 3px solid #59646B; box-shadow: 0 10px 34px 6px rgba(0, 0, 0, .55); }
+#wall .vent i { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, #8A979E 0 3px, #2A3136 3px 7px); transform-origin: 100% 0; transition: transform .7s cubic-bezier(.5, 1.6, .6, 1); }
+#wall.out .vent i { transform: rotate(68deg); }
+#wall .boot { position: absolute; width: 22px; height: 46px; margin: -23px 0 0 -11px; opacity: 0; transform: rotate(var(--g, 0deg)) scale(1.35); transition: opacity .35s, transform .35s; }
+#wall .boot::before, #wall .boot::after { content: ""; position: absolute; left: 0; width: 100%; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .78) 0 4px, rgba(0, 0, 0, .34) 4px 6px); }
+#wall .boot::before { top: 0; height: 28px; border-radius: 50% 50% 34% 34%; }
+#wall .boot::after { bottom: 0; left: 3px; width: 16px; height: 13px; border-radius: 30% 30% 50% 50%; }
+#wall .boot.on { opacity: .85; transform: rotate(var(--g, 0deg)) scale(1); }
+
+/* fotos de fitxa */
+#wall .mug { position: absolute; width: 124px; margin: -70px 0 0 -62px; padding: 7px 7px 9px; background: #F3EEEB; color: #14181B; box-shadow: 0 14px 34px rgba(0, 0, 0, .5); transform: rotate(var(--g)); animation: revela .9s ease-out both; }
+#wall .mug img { width: 110px; height: 110px; object-fit: cover; }
+#wall .mug span { display: block; margin-top: 6px; font: 800 10px/1.25 var(--mono); letter-spacing: .02em; }
+@keyframes revela { from { opacity: 0; filter: brightness(2.4) saturate(0); } 30% { opacity: 1; } to { filter: none; } }
+#flash { position: fixed; inset: 0; z-index: 70; background: #fff; opacity: 0; pointer-events: none; }
+#flash.on { animation: flaix .42s ease-out; }
+@keyframes flaix { from { opacity: .82; } to { opacity: 0; } }
+
+.reel-santa .slab { background: rgba(14, 16, 18, .93); border-color: rgba(243, 238, 235, .13); }
+.reel-santa .slab.hero { border-color: rgba(255, 42, 31, .6); }
+.reel-santa .num { background: #FF7A1A; box-shadow: none; color: #14100C; }
+
+/* el vídeo és apaïsat: la targeta del vídeo va ampla i les tires de plans, a tot l'ample */
+.reel-santa .slab.narrow { width: 520px; }
+.reel-santa.fly .slab.narrow { width: min(520px, calc((min(68vh, 660px) - 74px) * var(--arn) + 32px)); }
+.reel-santa .step-img { margin: 16px 0 0; }
+.reel-santa .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+
+/* ---------- la multa i el ren ---------- */
+.fbox { position: relative; overflow: hidden; border-radius: 12px; }
+.fbox .code { height: calc(min(68vh, 660px) - 164px); }
+.fbox .tapa { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 12px; background: linear-gradient(180deg, #243038, #E7ECEF 300%); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; transition: opacity .35s; }
+.fbox .tapa:active { cursor: grabbing; }
+.fbox.open .tapa { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.fbox .ren { position: absolute; right: 0; top: 50%; width: 190px; height: 190px; margin-top: -95px; background: url(deer.jpg) center/cover; border-radius: 95px 12px 12px 95px; box-shadow: 0 0 0 3px #14181B, -10px 0 30px rgba(0, 0, 0, .35); }
+.fbox .ren.chew { animation: mastega .26s ease-in-out 2; }
+@keyframes mastega { 50% { transform: translate(-5px, 4px) rotate(-2.5deg); } }
+/* el paper acaba allà on el tall diu: --menjat és quant se n'ha menjat, i la vora va a mossegades */
+.fbox .multa { position: absolute; left: 14px; top: 50%; width: calc(100% - 150px); height: 236px; transform: translate(var(--x, 0px), -50%) rotate(-1deg); padding: 16px 18px; background: #FF8A1F; color: #1B0F04; box-shadow: 0 12px 24px rgba(0, 0, 0, .35); overflow: hidden; will-change: transform; }
+.fbox .multa h4 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #1B0F04; font: 800 15px/1.1 var(--mono); letter-spacing: .04em; white-space: nowrap; }
+.fbox .multa dl { margin: 0; font: 700 12.5px/1.35 var(--mono); }
+.fbox .multa dt { font-weight: 600; font-size: 10.5px; opacity: .75; }
+.fbox .multa dd { margin: 0 0 7px; }
+.fbox .finestra { position: absolute; left: 0; top: 0; bottom: 0; right: 148px; overflow: hidden; }
+.fbox .finestra .multa { width: calc(100% - 4px); }
+.fbox.menja .finestra { -webkit-mask: radial-gradient(circle 17px at 100% 50%, transparent 96%, #000) 0 4px / 100% 30px; mask: radial-gradient(circle 17px at 100% 50%, transparent 96%, #000) 0 4px / 100% 30px; }
+.fbox .dona { position: absolute; left: 14px; bottom: 14px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: #14181B; color: #F3EEEB; font: 800 14px/1 var(--body); cursor: pointer; }
+.fbox .diu { position: absolute; left: 14px; top: 16px; color: #F3EEEB; font: 700 12.5px/1.35 var(--mono); max-width: 70%; }
+.fbox .miga { position: absolute; width: 8px; height: 8px; background: #FF8A1F; pointer-events: none; animation: cau .7s ease-in forwards; }
+@keyframes cau { to { transform: translate(var(--dx), 130px) rotate(260deg); opacity: 0; } }
+
+.reel-santa .slab.rule { border-top: 4px solid #FF7A1A; cursor: pointer; overflow: hidden; }
+.reel-santa .slab.rule .segell { display: inline-block; margin-top: 8px; padding: 8px 12px; border: 3px solid #FF2A1F; color: #FF2A1F; font: 800 15px/1 var(--mono); letter-spacing: .08em; transform: rotate(-5deg) scale(1.5); opacity: 0; transition: transform .16s ease-in, opacity .1s; }
+.reel-santa .slab.rule.vist .segell { transform: rotate(-5deg) scale(1); opacity: 1; }
+.reel-santa .fulla { margin: 4px 0 16px; padding: 14px 16px; background: #F3EEEB; color: #14181B; font: 600 13px/1.6 var(--mono); }
+.reel-santa .fulla div { display: flex; justify-content: space-between; gap: 12px; }
+.reel-santa .fulla .h { font-weight: 800; color: #C4190F; }
+.reel-santa .fulla .tot { margin-top: 8px; padding-top: 8px; border-top: 2px dashed #A8A09A; font-weight: 800; }
+
+@media (max-width: 760px) {
+  .reel-santa.fly .slab.narrow { width: min(88vw, 420px); }
+  .fbox .code { height: calc(100svh - 386px); }
+  .fbox .ren { width: 132px; height: 132px; margin-top: -66px; border-radius: 66px 10px 10px 66px; }
+  .fbox .finestra { right: 104px; }
+  .fbox .multa { padding: 12px; height: 220px; }
+  .fbox .multa h4 { font-size: 12.5px; }
+  .fbox .multa dl { font-size: 11.5px; }
+  #wall .mug { width: 96px; margin: -56px 0 0 -48px; } #wall .mug img { width: 82px; height: 82px; } #wall .mug span { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wall .beam, #wall .mug, #flash.on, .fbox .ren.chew, .fbox .miga { animation: none; }
+  #wall .vent i, #wall .boot, .reel-santa .slab.rule .segell { transition: none; }
+}
+
+/* targetes de text una mica més justes perquè la tira de plans hi càpiga sense desplaçar */
+@media (max-width: 760px), (max-height: 900px) {
+  .reel-santa .watch { margin-top: 12px; padding-top: 10px; }
+  .reel-santa .watch .k { margin-bottom: 6px; }
+  .reel-santa .beats { margin-top: 8px; }
+  .reel-santa .num { margin-bottom: 10px; }
+  .reel-santa .step-img { margin-top: 10px; }
+  .reel-santa .slab p { font-size: 15px; line-height: 1.45; }
+  .reel-santa h2.big { margin-bottom: 10px; }
+}
+@media (min-width: 761px) {
+  .reel-santa .slab:not(.wide):not(.rule) { padding-top: 20px; padding-bottom: 20px; }
+  .reel-santa .step-img { margin-top: 12px; }
+}
+@media (min-width: 761px) and (max-height: 900px) {
+  .reel-santa h2.big { font-size: 34px; }
+  .reel-santa .slab p { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+  .reel-santa .beats li { padding-top: 2px; padding-bottom: 2px; }
+  .reel-santa .beats li::before { top: 8px; }
+  .reel-santa .tags { margin-top: 10px; }
+  .reel-santa .fulla { margin-bottom: 10px; padding: 10px 14px; }
+}
