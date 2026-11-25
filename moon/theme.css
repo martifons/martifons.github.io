@@ -1,0 +1,56 @@
+/* MOON — una finestra oberta de nit amb la lluna plena i, a baix, un lavabo amb el seu reflex. En avançar, l'aigua gira i
+   baixa, i la finestra i la lluna s'apaguen al mateix ritme. Tocar el cel apaga una estrella. Cada prompt és sota l'aigua:
+   s'ha de remenar en cercles fins que se'n va pel desguàs. En copiar, baixa una cadeneta, s'estira i el botó s'apaga i
+   s'encén. Cada regla surt d'un eclipsi. */
+
+.reel-moon body { background: #0A1018; }
+.reel-moon body::before { background: none; }
+#night { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-moon .slab { background: rgba(9, 12, 20, .9); border-color: rgba(200, 216, 245, .16); }
+.reel-moon .slab.hero { background: rgba(9, 12, 20, .92); }
+
+.reel-moon .slab.wide .k { margin-bottom: 7px; }
+.reel-moon .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, sota l'aigua ---------- */
+.bowl { position: relative; border-radius: 14px; overflow: hidden; --m: 0; }
+.bowl.on .code { overflow: hidden; user-select: none; -webkit-user-select: none; pointer-events: none; filter: blur(calc(4px * (1 - var(--m)))); opacity: calc(.4 + .5 * var(--m)); }
+.basin {
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  transition: opacity .6s .2s;
+}
+.basin:active { cursor: grabbing; }
+.basin canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bowl.off .basin { opacity: 0; pointer-events: none; }
+.basin .count, .basin .cue { position: absolute; left: 0; right: 0; margin: 0; text-align: center; pointer-events: none; font-family: var(--mono); text-transform: uppercase; text-shadow: 0 1px 4px rgba(4, 8, 18, .9); }
+.basin .count { top: 12px; font-weight: 800; font-size: 11px; line-height: 1; letter-spacing: .2em; color: #F3EEEB; }
+.basin .count b { color: #FFE9B0; }
+.basin .cue { top: 31px; font-weight: 700; font-size: 10px; line-height: 1.3; letter-spacing: .14em; color: #D5DDEC; }
+.basin .meter { position: absolute; left: 14%; right: 14%; bottom: 12px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .2); pointer-events: none; }
+.basin .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: #F3EEEB; }
+
+/* ---------- en copiar: la cadeneta i el llum ---------- */
+.beads {
+  position: fixed; z-index: 46; width: 14px; height: 96px; margin-left: -7px; pointer-events: none;
+  background: radial-gradient(circle, #E9CF94 2.6px, rgba(90, 64, 20, .9) 3.2px, transparent 3.8px) 50% 0 / 14px 8px repeat-y;
+  animation: estira 1.15s ease-in-out forwards;
+}
+.beads::after { content: ""; position: absolute; left: 1px; bottom: -11px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF1CC, #C79A46 60%, #6E4F18); }
+@keyframes estira { 0% { transform: translateY(-70px); opacity: 0; } 28% { transform: translateY(0); opacity: 1; } 42% { transform: translateY(0); } 52% { transform: translateY(20px); } 62% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-80px); opacity: 0; } }
+.cp.lampoff { filter: brightness(.22); box-shadow: none; transition: filter .04s; }
+.cp { transition: filter .16s; }
+
+/* ---------- regles: cada una surt d'un eclipsi ---------- */
+.reel-moon .slab.rule { cursor: pointer; }
+.shade { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.shade::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
+  background: #05080F; box-shadow: 0 0 26px 5px rgba(255, 238, 196, .75), 0 0 70px 14px rgba(160, 190, 255, .3);
+  transform: translateX(130%); transition: transform 1.5s cubic-bezier(.45, 0, .25, 1);
+}
+.fosca .shade::after { transform: none; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .basin, .shade::after, .cp { transition: none; }
+  .beads { display: none; }
+}

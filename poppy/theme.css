@@ -1,0 +1,59 @@
+/* POPPY — un tronc amb molsa en un bosc gelat a trenc d'alba: mig a l'ombra amb gebre, mig al sol. La ratlla de sol avança
+   amb la pàgina i una figureta de gel camina cap a ella, s'agenolla i es fon; al final només queda la rosella. Tocar la molsa
+   hi deixa entrar un raig de sol. Cada prompt és sota una làmina de gel: s'arrossega una lupa amunt i avall fins que el punt
+   de sol és petit i viu, i s'ha de seguir el focus mentre es fon. En copiar, una ratlla de sol creua el botó. Els títols de
+   les regles arriben de gel, drets, i s'ensorren lletra per lletra; la rosella es queda a la seva alçada. */
+
+.reel-poppy body { background: #0D1716; }
+.reel-poppy body::before { background: none; }
+#glade { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-poppy .slab { background: rgba(9, 18, 18, .88); border-color: rgba(190, 228, 224, .16); }
+.reel-poppy .slab.hero { background: rgba(9, 18, 18, .9); }
+
+.reel-poppy .slab.wide .k { margin-bottom: 7px; }
+.reel-poppy .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, sota el gel ---------- */
+.pane { position: relative; border-radius: 14px; overflow: hidden; --m: 0; }
+.pane.on .code { overflow: hidden; user-select: none; -webkit-user-select: none; pointer-events: none; filter: blur(calc(4px * (1 - var(--m)))); opacity: calc(.4 + .5 * var(--m)); }
+.pane .code { transition: filter .5s, opacity .5s; }
+.pane.on .code { transition: none; }
+.icebox {
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ns-resize;
+  transition: opacity .7s .15s;
+}
+.icebox canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pane.off .icebox { opacity: 0; pointer-events: none; }
+.icebox .count, .icebox .cue { position: absolute; left: 0; right: 0; margin: 0; text-align: center; pointer-events: none; font-family: var(--mono); text-transform: uppercase; color: #123036; }
+.icebox .count { top: 12px; font-weight: 800; font-size: 11px; line-height: 1; letter-spacing: .2em; }
+.icebox .count b { color: #B3200F; }
+.icebox .cue { top: 31px; font-weight: 700; font-size: 10px; line-height: 1.3; letter-spacing: .14em; color: #23484E; }
+.icebox .meter { position: absolute; left: 14%; right: 14%; bottom: 12px; height: 6px; border-radius: 3px; background: rgba(8, 34, 40, .28); pointer-events: none; }
+.icebox .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: #FF2A1F; }
+
+/* ---------- en copiar: la ratlla de sol creua el botó ---------- */
+.reel-poppy .cp { position: relative; overflow: hidden; }
+.reel-poppy .cp.sunny::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 240%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(150, 196, 202, .95) 0 46%, #FFF1BE 48.5%, rgba(255, 190, 70, .55) 52%, rgba(255, 190, 70, 0) 60%);
+  animation: ratlla .95s cubic-bezier(.4, 0, .3, 1) forwards;
+}
+@keyframes ratlla { from { transform: translateX(-4%); } to { transform: translateX(-100%); } }
+
+/* ---------- regles: lletres de gel que s'ensorren ---------- */
+.reel-poppy .slab.rule { cursor: pointer; }
+.reel-poppy .slab.rule h3 { position: relative; padding-right: 30px; }
+.reel-poppy .slab.rule h3 .w { display: inline-block; white-space: nowrap; }
+.reel-poppy .slab.rule h3 .l { display: inline-block; transform-origin: 50% 88%; transition: transform .7s cubic-bezier(.5, 0, .3, 1.25), color .7s, text-shadow .7s; }
+.reel-poppy .slab.rule.gel h3 .l { transform: scaleY(1.9) scaleX(.92); color: #C9F0F6; text-shadow: 0 0 10px rgba(170, 235, 245, .55); transition: none; }
+.reel-poppy .slab.rule > p:last-of-type { transition: opacity .8s .5s; }
+.reel-poppy .slab.rule.gel > p:last-of-type { opacity: .25; transition: none; }
+.bud { position: absolute; right: 0; bottom: 4px; width: 20px; height: 42px; pointer-events: none; }
+.bud::before { content: ""; position: absolute; left: 9px; bottom: 0; width: 2px; height: 28px; border-radius: 1px; background: #6C8F3A; transform-origin: 50% 0; transition: transform .6s .5s, opacity .5s .4s; }
+.bud::after { content: ""; position: absolute; left: 1px; top: 0; width: 18px; height: 16px; border-radius: 55% 55% 48% 48% / 46% 46% 60% 60%; background: radial-gradient(circle at 50% 70%, #3A0B06 0 3px, #FF2A1F 4px 70%, #C9170D); }
+.gel .bud::before { transform: scaleY(0); opacity: 0; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pane .code, .icebox, .reel-poppy .slab.rule h3 .l, .reel-poppy .slab.rule > p:last-of-type, .bud::before { transition: none; }
+  .reel-poppy .cp.sunny::after { animation: none; display: none; }
+}
