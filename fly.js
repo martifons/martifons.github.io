@@ -88,6 +88,7 @@
   //   chimney — una ona quadrada, com un trineu de teulada en teulada: avança per la teulada, baixa per la xemeneia, avança i torna a pujar
   //   petal — les cinc puntes d'una flor, saltant de dues en dues (144°): cada volta de cinc baixa un pis, com els pètals de la rosella
   //   wane — la mitja lluna de l'esquerra, de dalt a baix, com una lluna que minva
+  //   valet — baixa per la rampa d'un pàrquing: cantonada a cantonada d'un rectangle, mig pis avall a cada gir
   //   braid — puja per una trena de tres caps: de banda a banda i, a cada creuament, per davant o per darrere
   //   quad — salta por las cuatro esquinas de un cuadrado (los cuatro mundos) y cada vuelta baja y se aleja, como cortes secos entre mundos
   //   orbit — un anillo: se aleja dando la vuelta y vuelve al punto de partida, como quien rodea un coche
@@ -241,6 +242,8 @@
   const petal = (k, R, baixa) => { const a = k * .8 * Math.PI; return [R * Math.sin(a), R * (1 - Math.cos(a)) + Math.floor(k / 5) * baixa, Math.sin(a) * 4]; };
   // wane: semicercle esquerre de dalt a baix amb n parades
   const minva = (k, n, R) => { const t = n > 1 ? k / (n - 1) : 0; return [-R * Math.sin(Math.PI * t), R * (1 - Math.cos(Math.PI * t)), Math.cos(Math.PI * t) * -3]; };
+  // valet: rampa de pàrquing rectangular; cada parada una cantonada, i cada cantonada mig pis més avall
+  const rampa = (k, X, Z, baixa) => { const c = [[0, 0], [1, 0], [1, 1], [0, 1]][k % 4]; return [c[0] * X, k * baixa, -c[1] * Z, [-3, -1, 3, 1][k % 4]]; };
   // braid: un cap de trena, vuit tombat vist des de dalt que va pujant
   const trena = (k, R, puja) => { const a = k * 2.094; return [R * Math.sin(a), -k * puja, R * .45 * Math.sin(2 * a), Math.sin(a) * 3]; };
   // chimney: de cada quatre passos, teulada, baixar, terra i pujar
@@ -330,6 +333,8 @@
     ? ((v) => [v[0], v[1], -si * 200])(minva(si, stops.length, 1780))
     : modo === "chimney"
     ? ((v) => [v[0], v[1], -si * 200])(xemeneia(si, 1450, 1150))
+    : modo === "valet"
+    ? ((v) => [v[0], v[1], v[2] - si * 160])(rampa(si, 1500, 900, 620))
     : modo === "braid"
     ? ((v) => [v[0], v[1], v[2] - si * 220])(trena(si, 1150, 1050))
     : modo === "quad"
@@ -421,6 +426,8 @@
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(minva(g, nSueltas, Math.max(760, 780 * (nSueltas - 1) / Math.PI)))
     : modo === "chimney"
     ? ((v) => [v[0], v[1], -g * 140, v[2]])(xemeneia(g, 760, 980))
+    : modo === "valet"
+    ? ((v) => [v[0], v[1], v[2] - g * 120, v[3]])(rampa(g, 720, 420, 520))
     : modo === "braid"
     ? ((v) => [v[0], v[1], v[2] - g * 150, v[3]])(trena(g, 420, 860))
     : modo === "quad"
