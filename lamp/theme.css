@@ -1,0 +1,86 @@
+/* LAMP — l'hora blava sobre les teulades d'un poble de pedra, amb una lluna enorme i apagada i, a la carena, un fanaler
+   amb la perxa alçada. En avançar, la lluna s'encén com la camisa d'un fanal de gas des del punt on la toca la flama; a
+   l'última vista ell bufa la flama i en puja un fil de fum. Tocar el poble encén una finestra. Cada prompt està apagat: s'hi
+   ha de mantenir la flama mig segon perquè prengui, i llavors la llum s'escampa sola. En copiar, puja un fil de fum del
+   botó. Les regles són fanals de carrer que s'encenen un darrere l'altre. */
+
+.reel-lamp body { background: #0A1430; }
+.reel-lamp body::before { background: none; }
+#dusk { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-lamp .slab { background: rgba(8, 13, 28, .9); border-color: rgba(214, 196, 160, .16); }
+.reel-lamp .slab.hero { background: rgba(8, 13, 28, .92); }
+.reel-lamp .slab.wide .k { margin-bottom: 7px; }
+.reel-lamp .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, apagat fins que hi pren la flama ---------- */
+.mantle { position: relative; border-radius: 14px; --x: 50%; --y: 50%; --r: -70px; }
+.mantle:not(.lit) .code {
+  overflow: hidden; user-select: none; -webkit-user-select: none;
+  -webkit-mask: radial-gradient(circle at var(--x) var(--y), #000 var(--r), rgba(0, 0, 0, .16) calc(var(--r) + 70px));
+  mask: radial-gradient(circle at var(--x) var(--y), #000 var(--r), rgba(0, 0, 0, .16) calc(var(--r) + 70px));
+}
+.mantle::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 14px; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(circle at var(--x) var(--y), rgba(255, 186, 104, 0) calc(var(--r) - 26px), rgba(255, 196, 120, .26) var(--r), rgba(255, 186, 104, 0) calc(var(--r) + 46px));
+}
+.mantle.warm:not(.lit)::after { opacity: 1; }
+.mantle.lit .code { border-color: rgba(255, 196, 120, .3); box-shadow: inset 0 0 40px rgba(255, 180, 90, .06); transition: border-color 1.2s, box-shadow 1.2s; }
+
+.wick {
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.wick:focus-visible { outline: 2px solid #FFC978; outline-offset: 3px; }
+.wick .cue { position: absolute; left: 0; right: 0; top: 14px; margin: 0; text-align: center; pointer-events: none; font: 800 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #FFE2B0; text-shadow: 0 1px 6px rgba(4, 8, 18, .95); transition: opacity .3s; }
+.wick .cue.sub { top: 32px; font-weight: 700; font-size: 10px; letter-spacing: .14em; color: #C9D2E4; }
+.mantle.caught .wick .cue { opacity: 0; }
+/* la flama sota el dit mentre s'aguanta */
+.wick .tip { position: absolute; left: 50%; top: 50%; width: 14px; height: 22px; margin: -18px 0 0 -7px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.wick .tip::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(circle at 50% 70%, #FFF6D6 0 22%, #FFC060 48%, rgba(255, 120, 40, 0) 72%);
+  box-shadow: 0 0 22px 8px rgba(255, 170, 70, .4);
+  animation: tremola .16s ease-in-out infinite alternate;
+}
+.mantle.hold .wick .tip { opacity: 1; }
+.mantle.caught .wick .tip { opacity: 0; }
+@keyframes tremola { from { transform: scale(1, .94) skewX(-3deg); } to { transform: scale(.94, 1.06) skewX(3deg); } }
+
+/* ---------- en copiar: un fil de fum puja del botó ---------- */
+.wisp { position: fixed; z-index: 46; width: 40px; height: 120px; margin-left: -20px; transform: translateY(-100%); pointer-events: none; }
+.wisp svg { width: 100%; height: 100%; overflow: visible; }
+.wisp path {
+  fill: none; stroke: rgba(220, 226, 238, .75); stroke-width: 2.2; stroke-linecap: round;
+  stroke-dasharray: 150; stroke-dashoffset: 150; animation: fum 1.6s ease-out forwards;
+}
+@keyframes fum { 0% { stroke-dashoffset: 150; opacity: 1; transform: translateY(0); } 55% { stroke-dashoffset: 0; opacity: .8; } 100% { stroke-dashoffset: -150; opacity: 0; transform: translateY(-24px); } }
+
+/* ---------- regles: fanals de carrer ---------- */
+.reel-lamp .slab.rule { cursor: pointer; padding-right: 62px; }
+.reel-lamp:not(.fly) .slab.rule { position: relative; }
+.gaslamp { position: absolute; right: 22px; top: 22px; width: 22px; height: 34px; pointer-events: none; }
+.gaslamp::before { /* la llanterna: vidre de quatre cares amb barret */
+  content: ""; position: absolute; left: 2px; right: 2px; top: 7px; bottom: 4px;
+  border: 1.5px solid #6B5428; border-radius: 2px 2px 4px 4px; background: rgba(30, 34, 46, .8); transition: background .5s, box-shadow .5s;
+}
+.gaslamp::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 6px; background: #6B5428; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+.gaslamp b { position: absolute; left: 50%; top: 14px; width: 6px; height: 10px; margin-left: -3px; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: #3A3A3A; transition: background .4s; }
+.pool {
+  position: absolute; right: -40px; top: -30px; width: 180px; height: 180px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 190, 100, .22), rgba(255, 190, 100, 0) 68%); transition: opacity .8s;
+}
+.slab.rule.lit .gaslamp::before { background: rgba(255, 214, 150, .9); box-shadow: 0 0 18px 4px rgba(255, 180, 90, .45); }
+.slab.rule.lit .gaslamp b { background: #FFF2CC; animation: tremola .2s ease-in-out infinite alternate; }
+.slab.rule.lit .pool { opacity: 1; }
+.slab.rule.lit { border-color: rgba(255, 196, 120, .34); }
+
+@media (max-width: 699px) {
+  .reel-lamp .slab.rule { padding-right: 54px; }
+  .gaslamp { right: 16px; top: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mantle::after, .wick .tip, .pool, .gaslamp::before, .gaslamp b { transition: none; animation: none; }
+  .slab.rule.lit .gaslamp b, .wick .tip::before { animation: none; }
+  .wisp { display: none; }
+}
