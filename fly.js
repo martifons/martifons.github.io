@@ -89,6 +89,7 @@
   //   petal — les cinc puntes d'una flor, saltant de dues en dues (144°): cada volta de cinc baixa un pis, com els pètals de la rosella
   //   wane — la mitja lluna de l'esquerra, de dalt a baix, com una lluna que minva
   //   kindle — l arc de la perxa del fanaler que puja cap a la lluna: primer endavant i després amunt, un quart de cercle
+  //   wind — una hèlix, com una clau que es cargola: un quart de volta per parada i, a cada volta sencera, un pis més avall
   //   valet — baixa per la rampa d'un pàrquing: cantonada a cantonada d'un rectangle, mig pis avall a cada gir
   //   braid — puja per una trena de tres caps: de banda a banda i, a cada creuament, per davant o per darrere
   //   quad — salta por las cuatro esquinas de un cuadrado (los cuatro mundos) y cada vuelta baja y se aleja, como cortes secos entre mundos
@@ -243,6 +244,7 @@
   const petal = (k, R, baixa) => { const a = k * .8 * Math.PI; return [R * Math.sin(a), R * (1 - Math.cos(a)) + Math.floor(k / 5) * baixa, Math.sin(a) * 4]; };
   // wane: semicercle esquerre de dalt a baix amb n parades
   const minva = (k, n, R) => { const t = n > 1 ? k / (n - 1) : 0; return [-R * Math.sin(Math.PI * t), R * (1 - Math.cos(Math.PI * t)), Math.cos(Math.PI * t) * -3]; };
+  const corda = (k, R, pis) => { const a = k * Math.PI / 2; return [R * Math.sin(a), R * (1 - Math.cos(a)) + k * pis, [-4, 4, -4, 4][((k % 4) + 4) % 4]]; };
   const perxa = (k, n, R) => { const t = n > 1 ? k / (n - 1) : 0, a = t * Math.PI / 2; return [R * Math.sin(a), -R * (1 - Math.cos(a)), 2 - 4 * t]; };
   // valet: rampa de pàrquing rectangular; cada parada una cantonada, i cada cantonada mig pis més avall
   const rampa = (k, X, Z, baixa) => { const c = [[0, 0], [1, 0], [1, 1], [0, 1]][k % 4]; return [c[0] * X, k * baixa, -c[1] * Z, [-3, -1, 3, 1][k % 4]]; };
@@ -331,6 +333,8 @@
     ? [Math.sin(si * 1.15) * 900, si * 1100, -si * 240]
     : modo === "petal"
     ? ((v) => [v[0], v[1], -si * 240])(petal(si, 1300, 4200))
+    : modo === "wind"
+    ? ((v) => [v[0], v[1], -si * 220])(corda(si, 1050, 380))
     : modo === "kindle"
     ? ((v) => [v[0], v[1], -si * 200])(perxa(si, stops.length, Math.max(2600, 1200 * (stops.length - 1) / (Math.PI / 2))))
     : modo === "wane"
@@ -426,6 +430,8 @@
     ? [Math.sin(g * 1.15) * 380, g * 820, -g * 200, Math.cos(g * 1.15) * 5]
     : modo === "petal"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(petal(g, 800, 2400))
+    : modo === "wind"
+    ? ((v) => [v[0], v[1], -g * 150, v[2]])(corda(g, 620, 260))
     : modo === "kindle"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(perxa(g, nSueltas, Math.max(900, 820 * (nSueltas - 1) / (Math.PI / 2))))
     : modo === "wane"

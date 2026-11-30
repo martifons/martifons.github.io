@@ -1,0 +1,83 @@
+/* WIND — golfes de rellotger abans de l'alba: finestra rodona amb el sol a l'horitzó i una clau de llautó gegant a la paret.
+   En avançar, la clau fa un quart de volta i el sol puja un graó. Cada prompt està sense corda: s'hi fan voltes amb el dit
+   (o es manté premuda la clau petita) i el text es destapa com l'agulla d'un rellotge. En copiar, un tic. Les regles són
+   esferes petites que avancen fins a les dotze. */
+
+.reel-wind body { background: #0C1424; }
+.reel-wind body::before { background: none; }
+#attic { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-wind .slab { background: rgba(10, 14, 24, .9); border-color: rgba(222, 186, 120, .16); }
+.reel-wind .slab.hero { background: rgba(10, 14, 24, .92); }
+.reel-wind .slab.wide .k { margin-bottom: 7px; }
+.reel-wind .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, sense corda: es destapa com una agulla ---------- */
+.spring { position: relative; border-radius: 14px; --a: 0deg; }
+.spring:not(.wound) .code {
+  overflow: hidden; user-select: none; -webkit-user-select: none;
+  -webkit-mask: conic-gradient(from 0deg at 50% 50%, #000 var(--a), rgba(0, 0, 0, .16) calc(var(--a) + 10deg));
+  mask: conic-gradient(from 0deg at 50% 50%, #000 var(--a), rgba(0, 0, 0, .16) calc(var(--a) + 10deg));
+}
+.spring::after { /* l'agulla */
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 14px; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(255, 200, 120, 0) calc(var(--a) - 14deg), rgba(255, 206, 130, .3) var(--a), rgba(255, 200, 120, 0) calc(var(--a) + 2deg));
+}
+.spring.hold:not(.wound)::after { opacity: 1; }
+.spring.clac:not(.wound) .code { animation: clac .16s ease-out; }
+@keyframes clac { 0% { transform: rotate(.5deg); } 100% { transform: none; } }
+.spring.wound .code { border-color: rgba(255, 200, 120, .3); box-shadow: inset 0 0 40px rgba(255, 180, 90, .06); transition: border-color 1.2s, box-shadow 1.2s; }
+
+.crank {
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.spring.hold .crank { cursor: grabbing; }
+.crank:focus-visible { outline: 2px solid #F2C46C; outline-offset: 3px; }
+.crank .cue { position: absolute; left: 0; right: 0; top: 14px; margin: 0; text-align: center; pointer-events: none; font: 800 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #FFE2B0; text-shadow: 0 1px 6px rgba(4, 8, 18, .95); transition: opacity .3s; }
+.crank .cue.sub { top: 32px; font-weight: 700; font-size: 10px; letter-spacing: .14em; color: #C9D2E4; }
+.spring.hold .crank .cue { opacity: 0; }
+/* la clau petita, al centre: mantenir-la premuda també dona corda */
+.crank .key {
+  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; cursor: pointer;
+  background:
+    radial-gradient(circle at 50% 22%, #14181F 0 5px, transparent 5.5px),
+    radial-gradient(circle at 50% 78%, #14181F 0 5px, transparent 5.5px),
+    radial-gradient(ellipse 9px 11px at 50% 22%, #E7C177 0 100%, transparent 100%),
+    radial-gradient(ellipse 9px 11px at 50% 78%, #E7C177 0 100%, transparent 100%),
+    linear-gradient(#C8974A, #C8974A) center / 8px 20px no-repeat,
+    radial-gradient(circle, #C8974A 0 6px, transparent 6.5px);
+  filter: drop-shadow(0 0 10px rgba(255, 180, 90, .35));
+}
+
+/* ---------- en copiar: un tic, una anella que surt del botó ---------- */
+.tick { position: fixed; z-index: 46; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid rgba(255, 206, 130, .85); pointer-events: none; animation: tic .8s ease-out forwards; }
+@keyframes tic { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(5); opacity: 0; } }
+
+/* ---------- regles: esferes que avancen fins a les dotze ---------- */
+.reel-wind .slab.rule { cursor: pointer; padding-right: 62px; }
+.reel-wind:not(.fly) .slab.rule { position: relative; }
+.dial {
+  position: absolute; right: 20px; top: 20px; width: 28px; height: 28px; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid #B8873A; background: rgba(24, 28, 40, .85); transition: background .6s, box-shadow .6s;
+}
+.dial::before { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: #E7C177; }
+.dial b { /* l'agulla: comença a les nou i avança, a salts, fins a les dotze */
+  position: absolute; left: 50%; bottom: 50%; width: 2px; height: 10px; margin-left: -1px; background: #E7C177; border-radius: 1px;
+  transform-origin: 50% 100%; transform: rotate(-90deg);
+}
+.slab.rule.lit .dial { background: rgba(255, 196, 110, .22); box-shadow: 0 0 16px 3px rgba(255, 180, 90, .35); }
+.slab.rule.lit .dial b { animation: dotze .9s steps(3, end) forwards; }
+@keyframes dotze { from { transform: rotate(-90deg); } to { transform: rotate(0deg); } }
+.slab.rule.lit { border-color: rgba(255, 200, 120, .34); }
+
+@media (max-width: 699px) {
+  .reel-wind .slab.rule { padding-right: 54px; }
+  .dial { right: 14px; top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spring::after, .dial { transition: none; }
+  .slab.rule.lit .dial b { animation: none; transform: none; }
+  .spring.clac .code { animation: none; }
+  .tick { display: none; }
+}
