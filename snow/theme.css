@@ -1,0 +1,108 @@
+/* SNOW — el poble de nit vist des del terrat. A cada parada endavant cau una bufada de plomes que es tornen neu i les
+   teulades pugen un graó de blanc. Cada prompt és dins d'un coixí de ratlles blaves i blanques: se sacseja de banda a
+   banda (o es manté premut «Hold to shake») i el trau del mig s'obre fins que el text queda a la vista. En copiar, una
+   bufada de plomes que es tornen flocs. Les regles són teulades que s'enneven a tres graons. */
+
+.reel-snow body { background: #04070F; }
+.reel-snow body::before { background: none; }
+#town { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-snow .slab { background: rgba(10, 14, 26, .9); border-color: rgba(206, 220, 244, .16); }
+.reel-snow .slab.hero { background: rgba(10, 14, 26, .92); }
+.reel-snow .slab.wide .k { margin-bottom: 7px; }
+.reel-snow .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, dins del coixí ---------- */
+.pillow { position: relative; border-radius: 14px; --rx: 6%; --ry: 1.6%; }
+.pillow:not(.grab) { transition: transform .34s cubic-bezier(.3, 1.6, .5, 1); }
+.pillow:not(.buit) .code { overflow: hidden; user-select: none; -webkit-user-select: none; }
+.pillow.sac { animation: sac .26s ease-out; }
+@keyframes sac { 0% { transform: translateX(-9px) rotate(-1deg); } 45% { transform: translateX(7px) rotate(.8deg); } 100% { transform: none; } }
+.pillow.buit .code { border-color: rgba(214, 228, 250, .3); box-shadow: inset 0 0 40px rgba(214, 228, 250, .06); animation: surt .5s ease-out; }
+@keyframes surt { from { opacity: .35; } to { opacity: 1; } }
+
+.funda { /* la funda de coixí: ratlles blaves sobre blanc, i un forat que creix des del trau del mig */
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(120% 90% at 50% 38%, rgba(255, 255, 255, .14), rgba(8, 14, 30, .42)),
+    repeating-linear-gradient(90deg, #EEF1F6 0 16px, #2C4C84 16px 22px, #EEF1F6 22px 25px, #2C4C84 25px 27px, #EEF1F6 27px 30px, #2C4C84 30px 36px, #EEF1F6 36px 54px);
+  box-shadow: inset 0 0 26px rgba(8, 14, 30, .5), inset 0 -10px 20px rgba(8, 14, 30, .25);
+  -webkit-mask: radial-gradient(ellipse var(--rx) var(--ry) at 50% 50%, transparent 86%, #000 100%);
+  mask: radial-gradient(ellipse var(--rx) var(--ry) at 50% 50%, transparent 86%, #000 100%);
+}
+.pillow.grab .funda { cursor: grabbing; }
+.funda:focus-visible { outline: 2px solid #FFB45A; outline-offset: 3px; }
+.funda .cue {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); margin: 0; padding: 6px 10px; border-radius: 6px;
+  background: rgba(240, 243, 248, .95); white-space: nowrap; pointer-events: none;
+  font: 800 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #132A52;
+}
+.funda .cue.sub { top: 42px; font-weight: 700; font-size: 10px; letter-spacing: .14em; color: #3A4B6B; }
+.funda .hold { /* mantenir-lo premut el sacseja sol */
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; height: 44px; padding: 0 18px;
+  border-radius: 999px; background: #132A52; color: #F2F5FA; cursor: pointer; white-space: nowrap;
+  font: 800 11px/1 var(--mono); font-style: normal; letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(4, 8, 18, .45);
+}
+.pillow.grab .funda .hold { background: #1D3D74; }
+.trau { /* la costura del mig, rebentada al centre */
+  position: absolute; left: 7%; right: 7%; top: 50%; height: 2px; margin-top: -1px; z-index: 3; pointer-events: none; transition: opacity .4s;
+  background: repeating-linear-gradient(90deg, rgba(19, 42, 82, .7) 0 6px, transparent 6px 10px);
+  -webkit-mask: linear-gradient(90deg, #000 0 40%, transparent 40% 60%, #000 60%);
+  mask: linear-gradient(90deg, #000 0 40%, transparent 40% 60%, #000 60%);
+}
+
+/* ---------- plomes: surten del coixí o del botó, cauen en pèndol i es tornen flocs ---------- */
+.pluma {
+  position: fixed; z-index: 46; width: 12px; height: 12px; margin: -6px 0 0 -6px; pointer-events: none;
+  animation: cau var(--t) var(--d) ease-in-out both;
+}
+.pluma::before, .pluma::after { content: ""; position: absolute; left: 50%; top: 50%; }
+.pluma::before { /* la ploma, amb el canó al mig */
+  width: 4px; height: 13px; margin: -6.5px 0 0 -2px; border-radius: 50%;
+  background: linear-gradient(90deg, #E8ECF3 0 42%, #8F9BB2 42% 58%, #E8ECF3 58%);
+  animation: ploma var(--t) var(--d) linear both;
+}
+.pluma::after { /* el floc: tres barres que es creuen, retallades en rodó */
+  width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; opacity: 0;
+  background:
+    linear-gradient(0deg, transparent 44%, #F4F8FD 44% 56%, transparent 56%),
+    linear-gradient(60deg, transparent 44%, #F4F8FD 44% 56%, transparent 56%),
+    linear-gradient(120deg, transparent 44%, #F4F8FD 44% 56%, transparent 56%);
+  animation: floc var(--t) var(--d) linear both;
+}
+@keyframes cau {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(calc(var(--dx) * .9), calc(var(--dy) * .2)) rotate(var(--r)); }
+  50% { transform: translate(calc(var(--dx) * -.2), calc(var(--dy) * .48)) rotate(calc(var(--r) * -1)); }
+  75% { transform: translate(calc(var(--dx) * .7), calc(var(--dy) * .75)) rotate(calc(var(--r) * .5)); }
+  86% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(0deg); opacity: 0; }
+}
+@keyframes ploma { 0%, 42% { opacity: 1; } 62%, 100% { opacity: 0; } }
+@keyframes floc { 0%, 42% { opacity: 0; } 62%, 100% { opacity: 1; } }
+
+/* ---------- regles: teulades que s'enneven a tres graons ---------- */
+.reel-snow .slab.rule { cursor: pointer; overflow: hidden; }
+.reel-snow:not(.fly) .slab.rule { position: relative; }
+.nevada {
+  position: absolute; left: 0; right: 0; top: 0; height: 17px; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(circle at 11px 0, #F2F6FB 8px, transparent 8.5px) 0 5px / 23px 12px repeat-x,
+    radial-gradient(circle at 18px 0, #F2F6FB 10px, transparent 10.5px) 6px 5px / 37px 14px repeat-x,
+    linear-gradient(#F2F6FB, #F2F6FB) 0 0 / 100% 6px no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(4, 8, 18, .55));
+  transform: scaleY(0); transform-origin: 50% 0;
+}
+.slab.rule.lit .nevada { animation: neva 1s steps(3, end) forwards; }
+@keyframes neva { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.slab.rule.lit { border-color: rgba(230, 238, 252, .34); box-shadow: 0 0 46px rgba(200, 220, 255, .1), 0 40px 90px rgba(0, 0, 0, .66); transition: border-color .8s, box-shadow .8s; }
+.reel-snow .slab.rule:focus-visible { outline: 2px solid #FFB45A; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pillow, .pillow:not(.grab) { transition: none; }
+  .pillow.sac, .pillow.buit .code { animation: none; }
+  .pluma { display: none; }
+  .slab.rule.lit .nevada { animation: none; transform: none; }
+}
