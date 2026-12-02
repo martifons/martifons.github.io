@@ -96,6 +96,7 @@
   //   quad — salta por las cuatro esquinas de un cuadrado (los cuatro mundos) y cada vuelta baja y se aleja, como cortes secos entre mundos
   //   orbit — un anillo: se aleja dando la vuelta y vuelve al punto de partida, como quien rodea un coche
   //   booth — llegeix com tires de fotomaton: quatre parades avall i després la columna següent a la dreta
+  //   bays — com un cotxe buscant plaça: recorre una fila de quatre places, baixa a la fila següent i torna en sentit contrari
   const modo = document.documentElement.dataset.fly || "drift";
   // ess: la x sigue una S de arriba abajo a lo largo de todo el recorrido
   const nSueltas = stops.reduce((a, s) => a + [...s.children].filter((c) => c.classList.contains("slab")).length, 0);
@@ -355,6 +356,8 @@
     ? ((v) => [v[0], v[1], -si * 240])(esquina(si, 1500, 2300))
     : modo === "booth"
     ? [Math.floor(si / 4) * 1500 + (si % 2 ? 40 : -40), (si % 4) * 1000, -si * 200]
+    : modo === "bays"
+    ? [(Math.floor(si / 4) % 2 ? 3 - si % 4 : si % 4) * 1400, Math.floor(si / 4) * 1100, -si * 200]
     : modo === "float"
     ? [Math.sin(si * .9) * 520 + si * 260, -si * 1100, -si * 240]
     : modo === "climb"
@@ -456,6 +459,8 @@
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(esquina(g, 780, 1500))
     : modo === "booth"
     ? [Math.floor(g / 4) * 700, (g % 4) * 820, -g * 150, g % 2 ? 2 : -2]
+    : modo === "bays"
+    ? [(Math.floor(g / 4) % 2 ? 3 - g % 4 : g % 4) * 680, Math.floor(g / 4) * 760, -g * 150, g % 2 ? 2 : -2]
     : modo === "float"
     ? [Math.sin(g * .8) * 240 + g * 120, -g * 900, -g * 200, Math.sin(g * .8) * 3]
     : modo === "climb"

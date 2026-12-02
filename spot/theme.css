@@ -1,0 +1,104 @@
+/* SPOT (reel108) — el pàrquing del súper al vespre: cel blau que s'apaga, asfalt mullat, fanals de sodi i les línies
+   de les places. A cada parada s'il·lumina una plaça més. Cada prompt va clavat sota una espasa al formigó: s'estira
+   amunt, i només surt al tercer intent. Copiar imprimeix un tiquet de pàrquing. Les regles es segellen "PAID". */
+
+.reel-spot body { background: #0E0F12; }
+.reel-spot body::before { background: none; }
+
+#lot { position: fixed; inset: 0; z-index: 1; overflow: hidden; background: linear-gradient(180deg, #1D3350 0%, #3A4C66 22%, #8A6A55 34%, #1A1B1F 35%, #0E0F12 100%); }
+#lot .lamp { position: absolute; top: 28%; width: 46vmax; height: 46vmax; margin: -23vmax 0 0 -23vmax; border-radius: 50%; background: radial-gradient(circle, rgba(255, 150, 60, .34), rgba(255, 130, 40, .08) 45%, transparent 70%); pointer-events: none; animation: zumba 5s ease-in-out infinite alternate; }
+#lot .lamp.a { left: 18%; } #lot .lamp.b { left: 82%; animation-delay: -2.5s; }
+@keyframes zumba { from { opacity: .75; } to { opacity: 1; } }
+#lot .floor { position: absolute; left: -40%; right: -40%; top: 35%; bottom: -10%; transform-origin: 50% 0; transform: perspective(520px) rotateX(58deg); background: radial-gradient(60% 40% at 50% 18%, rgba(255, 150, 60, .2), transparent 70%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 9px), #15161A; }
+#lot .bays { position: absolute; left: 0; right: 0; top: 8%; height: 46%; display: flex; justify-content: center; }
+#lot .bay { position: relative; width: 11%; border-left: 6px solid rgba(243, 238, 235, .5); transition: background .5s; }
+#lot .bay:last-child { border-right: 6px solid rgba(243, 238, 235, .5); }
+#lot .bay::after { content: attr(data-n); position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font: 800 34px/1 var(--mono); color: rgba(243, 238, 235, .22); }
+#lot .bay.on { background: linear-gradient(180deg, transparent, rgba(255, 150, 60, .2)); }
+#lot .bay.mine { background: linear-gradient(180deg, transparent, rgba(255, 42, 31, .32)); }
+#lot .bay.mine::after { color: rgba(255, 42, 31, .8); }
+#lot .ripple { position: absolute; width: 16px; height: 6px; margin: -3px 0 0 -8px; border: 2px solid rgba(255, 170, 90, .55); border-radius: 50%; pointer-events: none; animation: bassal 1.1s ease-out forwards; }
+@keyframes bassal { to { transform: scale(9); opacity: 0; } }
+#ticket { position: fixed; left: 50%; bottom: -200px; z-index: 60; width: 210px; margin-left: -105px; padding: 14px 16px 18px; background: #F3EEEB; color: #0A0807; font: 700 12.5px/1.5 var(--mono); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); -webkit-mask: radial-gradient(circle 6px at 50% 100%, transparent 96%, #000) 0 0 / 14px 100%; mask: radial-gradient(circle 6px at 50% 100%, transparent 96%, #000) 0 0 / 14px 100%; pointer-events: none; }
+#ticket.on { animation: imprimeix 2.6s ease-out forwards; }
+#ticket b { display: block; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 2px dashed #A8A09A; font-size: 15px; color: #C4190F; }
+@keyframes imprimeix { 0% { transform: translateY(0); } 22%, 78% { transform: translateY(-250px); } 100% { transform: translateY(0); } }
+
+.reel-spot .slab { background: rgba(12, 13, 16, .93); border-color: rgba(243, 238, 235, .13); }
+.reel-spot .slab.hero { border-color: rgba(255, 150, 60, .6); }
+.reel-spot .num { background: #FF2A1F; box-shadow: none; color: #0A0807; }
+
+/* el vídeo és 4:3: targeta estreta i tires de plans a tot l'ample */
+.reel-spot .slab.narrow { width: 520px; }
+.reel-spot.fly .slab.narrow { width: min(520px, calc((min(68vh, 660px) - 74px) * var(--arn) + 32px)); }
+.reel-spot .step-img { margin: 16px 0 0; }
+.reel-spot .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- l'espasa al formigó ---------- */
+.fbox { position: relative; overflow: hidden; border-radius: 12px; }
+.fbox .code { height: calc(min(68vh, 660px) - 164px); }
+.fbox .tapa { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 12px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; transition: opacity .45s .35s; background: radial-gradient(80% 50% at 50% 100%, rgba(255, 150, 60, .2), transparent 70%), repeating-radial-gradient(circle at 30% 60%, rgba(0, 0, 0, .05) 0 2px, transparent 2px 7px), linear-gradient(180deg, #5C5E60, #3E4043 70%, #2C2E31); }
+.fbox .tapa:active { cursor: grabbing; }
+.fbox.open .tapa { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .45s .35s, visibility 0s .8s; }
+.fbox .linia { position: absolute; left: 10%; right: 10%; bottom: 22%; height: 0; border-top: 5px solid rgba(243, 238, 235, .55); }
+.fbox .forat { position: absolute; left: 50%; bottom: 22%; width: 90px; height: 16px; margin: 0 0 -8px -45px; border-radius: 50%; background: radial-gradient(ellipse, #111 30%, #2A2B2E 70%); }
+.fbox .crack { position: absolute; left: 50%; bottom: 22%; width: 220px; height: 120px; margin: 0 0 -60px -110px; opacity: 0; transition: opacity .15s; }
+.fbox .crack path { fill: none; stroke: #121315; stroke-width: 3; stroke-linecap: round; }
+.fbox.out .crack { opacity: 1; }
+/* l'espasa: fulla (enterrada per sota del forat), guarda, puny i pom */
+.fbox .espasa { position: absolute; left: 50%; bottom: 22%; width: 74px; height: 230px; margin-left: -37px; transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg)); transform-origin: 50% 100%; will-change: transform; }
+.fbox .espasa .fulla { position: absolute; left: 29px; bottom: 0; width: 16px; height: 120px; background: linear-gradient(90deg, #6E6A63, #B8B2A8 45%, #807A70 55%, #4E4A44); clip-path: inset(0 0 0 0); }
+.fbox .espasa .guarda { position: absolute; left: 0; bottom: 118px; width: 74px; height: 12px; border-radius: 4px; background: linear-gradient(180deg, #8A6A3E, #4A3620); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .35); }
+.fbox .espasa .puny { position: absolute; left: 28px; bottom: 130px; width: 18px; height: 74px; border-radius: 3px; background: repeating-linear-gradient(170deg, #4A2E1C 0 6px, #2E1C10 6px 9px); }
+.fbox .espasa .pom { position: absolute; left: 25px; bottom: 202px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #B08A52, #5A4024); }
+.fbox .tapa.tremola .espasa { animation: tremola .32s linear; }
+@keyframes tremola { 20% { transform: translateX(-4px) rotate(-2deg); } 40% { transform: translateX(4px) rotate(2deg); } 60% { transform: translateX(-3px) rotate(-1deg); } 80% { transform: translateX(2px); } }
+.fbox.out .espasa { transition: transform .55s cubic-bezier(.3, .9, .3, 1); transform: translateY(-520px) rotate(-8deg); }
+.fbox .intent { position: absolute; right: 14px; top: 16px; display: flex; gap: 6px; }
+.fbox .intent i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #F3EEEB; }
+.fbox .intent i.fet { background: #FF2A1F; border-color: #FF2A1F; }
+.fbox .diu { position: absolute; left: 14px; top: 14px; max-width: 64%; color: #F3EEEB; font: 700 12.5px/1.35 var(--mono); }
+.fbox .dona { position: absolute; left: 14px; bottom: 14px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: #F3EEEB; color: #0A0807; font: 800 14px/1 var(--body); cursor: pointer; }
+.fbox .pols { position: absolute; width: 7px; height: 7px; background: #8E8F91; pointer-events: none; animation: salta .7s ease-out forwards; }
+@keyframes salta { to { transform: translate(var(--dx), var(--dy)) rotate(200deg); opacity: 0; } }
+
+.reel-spot .slab.rule { border-top: 4px solid #FF962E; cursor: pointer; overflow: hidden; }
+.reel-spot .slab.rule .segell { display: inline-block; margin-top: 8px; padding: 8px 12px; border: 3px solid #FF2A1F; color: #FF2A1F; font: 800 15px/1 var(--mono); letter-spacing: .08em; transform: rotate(-5deg) scale(1.5); opacity: 0; transition: transform .16s ease-in, opacity .1s; }
+.reel-spot .slab.rule.vist .segell { transform: rotate(-5deg) scale(1); opacity: 1; }
+.reel-spot .fulla2 { margin: 4px 0 16px; padding: 14px 16px; background: #F3EEEB; color: #0A0807; font: 600 13px/1.6 var(--mono); }
+.reel-spot .fulla2 div { display: flex; justify-content: space-between; gap: 12px; }
+.reel-spot .fulla2 .h { font-weight: 800; color: #C4190F; }
+.reel-spot .fulla2 .tot { margin-top: 8px; padding-top: 8px; border-top: 2px dashed #A8A09A; font-weight: 800; }
+
+@media (max-width: 760px) {
+  .reel-spot.fly .slab.narrow { width: min(88vw, 420px); }
+  .fbox .code { height: calc(100svh - 386px); }
+  .fbox .espasa { transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg)) scale(.8); }
+  #lot .bay::after { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lot .lamp, #lot .ripple, .fbox .tapa.tremola .espasa, .fbox .pols, #ticket.on { animation: none; }
+  .fbox.out .espasa, .reel-spot .slab.rule .segell, .fbox .tapa { transition: none; }
+}
+
+@media (max-width: 760px), (max-height: 900px) {
+  .reel-spot .watch { margin-top: 12px; padding-top: 10px; }
+  .reel-spot .watch .k { margin-bottom: 6px; }
+  .reel-spot .beats { margin-top: 8px; }
+  .reel-spot .num { margin-bottom: 10px; }
+  .reel-spot .step-img { margin-top: 10px; }
+  .reel-spot .slab p { font-size: 15px; line-height: 1.45; }
+  .reel-spot h2.big { margin-bottom: 10px; }
+}
+@media (min-width: 761px) {
+  .reel-spot .slab:not(.wide):not(.rule) { padding-top: 20px; padding-bottom: 20px; }
+  .reel-spot .step-img { margin-top: 12px; }
+}
+@media (min-width: 761px) and (max-height: 900px) {
+  .reel-spot h2.big { font-size: 34px; }
+  .reel-spot .slab p { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+  .reel-spot .beats li { padding-top: 2px; padding-bottom: 2px; }
+  .reel-spot .beats li::before { top: 8px; }
+  .reel-spot .tags { margin-top: 10px; }
+  .reel-spot .fulla2 { margin-bottom: 10px; padding: 10px 14px; }
+}
