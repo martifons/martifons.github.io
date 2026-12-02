@@ -354,6 +354,8 @@
     ? ((v) => [v[0], v[1], v[2] - si * 220])(trena(si, 1150, 1050))
     : modo === "quad"
     ? ((v) => [v[0], v[1], -si * 240])(esquina(si, 1500, 2300))
+    : modo === "pore"
+    ? [Math.sin(si * 1.3) * 700, Math.cos(si * 1.3) * 380, -si * 1400]
     : modo === "booth"
     ? [Math.floor(si / 4) * 1500 + (si % 2 ? 40 : -40), (si % 4) * 1000, -si * 200]
     : modo === "bays"
@@ -457,6 +459,8 @@
     ? ((v) => [v[0], v[1], v[2] - g * 150, v[3]])(trena(g, 420, 860))
     : modo === "quad"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(esquina(g, 780, 1500))
+    : modo === "pore"
+    ? [Math.sin(g * 1.3) * 360, Math.cos(g * 1.3) * 220, -g * 900, Math.sin(g) * 3]
     : modo === "booth"
     ? [Math.floor(g / 4) * 700, (g % 4) * 820, -g * 150, g % 2 ? 2 : -2]
     : modo === "bays"
