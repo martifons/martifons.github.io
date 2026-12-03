@@ -1,0 +1,137 @@
+/* STITCH — un terrat al capvespre sota la pluja. A dalt, un núvol de tempesta baix com un sostre, esquinçat d'una punta a
+   l'altra; només plou per sota del tros obert. A cada parada endavant l'agulla cus un tros més, l'estrip s'escurça i plou
+   menys, fins que a l'última no queda ni una gota. Cada prompt és sota un núvol de pluja amb el seu estrip: es cus
+   arrossegant d'una banda a l'altra (o mantenint premut «Hold to sew») i a la cinquena puntada el núvol s'aixeca. En
+   copiar, una puntada daurada vola del botó a l'agulla del cel. Les regles es cusen soles amb una vora de punt daurat. */
+
+.reel-stitch body { background: #0E141E; }
+.reel-stitch body::before { background: none; }
+#sky { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-stitch .slab { background: rgba(14, 20, 31, .9); border-color: rgba(230, 214, 170, .14); }
+.reel-stitch .slab.hero { background: rgba(14, 20, 31, .93); }
+.reel-stitch .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, sota un núvol de pluja ---------- */
+.catch { position: relative; border-radius: 14px; overflow: hidden; --s: 0; }
+.catch:not(.fora) .code { overflow: hidden; user-select: none; -webkit-user-select: none; }
+.catch.fora .code { animation: eixuga .7s ease-out; }
+@keyframes eixuga { from { box-shadow: inset 0 0 0 999px rgba(255, 222, 160, .1); } to { box-shadow: inset 0 0 0 999px rgba(255, 222, 160, 0); } }
+
+.nuvol { /* panxa de núvol grumollosa, fosca a dalt i més clara a baix */
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; cursor: ew-resize; overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(26% 22% at 12% 2%, #3A4354, transparent 72%),
+    radial-gradient(30% 24% at 44% 0%, #353E4E, transparent 72%),
+    radial-gradient(24% 20% at 74% 4%, #3A4354, transparent 72%),
+    radial-gradient(22% 18% at 96% 0%, #343D4C, transparent 72%),
+    radial-gradient(70% 40% at 50% 46%, rgba(255, 214, 150, calc(.16 * (1 - var(--s)))), transparent 70%),
+    linear-gradient(#2A3242, #1A212D 52%, #10151E);
+  box-shadow: inset 0 0 30px rgba(2, 6, 14, .7);
+  transition: transform .5s cubic-bezier(.5, 0, .8, .4), opacity .5s;
+}
+.catch.grab .nuvol { cursor: grabbing; }
+.catch.fora .nuvol { transform: translateY(-104%); opacity: 0; pointer-events: none; }
+.nuvol:focus-visible { outline: 2px solid #E2B04A; outline-offset: -3px; }
+
+.nuvol .pluja { /* només plou per sota del tros obert de l'estrip */
+  position: absolute; left: 0; right: 0; top: calc(46% + 10px); bottom: 0; pointer-events: none;
+  background: repeating-linear-gradient(100deg, transparent 0 12px, rgba(196, 214, 238, .3) 12px 13px, transparent 13px 31px) 0 0 / 62px 74px;
+  clip-path: inset(0 0 0 calc(8% + var(--s) * 84%));
+  opacity: calc(1 - var(--s)); transition: clip-path .35s ease-out, opacity .35s;
+  animation: plou .38s linear infinite;
+}
+@keyframes plou { to { background-position: -13px 74px; } }
+
+.nuvol .rip { /* l'estrip: es tanca d'esquerra a dreta a cada puntada */
+  position: absolute; left: 8%; right: 8%; top: 46%; height: 20px; pointer-events: none;
+  clip-path: inset(-24px 0 -24px calc(var(--s) * 100%)); transition: clip-path .35s ease-out;
+  filter: drop-shadow(0 0 7px rgba(255, 214, 140, .95)) drop-shadow(0 0 22px rgba(255, 200, 120, .5));
+}
+.nuvol .rip i {
+  position: absolute; inset: 0;
+  background: linear-gradient(#FFE6A8, #FFFBEA 50%, #FFD98A);
+  clip-path: polygon(0 50%, 4% 32%, 9% 55%, 14% 22%, 19% 48%, 25% 26%, 31% 58%, 37% 28%, 43% 50%, 49% 18%, 55% 50%, 61% 30%,
+    67% 60%, 73% 26%, 79% 50%, 85% 24%, 91% 54%, 96% 38%, 100% 50%, 96% 66%, 91% 82%, 85% 68%, 79% 88%, 73% 72%, 67% 92%,
+    61% 70%, 55% 86%, 49% 66%, 43% 90%, 37% 72%, 31% 94%, 25% 70%, 19% 86%, 14% 66%, 9% 88%, 4% 70%);
+}
+.catch.tiba .rip { animation: estreny .3s ease-out; }
+@keyframes estreny { 0% { transform: scaleY(.55); } 100% { transform: scaleY(1); } }
+
+.nuvol .costura { /* la costura ja feta: una vora fosca on hi havia l'estrip */
+  position: absolute; left: 8%; top: calc(46% + 9px); height: 2px; width: calc(var(--s) * 84%); pointer-events: none;
+  background: rgba(6, 8, 14, .85); box-shadow: 0 1px 0 rgba(255, 255, 255, .06); transition: width .35s ease-out;
+}
+.nuvol .punt { /* cada puntada daurada, en diagonal sobre la costura */
+  position: absolute; top: calc(46% + 10px); width: 3px; height: 17px; margin: -8.5px 0 0 -1.5px; border-radius: 2px; pointer-events: none;
+  background: #E2B04A; box-shadow: 0 0 6px rgba(240, 190, 90, .8);
+  transform: rotate(28deg); transform-origin: 50% 50%;
+  animation: cus .32s calc(var(--j) * .07s) cubic-bezier(.3, 1.4, .5, 1) both;
+}
+@keyframes cus { from { transform: rotate(28deg) scaleY(0); background: #FFF6DA; } to { transform: rotate(28deg) scaleY(1); } }
+.nuvol .agulla { /* l'agulla de plata, sempre al front de la costura */
+  position: absolute; top: calc(46% - 14px); left: calc(8% + var(--s) * 84%); width: 2px; height: 30px; pointer-events: none;
+  border-radius: 2px 2px 1px 1px; background: linear-gradient(#EEF1F5, #9AA3B0);
+  transform: rotate(-24deg); transform-origin: 50% 100%; transition: left .35s ease-out;
+  box-shadow: 0 0 4px rgba(255, 240, 210, .4);
+}
+.nuvol .agulla::before { /* l'ull, amb el fil daurat que en penja */
+  content: ""; position: absolute; left: -1px; top: 2px; width: 4px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1px #6E7684;
+}
+.nuvol .agulla::after {
+  content: ""; position: absolute; left: 1px; top: 6px; width: 1.5px; height: 160px; background: linear-gradient(rgba(226, 180, 74, .85), rgba(226, 180, 74, 0));
+  transform: rotate(48deg); transform-origin: 0 0;
+}
+.catch.tiba .agulla { animation: punxa .3s ease-out; }
+@keyframes punxa { 40% { translate: 0 6px; } }
+
+.nuvol .cue {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); margin: 0; padding: 6px 10px; border-radius: 6px;
+  background: rgba(238, 231, 212, .96); white-space: nowrap; pointer-events: none;
+  font: 800 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #2A2116;
+}
+.nuvol .cue.sub { top: 42px; font-weight: 700; font-size: 10px; letter-spacing: .14em; color: #4A3D2A; }
+.nuvol .hold { /* mantenir-lo premut cus sol; del color del fil */
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; height: 44px; padding: 0 18px;
+  border-radius: 999px; background: #D2A03A; color: #1C1408; cursor: pointer; white-space: nowrap;
+  font: 800 11px/1 var(--mono); font-style: normal; letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(2, 6, 14, .5), inset 0 -2px 0 rgba(90, 60, 10, .35);
+}
+.catch.grab .nuvol .hold { background: #E2B04A; }
+
+/* ---------- la puntada que vola del botó de copiar a l'agulla del cel ---------- */
+.vola {
+  position: fixed; z-index: 46; width: 3px; height: 14px; margin: -7px 0 0 -1.5px; border-radius: 2px; pointer-events: none;
+  background: #E2B04A; box-shadow: 0 0 8px 2px rgba(240, 190, 90, .75);
+}
+
+/* ---------- regles: es cusen soles, amb una vora de punt daurat ---------- */
+.reel-stitch .slab.rule { cursor: pointer; }
+.reel-stitch:not(.fly) .slab.rule { position: relative; }
+.sutura {
+  position: absolute; inset: 7px; z-index: 1; border-radius: 10px; pointer-events: none;
+  border: 1.5px dashed rgba(226, 180, 74, .85);
+  clip-path: inset(0 100% calc(100% - 4px) 0);
+}
+.slab.rule.lit .sutura { animation: vora 1.5s cubic-bezier(.45, 0, .35, 1) forwards; }
+@keyframes vora {
+  0% { clip-path: inset(0 100% calc(100% - 4px) 0); }
+  40% { clip-path: inset(0 0 calc(100% - 4px) 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+.sutura .ag { /* l'agulla que fa la vora de dalt */
+  position: absolute; left: 0; top: -12px; width: 2px; height: 22px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(#EEF1F5, #9AA3B0); transform: rotate(-24deg);
+}
+.slab.rule.lit .sutura .ag { animation: passa .62s cubic-bezier(.45, 0, .35, 1) forwards; }
+@keyframes passa { 0% { left: 0; opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.slab.rule.lit { border-color: rgba(226, 180, 74, .3); transition: border-color .8s 1s; }
+.reel-stitch .slab.rule:focus-visible { outline: 2px solid #E2B04A; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nuvol, .catch.fora .nuvol { transition: none; }
+  .nuvol .pluja, .nuvol .punt, .catch.tiba .rip, .catch.tiba .agulla, .catch.fora .code { animation: none; }
+  .vola { display: none; }
+  .slab.rule.lit .sutura { animation: none; clip-path: none; }
+  .slab.rule.lit .sutura .ag { animation: none; }
+}

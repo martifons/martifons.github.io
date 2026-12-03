@@ -90,6 +90,8 @@
   //   wane — la mitja lluna de l'esquerra, de dalt a baix, com una lluna que minva
   //   kindle — l arc de la perxa del fanaler que puja cap a la lluna: primer endavant i després amunt, un quart de cercle
   //   wind — una hèlix, com una clau que es cargola: un quart de volta per parada i, a cada volta sencera, un pis més avall
+  //   whip — un punt per sobre de la vora, com la costurera que tanca l'esquinç: avança cap a la dreta, cada parada passa
+  //     per sobre (amunt i davant) o per sota (avall i darrere) de la costura, i cada tercera puntada s'estira i s'apropa
   //   haul — estirar una xarxa mà sobre mà: cada parada puja i s'acosta, alternant mà esquerra i mà dreta, i cada tercera estirada la xarxa cedeix una mica
   //   feather — baixa com una ploma que cau, en arcs de pèndol: d'un extrem (amunt i inclinada) al fons de l'arc (avall i plana) i a l'altre extrem, cada vegada més avall
   //   valet — baixa per la rampa d'un pàrquing: cantonada a cantonada d'un rectangle, mig pis avall a cada gir
@@ -252,6 +254,8 @@
   // feather: ploma que cau; parells als extrems de l'arc (costat alternat, inclinada), senars al fons de l'arc
   const ploma = (k, X, baixa, fons) => { const j = Math.floor(k / 2), s = j % 2 ? 1 : -1; return k % 2 ? [0, (j + .5) * baixa + fons, 0] : [s * X, j * baixa, s * 6]; };
   // haul: mà sobre mà; x alterna de banda, y puja "puja" per parada i cada tercera cedeix un terç enrere
+  // whip: puntada k; x avança, y i z alternen per sobre i per sota de la vora, i cada tercera s'estira (s'apropa)
+  const puntada = (k, X, Y, Z) => [k * X, k % 2 ? Y : -Y, (k % 2 ? -Z : Z) + (k % 3 === 2 ? Z * .6 : 0), k % 2 ? 5 : -5];
   const estira = (k, X, puja) => [k % 2 ? X : -X, -k * puja + (k % 3 === 2 ? puja / 3 : 0), k % 2 ? 4 : -4];
   const perxa = (k, n, R) => { const t = n > 1 ? k / (n - 1) : 0, a = t * Math.PI / 2; return [R * Math.sin(a), -R * (1 - Math.cos(a)), 2 - 4 * t]; };
   // valet: rampa de pàrquing rectangular; cada parada una cantonada, i cada cantonada mig pis més avall
@@ -343,6 +347,8 @@
     ? ((v) => [v[0], v[1], -si * 240])(petal(si, 1300, 4200))
     : modo === "wind"
     ? ((v) => [v[0], v[1], -si * 220])(corda(si, 1050, 380))
+    : modo === "whip"
+    ? ((v) => [v[0], v[1], v[2] - si * 200])(puntada(si, 1250, 480, 260))
     : modo === "haul"
     ? ((v) => [v[0], v[1], -si * 240])(estira(si, 640, 1150))
     : modo === "feather"
@@ -450,6 +456,8 @@
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(petal(g, 800, 2400))
     : modo === "wind"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(corda(g, 620, 260))
+    : modo === "whip"
+    ? ((v) => [v[0], v[1], v[2] - g * 150, v[3]])(puntada(g, 760, 300, 160))
     : modo === "haul"
     ? ((v) => [v[0], v[1], -g * 160, v[2]])(estira(g, 400, 820))
     : modo === "feather"
