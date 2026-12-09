@@ -268,6 +268,8 @@
   // chain: espiral d'Arquímedes que es tanca; "R" el radi de la primera, "tanca" el que perd per parada, "pas" l'angle per parada
   const cadena = (k, R, tanca, pas, baixa) => { const a = k * pas, r = Math.max(R * .25, R - k * tanca); return [r * Math.sin(a), k * baixa, r * Math.cos(a) - R, Math.sin(a) * 4]; };
   const rueda = (k, R, paso) => { const a = k * paso; return [R * (a - Math.sin(a)), -R * (1 - Math.cos(a)), a]; };
+  // tether: un estel lligat a una estaca; cada parada puja i el fil el fa oscil·lar a banda i banda de l'ancoratge
+  const estel = (k, L, puja) => { const a = Math.sin(k * 1.1) * .55; return [L * Math.sin(a), -k * puja - L * (1 - Math.cos(a)), Math.sin(a) * 5]; };
   const parada = (si) => modo === "scrub"
     ? [si * 1450, si % 2 ? -46 : 46, -si * 120]
     : modo === "tack"
@@ -352,6 +354,8 @@
     ? ((v) => [v[0], v[1], v[2] - si * 200])(puntada(si, 1250, 480, 260))
     : modo === "haul"
     ? ((v) => [v[0], v[1], -si * 240])(estira(si, 640, 1150))
+    : modo === "tether"
+    ? ((v) => [v[0], v[1], -si * 220])(estel(si, 1300, 900))
     : modo === "feather"
     ? ((v) => [v[0], v[1], -si * 220])(ploma(si, 1000, 520, 420))
     : modo === "kindle"
@@ -463,6 +467,8 @@
     ? ((v) => [v[0], v[1], v[2] - g * 150, v[3]])(puntada(g, 760, 300, 160))
     : modo === "haul"
     ? ((v) => [v[0], v[1], -g * 160, v[2]])(estira(g, 400, 820))
+    : modo === "tether"
+    ? ((v) => [v[0], v[1], -g * 150, v[2]])(estel(g, 700, 600))
     : modo === "feather"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(ploma(g, 700, 420, 320))
     : modo === "kindle"

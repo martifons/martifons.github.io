@@ -1,0 +1,122 @@
+/* CLOUD — un camp sec a les quatre de la tarda, amb el sol fort. Un pagès ha enllaçat un núvol i el té lligat a una
+   estaca: a cada parada endavant la corda l'estira avall, el núvol s'infla i es torna gris, i comença a ploure només
+   sobre el tros de camp de sota, que es va enfosquint. Cada prompt és darrere un núvol blanc amb la seva corda: s'estira
+   avall (arrossegant o mantenint premut «Hold to pull») i a la cinquena estirada el núvol plou fins a desfer-se. En
+   copiar, una gota vola del botó al núvol del cel. Les regles es mullen soles quan es veuen. */
+
+.reel-cloud body { background: #1A1610; }
+.reel-cloud body::before { background: none; }
+#sky { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-cloud .slab { background: rgba(24, 21, 16, .9); border-color: rgba(236, 216, 170, .15); }
+.reel-cloud .slab.hero { background: rgba(24, 21, 16, .93); }
+.reel-cloud .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, darrere un núvol blanc lligat ---------- */
+.catch { position: relative; border-radius: 14px; overflow: hidden; --s: 0; }
+.catch:not(.fora) .code { overflow: hidden; user-select: none; -webkit-user-select: none; }
+.catch.fora .code { animation: moll 1s ease-out; }
+@keyframes moll { from { box-shadow: inset 0 0 0 999px rgba(120, 150, 190, .16); } to { box-shadow: inset 0 0 0 999px rgba(120, 150, 190, 0); } }
+
+.nuvol { /* cel blau de tarda amb un cúmul que l'omple; a cada estirada es fa més gris */
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; cursor: ns-resize; overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(#5D8FC4, #8DB4DA 60%, #B9D0E6);
+  transition: transform .55s cubic-bezier(.5, 0, .8, .4), opacity .55s;
+}
+.catch.grab .nuvol { cursor: grabbing; }
+.catch.fora .nuvol { transform: translateY(-104%); opacity: 0; pointer-events: none; }
+.nuvol:focus-visible { outline: 2px solid #E8C98A; outline-offset: -3px; }
+
+.nuvol .cum { /* el núvol: s'aprima cap amunt i es torna gris pissarra a cada estirada */
+  position: absolute; left: -6%; right: -6%; top: -8%; height: calc(88% - var(--s) * 34%); pointer-events: none;
+  background:
+    radial-gradient(22% 30% at 14% 70%, var(--c1), transparent 71%),
+    radial-gradient(26% 36% at 34% 58%, var(--c1), transparent 71%),
+    radial-gradient(28% 40% at 56% 52%, var(--c1), transparent 71%),
+    radial-gradient(24% 34% at 78% 62%, var(--c1), transparent 71%),
+    radial-gradient(20% 28% at 94% 72%, var(--c1), transparent 71%),
+    radial-gradient(60% 50% at 50% 30%, var(--c1), transparent 75%),
+    linear-gradient(var(--c1) 40%, transparent 41%);
+  --c1: color-mix(in srgb, #FFFFFF calc(100% - var(--s) * 70%), #5E6874);
+  filter: drop-shadow(0 10px 12px rgba(40, 60, 90, calc(.15 + var(--s) * .3)));
+  transition: height .4s ease-out;
+}
+.nuvol .cum::after { /* la panxa, més fosca */
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: 6%; height: 30%;
+  background: radial-gradient(50% 60% at 50% 70%, rgba(70, 82, 98, calc(.2 + var(--s) * .4)), transparent 70%);
+}
+.catch.tiba .cum { animation: estira .32s ease-out; }
+@keyframes estira { 40% { translate: 0 8px; } }
+
+.nuvol .pluja { /* plou des de sota el núvol, més com més s'ha estirat */
+  position: absolute; left: 10%; right: 10%; top: calc(74% - var(--s) * 34%); bottom: 0; pointer-events: none;
+  background: repeating-linear-gradient(98deg, transparent 0 13px, rgba(226, 236, 250, .55) 13px 14px, transparent 14px 29px) 0 0 / 58px 70px;
+  opacity: calc(var(--s) * 1.1 - .1); transition: top .4s ease-out, opacity .4s;
+  animation: plou .4s linear infinite;
+}
+@keyframes plou { to { background-position: -10px 70px; } }
+
+.nuvol .corda { /* la corda de cànem que baixa del núvol a l'estaca */
+  position: absolute; left: calc(50% - 2px); width: 4px; top: calc(60% - var(--s) * 30%); bottom: 26px; pointer-events: none;
+  background: repeating-linear-gradient(-30deg, #C9A46A 0 4px, #9C7A47 4px 6px); border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(60, 40, 20, .25); transition: top .4s ease-out;
+}
+.catch.tiba .corda { animation: tiba .32s ease-out; }
+@keyframes tiba { 30% { transform: scaleX(1.5); } }
+.nuvol .estaca { /* l'estaca clavada al terra, a baix de tot */
+  position: absolute; left: calc(50% - 7px); bottom: 0; width: 14px; height: 32px; pointer-events: none;
+  background: linear-gradient(90deg, #6B4A2A, #8D6539 50%, #5A3D22); border-radius: 3px 3px 0 0;
+}
+.nuvol .terra {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 14px; pointer-events: none;
+  background: linear-gradient(#B8925C, #9C7A47);
+  box-shadow: inset 0 calc(var(--s) * 14px) 0 rgba(70, 50, 30, calc(var(--s) * .5));
+}
+
+.nuvol .cue {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); margin: 0; padding: 6px 10px; border-radius: 6px;
+  background: rgba(36, 30, 20, .92); white-space: nowrap; pointer-events: none;
+  font: 800 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #FFF6E2;
+}
+.nuvol .cue.sub { top: 42px; font-weight: 700; font-size: 10px; letter-spacing: .14em; color: #F2E4C4; }
+.nuvol .hold { /* mantenir-lo premut estira sol; del color del cànem */
+  position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex; align-items: center; height: 44px; padding: 0 18px;
+  border-radius: 999px; background: #E8C98A; color: #231A0C; cursor: pointer; white-space: nowrap;
+  font: 800 11px/1 var(--mono); font-style: normal; letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(30, 24, 14, .45), inset 0 -2px 0 rgba(110, 80, 30, .35);
+}
+.catch.grab .nuvol .hold { background: #F2D9A2; }
+
+/* ---------- la gota que vola del botó de copiar al núvol del cel ---------- */
+.vola {
+  position: fixed; z-index: 46; width: 9px; height: 13px; margin: -6.5px 0 0 -4.5px; pointer-events: none;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: #CFE2F6; box-shadow: 0 0 8px 2px rgba(190, 215, 245, .6);
+}
+
+/* ---------- regles: quan es veuen, hi plou i es mullen de dalt a baix ---------- */
+.reel-cloud .slab.rule { cursor: pointer; }
+.reel-cloud:not(.fly) .slab.rule { position: relative; }
+.mulla {
+  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; overflow: hidden;
+  background: linear-gradient(rgba(70, 92, 120, .26), rgba(70, 92, 120, .1) 70%, rgba(70, 92, 120, 0));
+  clip-path: inset(0 0 100% 0);
+}
+.mulla::before { /* la ruixada que passa */
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: repeating-linear-gradient(98deg, transparent 0 13px, rgba(226, 236, 250, .35) 13px 14px, transparent 14px 29px) 0 0 / 58px 70px;
+}
+.slab.rule.lit .mulla { animation: mulla 1.6s cubic-bezier(.4, 0, .3, 1) forwards; }
+.slab.rule.lit .mulla::before { animation: ruixa 1.6s ease-out forwards, plou .4s linear infinite; }
+@keyframes mulla { to { clip-path: inset(0 0 0 0); } }
+@keyframes ruixa { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+.slab.rule.lit { border-color: rgba(150, 180, 215, .35); transition: border-color .8s .9s; }
+.reel-cloud .slab.rule > :not(.mulla) { position: relative; z-index: 1; }
+.reel-cloud .slab.rule:focus-visible { outline: 2px solid #E8C98A; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nuvol, .catch.fora .nuvol, .nuvol .cum, .nuvol .pluja, .nuvol .corda { transition: none; }
+  .nuvol .pluja, .catch.tiba .cum, .catch.tiba .corda, .catch.fora .code { animation: none; }
+  .vola { display: none; }
+  .slab.rule.lit .mulla { animation: none; clip-path: none; }
+  .slab.rule.lit .mulla::before { animation: none; }
+}
