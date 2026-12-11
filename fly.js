@@ -273,6 +273,8 @@
   const estel = (k, L, puja) => { const a = Math.sin(k * 1.1) * .55; return [L * Math.sin(a), -k * puja - L * (1 - Math.cos(a)), Math.sin(a) * 5]; };
   // coat: el corró al cel; cada parada és mitja W (amunt i avall) que avança cap a la dreta i el cel puja una mica
   const capa = (k, px, alt) => [k * px, (k % 2 ? -alt : 0) - k * 70, k % 2 ? -3 : 3];
+  // lift: un ascensor que puja pis a pis; cada parada un pis més amunt, a una banda i l'altra del replà
+  const pis = (k, X, alt) => [k % 2 ? X : -X, -k * alt, k % 2 ? -2 : 2];
   const parada = (si) => modo === "scrub"
     ? [si * 1450, si % 2 ? -46 : 46, -si * 120]
     : modo === "tack"
@@ -359,6 +361,8 @@
     ? ((v) => [v[0], v[1], -si * 240])(estira(si, 640, 1150))
     : modo === "coat"
     ? ((v) => [v[0], v[1], -si * 200])(capa(si, 1250, 820))
+    : modo === "lift"
+    ? ((v) => [v[0], v[1], -si * 200])(pis(si, 520, 1250))
     : modo === "tether"
     ? ((v) => [v[0], v[1], -si * 220])(estel(si, 1300, 900))
     : modo === "feather"
@@ -476,6 +480,8 @@
     ? ((v) => [v[0], v[1], -g * 160, v[2]])(estira(g, 400, 820))
     : modo === "coat"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(capa(g, 700, 460))
+    : modo === "lift"
+    ? ((v) => [v[0], v[1], -g * 150, v[2]])(pis(g, 380, 780))
     : modo === "tether"
     ? ((v) => [v[0], v[1], -g * 150, v[2]])(estel(g, 700, 600))
     : modo === "feather"

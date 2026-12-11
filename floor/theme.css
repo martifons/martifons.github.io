@@ -1,0 +1,111 @@
+/* FLOOR — el pis 13: cel de nit, lluna plena, mar de núvols i una catifa vermella amb vora daurada entre portes soltes
+   amb llums de llautó. A dalt, el dial de pis d'un ascensor antic que puja a cada parada i només a l'última marca el 13.
+   Cada prompt és darrere d'unes portes d'ascensor de llautó: el botó crida l'ascensor, l'indicador compta fins al 13 i
+   les portes s'obren. En copiar, una porta de la catifa s'obre i fa llum. Les regles reben una clau amb borla vermella. */
+
+.reel-floor body { background: #0B1226; }
+.reel-floor body::before { background: none; }
+#floorsky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.reel-floor .slab { background: rgba(14, 16, 28, .9); border-color: rgba(217, 182, 106, .18); }
+.reel-floor .slab.hero { background: rgba(14, 16, 28, .93); }
+.reel-floor .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, darrere d'unes portes d'ascensor ---------- */
+.lift { position: relative; border-radius: 14px; overflow: hidden; }
+.lift:not(.sec) .code { overflow: hidden; user-select: none; -webkit-user-select: none; }
+.lift.sec .code { animation: arriba 1.2s ease-out; }
+@keyframes arriba { from { box-shadow: inset 0 0 0 999px rgba(255, 196, 110, .2); } to { box-shadow: inset 0 0 0 999px rgba(255, 196, 110, 0); } }
+
+.doors {
+  position: absolute; inset: 0; z-index: 2; border-radius: 14px; cursor: pointer; overflow: hidden;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: opacity .45s ease;
+}
+.doors:focus-visible { outline: 2px solid #F2D08A; outline-offset: -3px; }
+.hoja { /* llautó raspallat, amb dos plafons */
+  position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 248, 225, .05) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #7A5A26, #C9A14E 30%, #E3C27C 48%, #B08A45 70%, #7E5D28);
+  box-shadow: inset 0 0 0 10px rgba(60, 38, 12, .18), inset 0 0 0 11px rgba(255, 236, 190, .14);
+  transition: transform .85s cubic-bezier(.6, 0, .2, 1);
+}
+.hoja.l { left: 0; border-right: 1px solid rgba(40, 24, 8, .7); }
+.hoja.r { right: 0; border-left: 1px solid rgba(255, 238, 200, .3); }
+.lift.obre .hoja.l { transform: translateX(-101%); }
+.lift.obre .hoja.r { transform: translateX(101%); }
+.lift.obre .doors > :not(.hoja) { opacity: 0; transition: opacity .2s; }
+.lift.sec .doors { opacity: 0; pointer-events: none; }
+
+.doors .ind { /* l'indicador de pis de sobre la porta: 1-12, i un forat on hauria d'anar el 13 */
+  position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px 9px; margin: 0;
+  border-radius: 6px; background: #120D08; box-shadow: inset 0 0 0 1px rgba(217, 182, 106, .35);
+  font: 800 10px/1 var(--mono); color: rgba(255, 190, 120, .22); pointer-events: none;
+}
+.doors .ind b { font-weight: inherit; min-width: 1.2em; text-align: center; transition: color .08s, text-shadow .08s; }
+.doors .ind b.x { color: transparent; }
+.doors .ind b.on { color: #FFC46E; text-shadow: 0 0 6px rgba(255, 180, 90, .9); }
+.doors .ind b.x.on { color: #FF4A3A; text-shadow: 0 0 8px rgba(255, 60, 40, .95); }
+
+.doors .cue {
+  position: absolute; left: 50%; top: 46px; transform: translateX(-50%); margin: 0; padding: 6px 10px; border-radius: 6px;
+  background: rgba(18, 13, 8, .9); white-space: nowrap; pointer-events: none;
+  font: 800 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #FFF3DA;
+}
+.doors .cue.sub { top: 74px; font-weight: 700; font-size: 10px; letter-spacing: .14em; color: #F2D08A; }
+.lift.crida .doors .cue { opacity: 0; transition: opacity .25s; }
+
+.doors .call { /* el botó de cridar: llautó, amb una fletxa amunt que s'encén */
+  position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #F4DA9A, #B08A45 60%, #6E5022);
+  box-shadow: 0 4px 14px rgba(10, 8, 20, .5), inset 0 -2px 0 rgba(70, 45, 10, .5);
+}
+.doors .call i {
+  width: 38px; height: 38px; border-radius: 50%; display: block; position: relative;
+  background: radial-gradient(circle at 40% 35%, #3A2A16, #1A120A); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .6);
+  transition: background .2s, box-shadow .2s;
+}
+.doors .call i::after {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -62%);
+  border: 8px solid transparent; border-bottom: 11px solid rgba(255, 200, 120, .45); border-top: 0;
+}
+.lift.crida .doors .call i { background: radial-gradient(circle at 40% 35%, #FFE3A6, #FFB24F); box-shadow: 0 0 16px rgba(255, 180, 80, .9); }
+.lift.crida .doors .call i::after { border-bottom-color: #5A3410; }
+.doors:hover .call, .doors:focus-visible .call { box-shadow: 0 4px 18px rgba(255, 190, 100, .35), inset 0 -2px 0 rgba(70, 45, 10, .5); }
+
+/* ---------- regles: una clau de llautó amb borla vermella que es gronxa ---------- */
+.reel-floor .slab.rule { cursor: pointer; }
+.reel-floor:not(.fly) .slab.rule { position: relative; }
+.reel-floor .slab.rule > i.clau {
+  position: absolute; top: -6px; right: 18px; width: 26px; height: 78px; z-index: 2; pointer-events: none;
+  transform-origin: 50% 0; transform: translateY(-30px) rotate(0); opacity: 0;
+}
+.slab.rule > i.clau .fob {
+  position: absolute; top: 0; left: 1px; width: 24px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #F4DA9A, #B08A45 60%, #6E5022);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45), inset 0 0 0 2px rgba(255, 240, 200, .25);
+}
+.slab.rule > i.clau .borla {
+  position: absolute; top: 32px; left: 10px; width: 6px; height: 44px; border-radius: 3px 3px 2px 2px;
+  background: repeating-linear-gradient(90deg, #B0141F 0 1px, #D8303B 1px 2px);
+  box-shadow: 0 0 0 1px rgba(80, 0, 8, .4);
+}
+.slab.rule.lit > i.clau { animation: penja 1.6s cubic-bezier(.3, 0, .3, 1) forwards; }
+@keyframes penja {
+  0% { opacity: 0; transform: translateY(-30px) rotate(0); }
+  25% { opacity: 1; transform: translateY(0) rotate(22deg); }
+  45% { transform: translateY(0) rotate(-14deg); }
+  65% { transform: translateY(0) rotate(8deg); }
+  82% { transform: translateY(0) rotate(-4deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+.slab.rule.lit { border-color: rgba(217, 182, 106, .45); transition: border-color .8s .4s; }
+.reel-floor .slab.rule > :not(.clau) { position: relative; z-index: 1; }
+.reel-floor .slab.rule:focus-visible { outline: 2px solid #F2D08A; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hoja, .doors, .lift.obre .doors > :not(.hoja) { transition: none; }
+  .lift.sec .code { animation: none; }
+  .slab.rule.lit > i.clau { animation: none; opacity: 1; transform: none; }
+}
