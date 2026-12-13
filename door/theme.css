@@ -1,0 +1,53 @@
+/* DOOR — tota la pàgina és un camp nevat de nit amb una porta vermella sola al mig i llum càlida per sota. Cada prompt
+   és darrere una porta tancada que s'obre trucant-hi. En copiar, un esclat de llum càlida. Les regles porten la ratlla de
+   llum de sota una porta, que s'encén en arribar-hi. */
+
+.reel-door body { background: #060A16; }
+.reel-door body::before { background: none; }
+#field { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-door .slab { background: rgba(7, 10, 22, .9); border-color: rgba(255, 214, 160, .16); }
+.reel-door .slab.hero { background: rgba(7, 10, 22, .93); }
+.reel-door .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, darrere una porta ---------- */
+.doorbox { position: relative; border-radius: 14px; perspective: 1400px; }
+.doorbox:not(.open) .code { user-select: none; -webkit-user-select: none; overflow: hidden; }
+.doorbox.open .code { border-color: rgba(255, 200, 130, .35); box-shadow: 0 0 40px rgba(255, 180, 100, .12) inset; transition: border-color 1s, box-shadow 1s; }
+.leaf {
+  position: absolute; inset: 0; z-index: 2; border-radius: 12px; cursor: pointer; overflow: hidden;
+  background: linear-gradient(180deg, #9A231C, #7A1914); border: 3px solid #D9DDE6;
+  transform-origin: 0 50%; transition: transform 1.2s cubic-bezier(.3, .1, .2, 1), opacity 1.2s;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.leaf:focus-visible { outline: 2px solid #CCFF00; outline-offset: 3px; }
+.leaf .panel { position: absolute; left: 12%; right: 12%; border: 2px solid rgba(40, 6, 6, .5); border-radius: 4px; }
+.leaf .panel.a { top: 8%; height: 34%; }
+.leaf .panel.b { top: 50%; height: 40%; }
+.leaf .knob { position: absolute; right: 7%; top: 52%; width: 9px; height: 9px; border-radius: 50%; background: #E7B865; }
+.leaf .glow { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #FFD696; box-shadow: 0 0 18px 4px rgba(255, 190, 110, .7); }
+.leaf .cue {
+  position: absolute; left: 0; right: 0; top: 22%; margin: 0; text-align: center; pointer-events: none;
+  font: 800 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+}
+.leaf .cue.sub { top: calc(22% + 20px); font-weight: 700; font-size: 10px; letter-spacing: .14em; color: #F4D9C0; }
+.doorbox.knock:not(.open) .leaf { animation: knock .38s; }
+@keyframes knock { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+.doorbox.open .leaf { transform: rotateY(-100deg); opacity: 0; pointer-events: none; }
+
+/* ---------- copiar: llum càlida ---------- */
+.warmth {
+  position: fixed; z-index: 60; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 220, 160, .95), rgba(255, 170, 90, 0) 70%);
+  animation: warmth 1.1s ease-out forwards;
+}
+@keyframes warmth { to { transform: scale(14); opacity: 0; } }
+
+/* ---------- regles: la ratlla de llum de sota la porta ---------- */
+.reel-door .slab.rule { position: relative; overflow: hidden; }
+.sill { position: absolute; left: 10%; right: 10%; bottom: 0; height: 3px; background: #FFD696; opacity: 0; box-shadow: 0 0 24px 6px rgba(255, 190, 110, .55); transition: opacity 1.2s; }
+.slab.rule.lit .sill { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .sill, .warmth { transition: none; animation: none; }
+}
