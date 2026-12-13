@@ -1,0 +1,133 @@
+/* BILL (reel111) — la cambra del castell de la Bella Dorment: pedra grisa amb pols, un llit amb dosser, una finestra amb un
+   raig de llum i un esbarzer amb roses vermelles que creix per les vores a cada parada. Cada prompt és dins d'un rotllo
+   segellat amb una cinta vermella que es desenrotlla arrossegant cap avall. Un llibre de comptes va sumant imports.
+   Paleta: pedra grisa, rosa esvaït i, com a únic color fort, el vermell de les roses i la cinta. */
+
+.reel-bill body { background: #17151A; }
+.reel-bill body::before { background: none; }
+
+#room { position: fixed; inset: 0; z-index: 1; overflow: hidden; --g: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 9, 12, .5) 0%, rgba(10, 9, 12, 0) 35%, rgba(10, 9, 12, .55) 100%),
+    repeating-linear-gradient(0deg, #121014 0 2px, transparent 2px 64px),
+    repeating-linear-gradient(90deg, #121014 0 2px, transparent 2px 120px),
+    linear-gradient(180deg, #3A373D 0%, #2B292F 60%, #1D1B21 100%); }
+#room .raig { position: absolute; left: 58%; top: -10vh; width: 26vw; height: 110vh; transform: skewX(-14deg); transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(240, 214, 214, .2), rgba(240, 214, 214, 0) 85%); animation: raig 8s ease-in-out infinite; }
+@keyframes raig { 50% { opacity: .65; } }
+#room .fons { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; opacity: .75; }
+#room .terra { position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(180deg, #25222A, #17151A); box-shadow: 0 -10px 30px rgba(0, 0, 0, .4); }
+#room .esb { position: absolute; top: 0; width: 22vw; max-width: 300px; height: 100%; }
+#room .e-esq { left: 0; }
+#room .e-dre { right: 0; transform: scaleX(-1); }
+#room .tija { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--g)); transition: stroke-dashoffset .8s ease-out; }
+#room .rosa { opacity: 0; transform-box: fill-box; transition: opacity .6s; }
+#room .rosa.r1, #room .rosa.r2 { opacity: 0; }
+#room.r1 .rosa.r1, #room.r2 .rosa.r2, #room.r3 .rosa.r3, #room.r4 .rosa.r4, #room.r5 .rosa.r5, #room.r6 .rosa.r6, #room.r7 .rosa.r7, #room.r8 .rosa.r8 { opacity: 1; }
+#room .pols { position: absolute; inset: 0; pointer-events: none; }
+#room .pols i { position: absolute; top: -4%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: rgba(238, 224, 224, .55);
+  animation: pols var(--d) linear var(--w) infinite; }
+@keyframes pols { from { transform: translate(0, 0); } 50% { transform: translate(24px, 55vh); } to { transform: translate(-10px, 110vh); } }
+#room .puf { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(220, 205, 205, .5), rgba(220, 205, 205, 0)); animation: puf 1.5s ease-out forwards; }
+@keyframes puf { from { transform: scale(.3); opacity: 1; } to { transform: scale(2.6) translateY(-30px); opacity: 0; } }
+#room .zz { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
+#room .zz i { position: absolute; color: #F0D2D2; font: 800 26px/1 var(--mono); font-style: normal; animation: zz 2.2s ease-out forwards; }
+@keyframes zz { from { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: 1; } to { transform: translate(40px, -90px) scale(1.4); opacity: 0; } }
+
+/* el llibre de comptes */
+#ledger { position: fixed; right: 14px; top: 78px; z-index: 40; width: 214px; padding: 12px 14px; background: rgba(238, 226, 205, .94); color: #2B2024;
+  font: 700 12px/1.55 var(--mono); border-top: 5px solid #C8283A; pointer-events: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+#ledger b { display: block; margin-bottom: 4px; padding-bottom: 4px; border-bottom: 2px dashed #8A7B6B; color: #A81E2E; font-size: 13px; letter-spacing: .1em; }
+#ledger .l, #ledger .tot { display: flex; justify-content: space-between; gap: 8px; }
+#ledger .l { color: #6B5F55; }
+#ledger .l.on { color: #2B2024; }
+#ledger .tot { margin-top: 4px; padding-top: 4px; border-top: 2px dashed #8A7B6B; font-weight: 800; }
+
+/* receipt */
+#rebut { position: fixed; left: 50%; bottom: -260px; z-index: 60; width: 244px; margin-left: -122px; padding: 14px 16px 18px; background: #EEE2CD; color: #2B2024;
+  font: 700 12.5px/1.6 var(--mono); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); border-top: 6px solid #C8283A; }
+#rebut.on { animation: rebut 2.8s ease-out forwards; }
+#rebut.fixe { bottom: 24px; }
+#rebut b { display: block; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 2px dashed #8A7B6B; font-size: 13px; color: #A81E2E; }
+#rebut div { display: flex; justify-content: space-between; gap: 10px; }
+#rebut .stamp { display: block; margin: 8px auto; width: max-content; padding: 6px 12px; border: 3px solid #A81E2E; border-radius: 6px; color: #A81E2E; text-align: center; font-weight: 800; letter-spacing: .1em; transform: rotate(-8deg); }
+@keyframes rebut { 0% { transform: translateY(0); } 22%, 78% { transform: translateY(-300px); } 100% { transform: translateY(0); } }
+
+.reel-bill .slab { background: rgba(24, 22, 28, .93); border-color: rgba(238, 226, 205, .13); transition: border-color .6s, box-shadow .6s; }
+.reel-bill .slab.hero { border-color: rgba(200, 40, 58, .55); }
+.reel-bill .slab.pagat { border-color: #D9AFAF; box-shadow: 0 0 0 1px #D9AFAF, 0 0 50px rgba(217, 175, 175, .14); }
+.reel-bill .num { background: #C8283A; box-shadow: none; color: #FFFFFF; }
+
+/* el vídeo és 4:3: targeta estreta i tires de plans a tot l'ample */
+.reel-bill .slab.narrow { width: 520px; }
+.reel-bill.fly .slab.narrow { width: min(520px, calc((min(68vh, 660px) - 74px) * var(--arn) + 32px)); }
+.reel-bill .step-img { margin: 16px 0 0; }
+.reel-bill .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- el rotllo ---------- */
+.gbox { --u: 0; position: relative; overflow: hidden; border-radius: 12px; }
+.gbox .code { height: calc(min(68vh, 660px) - 164px); }
+.gbox .tapa { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 12px; touch-action: none; cursor: ns-resize; user-select: none; -webkit-user-select: none; color: #2B2024; }
+.gbox .tapa::before { content: ""; position: absolute; inset: 0; clip-path: inset(calc(var(--u) * 100%) 0 0 0);
+  background: repeating-linear-gradient(0deg, rgba(120, 95, 60, .08) 0 2px, transparent 2px 9px), linear-gradient(180deg, #E4D4B6, #D3C09B); }
+.gbox .tapa:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -3px; }
+.gbox .rotllo { position: absolute; left: 0; right: 0; top: calc((100% - 24px) * var(--u)); height: 24px; border-radius: 12px;
+  background: linear-gradient(180deg, #F3E8D0, #BBA67F 60%, #8E7C5C); box-shadow: 0 6px 12px rgba(0, 0, 0, .4); }
+.gbox.open .tapa { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .5s .2s, visibility 0s .8s; }
+.gbox .diu, .gbox .segell, .gbox .fil, .gbox .serveix { opacity: max(0, calc(1 - var(--u) * 4)); }
+.gbox .segell { position: absolute; left: 50%; top: 50%; width: 84px; height: 105px; margin: -52px 0 0 -42px; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); }
+.gbox .segell .cinta { fill: #C8283A; }
+.gbox .diu { position: absolute; left: 14px; top: 38px; max-width: 70%; font: 700 12.5px/1.35 var(--mono); }
+.gbox .fil { position: absolute; left: 14px; right: 14px; bottom: 74px; height: 3px; background: rgba(43, 32, 36, .2); }
+.gbox .fil i { display: block; width: 0; height: 100%; background: #A81E2E; }
+.gbox .serveix { position: absolute; left: 14px; bottom: 14px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: #2B2024; color: #F6EDDC; font: 800 14px/1 var(--body); cursor: pointer; }
+.gbox .serveix:focus-visible { outline: 3px solid #A81E2E; outline-offset: 3px; }
+
+.reel-bill .slab.rule { border-top: 4px solid #6E6A74; cursor: pointer; overflow: hidden; transition: border-color .6s, box-shadow .6s; }
+.reel-bill .slab.rule.dorm { border-top-color: #C8283A; }
+.reel-bill .slab.rule .toc { display: inline-block; margin-top: 8px; padding: 8px 12px; border: 2px solid currentColor; color: #BDB8C2; font: 800 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.reel-bill .slab.rule.dorm .toc { color: #E8C1C1; }
+.reel-bill .compte2 { margin: 4px 0 16px; padding: 14px 16px; background: #EEE2CD; color: #2B2024; font: 600 13px/1.6 var(--mono); border-top: 6px solid #C8283A; }
+.reel-bill .compte2 div { display: flex; justify-content: space-between; gap: 12px; }
+.reel-bill .compte2 .h { font-weight: 800; color: #A81E2E; }
+.reel-bill .compte2 .tot { margin-top: 8px; padding-top: 8px; border-top: 2px dashed #8A7B6B; font-weight: 800; }
+
+@media (max-width: 1100px) {
+  #ledger { width: auto; top: 64px; right: 10px; padding: 6px 10px; }
+  #ledger b, #ledger .l { display: none; }
+  #ledger .tot { margin: 0; padding: 0; border: 0; gap: 10px; }
+}
+@media (max-width: 760px) {
+  .reel-bill.fly .slab.narrow { width: min(88vw, 420px); }
+  .gbox .code { height: calc(100svh - 386px); }
+  #room .esb { width: 30vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #room .raig, #room .pols i, #room .puf, #rebut.on, #room .zz i { animation: none; }
+  #room .tija, #room .rosa, .reel-bill .slab, .gbox .tapa { transition: none; }
+  #room .pols { display: none; }
+  #rebut.on { bottom: 24px; }
+}
+
+@media (max-width: 760px), (max-height: 900px) {
+  .reel-bill .watch { margin-top: 12px; padding-top: 10px; }
+  .reel-bill .watch .k { margin-bottom: 6px; }
+  .reel-bill .beats { margin-top: 8px; }
+  .reel-bill .num { margin-bottom: 10px; }
+  .reel-bill .step-img { margin-top: 10px; }
+  .reel-bill .slab p { font-size: 15px; line-height: 1.45; }
+  .reel-bill h2.big { margin-bottom: 10px; }
+}
+@media (min-width: 761px) {
+  .reel-bill .slab:not(.wide):not(.rule) { padding-top: 20px; padding-bottom: 20px; }
+  .reel-bill .step-img { margin-top: 12px; }
+}
+@media (min-width: 761px) and (max-height: 900px) {
+  .reel-bill h2.big { font-size: 34px; }
+  .reel-bill .slab p { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+  .reel-bill .beats li { padding-top: 2px; padding-bottom: 2px; }
+  .reel-bill .beats li::before { top: 8px; }
+  .reel-bill .tags { margin-top: 10px; }
+  .reel-bill .compte2 { margin-bottom: 10px; padding: 10px 14px; }
+}
