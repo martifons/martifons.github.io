@@ -100,6 +100,7 @@
   //   orbit — un anillo: se aleja dando la vuelta y vuelve al punto de partida, como quien rodea un coche
   //   booth — llegeix com tires de fotomaton: quatre parades avall i després la columna següent a la dreta
   //   bays — com un cotxe buscant plaça: recorre una fila de quatre places, baixa a la fila següent i torna en sentit contrari
+  //   chute — baixa en ziga-zaga, com una moneda que rodola pels carrils d una màquina de monedes, d un costat a l altre
   //   belt — com la cinta de la caixa: tot en una fila recta cap a la dreta, sense pujar ni baixar
   //   slide — com una copa que el cambrer fa lliscar per la barra: cap a la dreta i cap al fons, amb la corba suau del taulell
   const modo = document.documentElement.dataset.fly || "drift";
@@ -383,6 +384,8 @@
     ? [Math.sin(si * 1.3) * 700, Math.cos(si * 1.3) * 380, -si * 1400]
     : modo === "booth"
     ? [Math.floor(si / 4) * 1500 + (si % 2 ? 40 : -40), (si % 4) * 1000, -si * 200]
+    : modo === "chute"
+    ? [si % 2 ? 620 : -620, si * 950, -si * 260]
     : modo === "belt"
     ? [si * 1500, 0, -si * 200]
     : modo === "slide"
@@ -502,6 +505,8 @@
     ? [Math.sin(g * 1.3) * 360, Math.cos(g * 1.3) * 220, -g * 900, Math.sin(g) * 3]
     : modo === "booth"
     ? [Math.floor(g / 4) * 700, (g % 4) * 820, -g * 150, g % 2 ? 2 : -2]
+    : modo === "chute"
+    ? [g % 2 ? 320 : -320, g * 760, -g * 180, g % 2 ? 4 : -4]
     : modo === "belt"
     ? [g * 720, g % 2 ? -40 : 40, -g * 150, g % 2 ? 2 : -2]
     : modo === "slide"
