@@ -1,0 +1,113 @@
+/* HOPE (reel112) — control de seguretat d'un aeroport: plaques de llum en perspectiva que s'apaguen fila a fila, fum negre
+   pel sostre i una cinta amb maletes. Cada prompt és dins d'una maleta granat que passa per l'escàner de raigs X.
+   Paleta: gris fred d'aeroport, el granat de l'abric de la Pandora i, com a accent, el blau dels guants. */
+
+.reel-hope body { background: #14191D; }
+.reel-hope body::before { background: none; }
+
+#room { position: fixed; inset: 0; z-index: 1; overflow: hidden; --g: 0; background: linear-gradient(180deg, #49535B 0%, #39424A 45%, #262D33 100%); }
+#room .sostre { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#room .llum { fill: #F1F6F8; transition: fill .12s; }
+#room.off1 .f1, #room.off2 .f2, #room.off3 .f3, #room.off4 .f4, #room.off5 .f5, #room.off6 .f6, #room.off7 .f7, #room.off8 .f8 { fill: #2B3339; }
+#room .fum { position: absolute; left: -10%; right: -10%; top: -12%; height: 46%; opacity: calc(var(--g) * .95); transform: translateY(calc((1 - var(--g)) * -40%)); transition: opacity .8s, transform .8s;
+  background: radial-gradient(40% 62% at 22% 12%, rgba(5, 6, 7, .95), rgba(5, 6, 7, 0)), radial-gradient(44% 70% at 55% 8%, rgba(5, 6, 7, .95), rgba(5, 6, 7, 0)), radial-gradient(40% 58% at 84% 14%, rgba(5, 6, 7, .95), rgba(5, 6, 7, 0)); }
+#room .cinta { position: absolute; left: 0; right: 0; bottom: 7vh; height: 90px; overflow: hidden; }
+#room .tren { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 74px; padding-right: 74px; width: max-content; animation: tren 60s linear infinite; }
+@keyframes tren { to { transform: translateX(0); } from { transform: translateX(-50%); } }
+#room .mal { position: relative; flex: none; border-radius: 10px 10px 4px 4px; }
+#room .mal b { position: absolute; left: 50%; top: -7px; width: 28px; height: 9px; margin-left: -14px; border: 3px solid #1B2126; border-bottom: 0; border-radius: 6px 6px 0 0; }
+#room .mal u { position: absolute; left: 6px; right: 6px; top: 12px; height: 3px; background: #3D5747; }
+#room .vora { position: absolute; left: 0; right: 0; bottom: 0; height: 7vh; background: linear-gradient(180deg, #11161A 0 14px, #77828B 14px 18px, #4A545C 18px 100%); }
+#room .puf { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: radial-gradient(circle, rgba(6, 7, 8, .85), rgba(6, 7, 8, 0) 68%); opacity: 0; animation: puf 1.6s ease-out forwards; }
+@keyframes puf { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: translateY(-38vh) scale(3.4); } }
+
+/* el llibre de comptes */
+#ledger { position: fixed; right: 14px; top: 78px; z-index: 40; width: 214px; padding: 12px 14px; background: rgba(233, 237, 240, .95); color: #1B2126;
+  font: 700 12px/1.55 var(--mono); border-top: 5px solid #1F6FA8; pointer-events: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+#ledger b { display: block; margin-bottom: 4px; padding-bottom: 4px; border-bottom: 2px dashed #8A969F; color: #8A2437; font-size: 13px; letter-spacing: .1em; }
+#ledger .l, #ledger .tot { display: flex; justify-content: space-between; gap: 8px; }
+#ledger .l { color: #56616A; }
+#ledger .l.on { color: #1B2126; }
+#ledger .tot { margin-top: 4px; padding-top: 4px; border-top: 2px dashed #8A969F; font-weight: 800; }
+
+/* receipt */
+#rebut { position: fixed; left: 50%; bottom: -260px; z-index: 60; width: 244px; margin-left: -122px; padding: 14px 16px 18px; background: #E9EDF0; color: #1B2126;
+  font: 700 12.5px/1.6 var(--mono); box-shadow: 0 16px 40px rgba(0, 0, 0, .5); border-top: 6px solid #1F6FA8; }
+#rebut.on { animation: rebut 2.8s ease-out forwards; }
+#rebut.fixe { bottom: 24px; }
+#rebut b { display: block; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 2px dashed #8A969F; font-size: 13px; color: #8A2437; }
+#rebut div { display: flex; justify-content: space-between; gap: 10px; }
+#rebut .stamp { display: block; margin: 8px auto; width: max-content; padding: 6px 12px; border: 3px solid #8A2437; border-radius: 6px; color: #8A2437; text-align: center; font-weight: 800; letter-spacing: .1em; transform: rotate(-8deg); }
+@keyframes rebut { 0% { transform: translateY(0); } 22%, 78% { transform: translateY(-300px); } 100% { transform: translateY(0); } }
+
+.reel-hope .slab { background: rgba(20, 25, 29, .93); border-color: rgba(233, 237, 240, .13); transition: border-color .6s, box-shadow .6s; }
+.reel-hope .slab.hero { border-color: rgba(31, 111, 168, .55); }
+.reel-hope .slab.passat { border-color: #8FC7EA; box-shadow: 0 0 0 1px #8FC7EA, 0 0 50px rgba(143, 199, 234, .14); }
+.reel-hope .num { background: #1F6FA8; box-shadow: none; color: #FFFFFF; }
+
+/* el vídeo és 4:3: targeta estreta i tires de plans a tot l'ample */
+.reel-hope .slab.narrow { width: 520px; }
+.reel-hope.fly .slab.narrow { width: min(520px, calc((min(68vh, 660px) - 74px) * var(--arn) + 32px)); }
+.reel-hope .step-img { margin: 16px 0 0; }
+.reel-hope .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- la maleta i l'escàner ---------- */
+.gbox { --u: 0; position: relative; overflow: hidden; border-radius: 12px; }
+.gbox .code { height: calc(min(68vh, 660px) - 164px); }
+.gbox .tapa { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 12px; touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; color: #1B2126; }
+.gbox .closa { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--u) * 100%)); background: linear-gradient(180deg, #D5DCE1, #B3BDC5 72%, #20272C 72%, #161B1F); }
+.gbox .tapa:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -3px; }
+.gbox .maleta { position: absolute; left: calc(50% + var(--u) * 30%); top: 22%; width: 62%; height: 52%; transform: translateX(-50%); filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .3)); }
+.gbox .raigx { position: absolute; top: 0; bottom: 0; left: calc(var(--u) * 100%); width: 90px; margin-left: -90px; opacity: min(1, calc(var(--u) * 12));
+  background: linear-gradient(90deg, rgba(31, 111, 168, 0), rgba(110, 196, 245, .55)); border-right: 4px solid #D9F1FF; }
+.gbox.open .tapa { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .4s .1s, visibility 0s .6s; }
+.gbox .serveix { opacity: max(0, calc(1 - var(--u) * 5)); }
+.gbox .diu { position: absolute; left: 16px; top: 14px; font: 700 13px/1.4 var(--mono); }
+.gbox .serveix { position: absolute; left: 14px; bottom: 14px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: #E9EDF0; color: #1B2126; font: 800 14px/1 var(--body); cursor: pointer; }
+.gbox .serveix:focus-visible { outline: 3px solid #6EC4F5; outline-offset: 3px; }
+
+.reel-hope .slab.rule { border-top: 4px solid #6E6A74; cursor: pointer; overflow: hidden; transition: border-color .6s, box-shadow .6s; }
+.reel-hope .slab.rule.net { border-top-color: #1F6FA8; }
+.reel-hope .slab.rule .toc { display: inline-block; margin-top: 8px; padding: 8px 12px; border: 2px solid currentColor; color: #BDB8C2; font: 800 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.reel-hope .slab.rule.net .toc { color: #A9D8F4; }
+.reel-hope .compte2 { margin: 4px 0 16px; padding: 14px 16px; background: #E9EDF0; color: #1B2126; font: 600 13px/1.6 var(--mono); border-top: 6px solid #1F6FA8; }
+.reel-hope .compte2 div { display: flex; justify-content: space-between; gap: 12px; }
+.reel-hope .compte2 .h { font-weight: 800; color: #8A2437; }
+.reel-hope .compte2 .tot { margin-top: 8px; padding-top: 8px; border-top: 2px dashed #8A969F; font-weight: 800; }
+
+@media (max-width: 1100px) {
+  #ledger { width: auto; top: 64px; right: 10px; padding: 6px 10px; }
+  #ledger b, #ledger .l { display: none; }
+  #ledger .tot { margin: 0; padding: 0; border: 0; gap: 10px; }
+}
+@media (max-width: 760px) {
+  .reel-hope.fly .slab.narrow { width: min(88vw, 420px); }
+  .gbox .code { height: calc(100svh - 386px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #room .tren, #room .puf, #rebut.on { animation: none; }
+  #room .llum, #room .fum, .reel-hope .slab, .gbox .tapa { transition: none; }
+  #rebut.on { bottom: 24px; }
+}
+
+@media (max-width: 760px), (max-height: 900px) {
+  .reel-hope .watch { margin-top: 12px; padding-top: 10px; }
+  .reel-hope .watch .k { margin-bottom: 6px; }
+  .reel-hope .beats { margin-top: 8px; }
+  .reel-hope .num { margin-bottom: 10px; }
+  .reel-hope .step-img { margin-top: 10px; }
+  .reel-hope .slab p { font-size: 15px; line-height: 1.45; }
+  .reel-hope h2.big { margin-bottom: 10px; }
+}
+@media (min-width: 761px) {
+  .reel-hope .slab:not(.wide):not(.rule) { padding-top: 20px; padding-bottom: 20px; }
+  .reel-hope .step-img { margin-top: 12px; }
+}
+@media (min-width: 761px) and (max-height: 900px) {
+  .reel-hope h2.big { font-size: 34px; }
+  .reel-hope .slab p { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+  .reel-hope .beats li { padding-top: 2px; padding-bottom: 2px; }
+  .reel-hope .beats li::before { top: 8px; }
+  .reel-hope .tags { margin-top: 10px; }
+  .reel-hope .compte2 { margin-bottom: 10px; padding: 10px 14px; }
+}
