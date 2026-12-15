@@ -101,6 +101,7 @@
   //   booth — llegeix com tires de fotomaton: quatre parades avall i després la columna següent a la dreta
   //   bays — com un cotxe buscant plaça: recorre una fila de quatre places, baixa a la fila següent i torna en sentit contrari
   //   chute — baixa en ziga-zaga, com una moneda que rodola pels carrils d una màquina de monedes, d un costat a l altre
+  //   aisle — baixa pel passadís d un cinema cap a la pantalla: cada parada una fila més avall i més endavant, un seient a cada banda
   //   belt — com la cinta de la caixa: tot en una fila recta cap a la dreta, sense pujar ni baixar
   //   slide — com una copa que el cambrer fa lliscar per la barra: cap a la dreta i cap al fons, amb la corba suau del taulell
   const modo = document.documentElement.dataset.fly || "drift";
@@ -386,6 +387,8 @@
     ? [Math.floor(si / 4) * 1500 + (si % 2 ? 40 : -40), (si % 4) * 1000, -si * 200]
     : modo === "chute"
     ? [si % 2 ? 620 : -620, si * 950, -si * 260]
+    : modo === "aisle"
+    ? [si % 2 ? 520 : -520, si * 420, -si * 1150]
     : modo === "belt"
     ? [si * 1500, 0, -si * 200]
     : modo === "slide"
@@ -507,6 +510,8 @@
     ? [Math.floor(g / 4) * 700, (g % 4) * 820, -g * 150, g % 2 ? 2 : -2]
     : modo === "chute"
     ? [g % 2 ? 320 : -320, g * 760, -g * 180, g % 2 ? 4 : -4]
+    : modo === "aisle"
+    ? [g % 2 ? 300 : -300, g * 260, -g * 780, g % 2 ? -2 : 2]
     : modo === "belt"
     ? [g * 720, g % 2 ? -40 : 40, -g * 150, g % 2 ? 2 : -2]
     : modo === "slide"

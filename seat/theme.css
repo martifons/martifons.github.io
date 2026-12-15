@@ -1,0 +1,77 @@
+/* SEAT — una sala de cinema dels anys 30, buida. Cada prompt és darrere un teló de vellut; en copiar, salten crispetes;
+   les regles són entrades amb la matriu que es talla. */
+
+.reel-seat body { background: #080506; }
+.reel-seat body::before { background: none; }
+#house { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.reel-seat .slab { background: rgba(12, 7, 9, .9); border-color: rgba(214, 224, 240, .16); }
+.reel-seat .slab.hero { background: rgba(12, 7, 9, .93); }
+.reel-seat .step-img img { max-height: 19vh; }
+
+/* ---------- el prompt, darrere el teló ---------- */
+.stagebox { position: relative; border-radius: 14px; overflow: hidden; }
+.stagebox:not(.open) .code { user-select: none; -webkit-user-select: none; overflow: hidden; }
+.stagebox.open .code { border-color: rgba(214, 224, 240, .34); box-shadow: 0 0 44px rgba(190, 208, 235, .1) inset; transition: border-color 1s, box-shadow 1s; }
+.velvet {
+  position: absolute; inset: 0; z-index: 2; border-radius: 12px; cursor: pointer; overflow: hidden;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.velvet:focus-visible { outline: 2px solid #CCFF00; outline-offset: -4px; }
+.velvet .half {
+  position: absolute; top: 0; bottom: 0; width: 50.5%;
+  background: repeating-linear-gradient(90deg, #3E070D 0 3px, #6E1019 9px, #8A1620 14px, #5A0C14 21px, #3E070D 26px);
+  transition: transform 1.5s cubic-bezier(.6, .02, .2, 1);
+}
+.velvet .half.l { left: 0; transform-origin: left; }
+.velvet .half.r { right: 0; transform-origin: right; }
+.velvet .valance {
+  position: absolute; left: 0; right: 0; top: 0; height: 22px;
+  background: radial-gradient(circle at 14px 4px, #7C131C 13px, transparent 14px) 0 0 / 28px 22px repeat-x;
+  border-top: 2px solid #B8893A; transition: transform 1s .3s ease-in;
+}
+.velvet .cue {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); margin: 0; padding: 12px 18px 13px; white-space: nowrap; text-align: center;
+  background: #0B0608; border: 1px solid #B8893A; border-radius: 6px; transition: opacity .3s;
+}
+.velvet .cue b { display: block; font: 800 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #FFFFFF; }
+.velvet .cue span { display: block; margin-top: 8px; font: 600 11px/1 var(--mono); color: #E8C98E; }
+.stagebox.open .half.l { transform: scaleX(.02); }
+.stagebox.open .half.r { transform: scaleX(.02); }
+.stagebox.open .valance { transform: translateY(-110%); }
+.stagebox.open .velvet { pointer-events: none; }
+.stagebox.open .cue { opacity: 0; }
+
+/* ---------- copiar: crispetes ---------- */
+.pop {
+  position: fixed; z-index: 60; width: 17px; height: 15px; margin: -8px 0 0 -8px; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(circle at 30% 35%, #FFFDF2 0 32%, transparent 33%),
+    radial-gradient(circle at 70% 30%, #FFF6D6 0 30%, transparent 31%),
+    radial-gradient(circle at 50% 70%, #FFEFB8 0 34%, transparent 35%),
+    radial-gradient(circle at 50% 48%, #D9A441 0 14%, transparent 15%);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45));
+  animation: pop 1.25s cubic-bezier(.2, .7, .5, 1) forwards;
+}
+@keyframes pop {
+  0% { opacity: 0; transform: translate(0, 0) scale(.2); }
+  10% { opacity: 1; }
+  45% { opacity: 1; transform: translate(calc(var(--x) * .7), var(--y)) rotate(calc(var(--g) * .6)) scale(var(--s)); }
+  100% { opacity: 0; transform: translate(var(--x), 120px) rotate(var(--g)) scale(var(--s)); }
+}
+
+/* ---------- regles: entrades amb matriu ---------- */
+.reel-seat .slab.rule { position: relative; padding-bottom: 46px; }
+.stub {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 30px; display: grid; place-items: center; pointer-events: none;
+  background: #E9D9B4; color: #5A0C14; border-top: 2px dashed #0B0608; border-radius: 0 0 14px 14px;
+  font: 800 11px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase;
+  transform-origin: left top; transition: transform .8s cubic-bezier(.3, 1.3, .5, 1);
+}
+.slab.rule.torn .stub { transform: translateY(7px) rotate(2.4deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .velvet .half, .velvet .valance, .stub, .pop { transition: none; animation: none; }
+}
+
+/* el rètol de la secció, sobre la cortina vermella: en blanc */
+.reel-seat #now, .reel-seat #top b { color: #FFFFFF; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
