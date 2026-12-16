@@ -61,7 +61,7 @@
 }
 
 /* ---------- regles: targetes amb una filera de bombetes ---------- */
-.reel-coin .slab.rule { position: relative; overflow: hidden; }
+.reel-coin .slab.rule { overflow: hidden; }
 .marquee { position: absolute; left: 8%; right: 8%; bottom: 8px; display: flex; justify-content: space-between; pointer-events: none; }
 .marquee .bulb { width: 6px; height: 6px; animation: none; opacity: .15; transition: opacity .6s; transition-delay: calc(var(--i) * .08s); }
 .slab.rule.lit .marquee .bulb { opacity: 1; }
@@ -69,3 +69,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bulb, .glass, .fortune, .glass .coin { transition: none; animation: none; }
 }
+
+/* sense vol, la targeta necessita ser el contenidor dels adorns; amb vol ja és absolute i no s'ha de tocar */
+.reel-coin:not(.fly) .slab.rule { position: relative; }

@@ -60,7 +60,7 @@
 }
 
 /* ---------- regles: entrades amb matriu ---------- */
-.reel-seat .slab.rule { position: relative; padding-bottom: 46px; }
+.reel-seat .slab.rule { padding-bottom: 46px; overflow: visible; } /* la matriu penja per sota quan s'estripa */
 .stub {
   position: absolute; left: 0; right: 0; bottom: 0; height: 30px; display: grid; place-items: center; pointer-events: none;
   background: #E9D9B4; color: #5A0C14; border-top: 2px dashed #0B0608; border-radius: 0 0 14px 14px;
@@ -75,3 +75,6 @@
 
 /* el rètol de la secció, sobre la cortina vermella: en blanc */
 .reel-seat #now, .reel-seat #top b { color: #FFFFFF; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+
+/* sense vol, la targeta necessita ser el contenidor dels adorns; amb vol ja és absolute i no s'ha de tocar */
+.reel-seat:not(.fly) .slab.rule { position: relative; }

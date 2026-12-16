@@ -44,10 +44,13 @@
 @keyframes warmth { to { transform: scale(14); opacity: 0; } }
 
 /* ---------- regles: la ratlla de llum de sota la porta ---------- */
-.reel-door .slab.rule { position: relative; overflow: hidden; }
+.reel-door .slab.rule { overflow: hidden; }
 .sill { position: absolute; left: 10%; right: 10%; bottom: 0; height: 3px; background: #FFD696; opacity: 0; box-shadow: 0 0 24px 6px rgba(255, 190, 110, .55); transition: opacity 1.2s; }
 .slab.rule.lit .sill { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .leaf, .sill, .warmth { transition: none; animation: none; }
 }
+
+/* sense vol, la targeta necessita ser el contenidor dels adorns; amb vol ja és absolute i no s'ha de tocar */
+.reel-door:not(.fly) .slab.rule { position: relative; }
