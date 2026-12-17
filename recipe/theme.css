@@ -1,0 +1,107 @@
+/* RECIPE (T19) — cuina de nit: rajoles crema apagades, coure, fusta, davantal mostassa i farina blanca. */
+.reel-recipe body { background: #1E1914; }
+.reel-recipe body::before { background: none; }
+
+#kitchen { position: fixed; inset: 0; z-index: 1; overflow: hidden; --g: 0; --m: 0; background: radial-gradient(70vw 60vh at 50% 18%, rgba(255, 214, 150, calc(.07 + var(--g) * .13)), rgba(255, 214, 150, 0) 70%), repeating-linear-gradient(0deg, rgba(12, 9, 6, .5) 0 2px, transparent 2px 58px), repeating-linear-gradient(90deg, rgba(12, 9, 6, .5) 0 2px, transparent 2px 58px), linear-gradient(180deg, #3A3228 0%, #2D261E 60%, #1D1813 100%); }
+#kitchen .penjador { position: absolute; left: 5vw; top: 15vh; width: 160px; height: 280px; }
+#kitchen .ganxo { position: absolute; left: 60px; top: 0; width: 40px; }
+#kitchen .ganxo svg, #kitchen .gira svg { display: block; width: 100%; height: auto; }
+#kitchen .davantal { position: absolute; left: 0; top: 30px; width: 160px; transition: transform 1.3s cubic-bezier(.5, 0, .3, 1); }
+#kitchen .gira { transform-origin: 50% 3%; filter: drop-shadow(6px 10px 10px rgba(0, 0, 0, .35)); }
+#kitchen .gira.balla { animation: gronxa 1.6s ease-out; }
+@keyframes gronxa { 15% { transform: rotate(6deg); } 40% { transform: rotate(-4deg); } 65% { transform: rotate(2deg); } 85% { transform: rotate(-.8deg); } }
+#kitchen.torn .davantal { transform: translate(16vw, 50vh) rotate(-14deg) scale(.9); }
+#kitchen .barra { position: absolute; right: 6vw; top: 12vh; display: flex; justify-content: space-around; width: min(26vw, 300px); height: 6px; border-radius: 3px; background: #8F6E38; }
+#kitchen .barra i { position: relative; width: 5px; height: 64px; margin-top: 3px; background: #4A3520; }
+#kitchen .barra i::after { content: ""; position: absolute; left: 50%; top: 58px; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #E39A62, #A8552A 55%, #6E3317); box-shadow: 0 8px 18px rgba(0, 0, 0, .35); }
+#kitchen .barra i:nth-child(2)::after { width: 104px; height: 104px; margin-left: -52px; }
+#kitchen .barra i:nth-child(3)::after { width: 70px; height: 70px; margin-left: -35px; }
+#kitchen .banc { position: absolute; left: 0; right: 0; bottom: 0; height: 12vh; background: repeating-linear-gradient(179deg, rgba(0, 0, 0, .13) 0 2px, transparent 2px 17px), linear-gradient(180deg, #A57349 0 6px, #7C532F 6px, #5E3D22 45%, #43291A); }
+#kitchen .banc::after { content: ""; position: absolute; inset: 0; opacity: calc(var(--m) * .9); transition: opacity .6s; background: radial-gradient(circle at 12% 30%, #F2ECE0 0 3px, transparent 4px), radial-gradient(circle at 31% 55%, #F2ECE0 0 2px, transparent 3px), radial-gradient(circle at 47% 22%, #F2ECE0 0 4px, transparent 5px), radial-gradient(circle at 66% 48%, #F2ECE0 0 3px, transparent 4px), radial-gradient(circle at 83% 28%, #F2ECE0 0 2px, transparent 3px), radial-gradient(60% 40% at 50% 0, rgba(242, 236, 224, .35), transparent 70%); }
+#kitchen .farina { position: absolute; left: -2%; right: -2%; bottom: 12vh; height: calc(4px + var(--m) * 30px); opacity: calc(var(--m) * 1.4); transition: height .7s, opacity .7s; background: radial-gradient(22% 100% at 18% 100%, #F2ECE0 62%, transparent 64%), radial-gradient(14% 80% at 41% 100%, #F2ECE0 60%, transparent 62%), radial-gradient(26% 110% at 66% 100%, #F2ECE0 62%, transparent 64%), radial-gradient(12% 70% at 90% 100%, #F2ECE0 60%, transparent 62%); }
+
+.puf { position: fixed; z-index: 35; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.puf b { position: absolute; left: -45px; top: -45px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(246, 240, 228, .8), rgba(246, 240, 228, 0)); animation: nuvol .95s ease-out forwards; }
+.puf i { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; background: #F6F0E4; animation: pols 1.05s cubic-bezier(.2, .7, .4, 1) forwards; }
+.puf em { position: absolute; left: 0; top: -20px; transform: translateX(-50%); color: #F6F0E4; font: 800 20px/1 var(--body); font-style: normal; white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); animation: puja 1.2s ease-out forwards; }
+@keyframes nuvol { from { transform: scale(.3); opacity: 1; } to { transform: scale(calc(2.4 * var(--k, 1))); opacity: 0; } }
+@keyframes pols { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes puja { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60px); } }
+
+#messes { position: fixed; right: 14px; top: 78px; z-index: 40; width: 170px; padding: 12px 14px; border-radius: 6px; background: #F6EEDC; color: #2A1E12; pointer-events: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+#messes .k { display: block; color: #6A5238; font: 800 12px/1.3 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+#messes b { display: block; margin: 2px 0 4px; font: italic 700 40px/1 Georgia, serif; }
+#messes .edat { display: block; color: #8A5A16; font: 700 14px/1.3 var(--body); }
+#messes.fi b, #messes.fi .edat { color: #A3341F; }
+#messes.pop { animation: pop .35s ease-out; }
+@keyframes pop { 40% { transform: scale(1.08) rotate(-1.5deg); } }
+
+#galeta { position: fixed; left: 50%; bottom: 26px; z-index: 60; display: flex; align-items: center; gap: 14px; width: 300px; margin-left: -150px; padding: 14px 18px; border-radius: 6px; background: #F8F1E1; color: #2A1E12; box-shadow: 0 18px 44px rgba(0, 0, 0, .55); transform: translateY(220px); transition: transform .35s ease-in; pointer-events: none; visibility: hidden; }
+#galeta.on { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); }
+#galeta .estrella { flex: none; width: 62px; height: 62px; background: radial-gradient(circle at 45% 40%, #ECBC6E, #C27E35 70%, #9C5F24); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+#galeta.on .estrella { animation: estampa .5s ease-out; }
+@keyframes estampa { 0% { transform: scale(1.6) rotate(-20deg); } 60% { transform: scale(.92); } }
+#galeta b { display: block; font: italic 700 26px/1.1 Georgia, serif; color: #8A5A16; }
+#galeta span { display: block; margin-top: 4px; font: 600 13px/1.3 var(--body); }
+
+.reel-recipe .slab { background: rgba(32, 26, 20, .95); border-color: rgba(246, 238, 220, .15); transition: border-color .6s, box-shadow .6s; }
+.reel-recipe .slab.passat { border-color: #F2ECE0; box-shadow: 0 0 0 1px #F2ECE0, 0 0 50px rgba(242, 236, 224, .12); }
+.reel-recipe .num { background: #D9A43A; box-shadow: none; color: #2A1E12; }
+.reel-recipe .step-img { margin: 12px 0 0; }
+.reel-recipe .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+.gbox { position: relative; overflow: hidden; border-radius: 12px; }
+.gbox .code { height: calc(min(68vh, 660px) - 164px); }
+.gbox .tapa { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 12px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: ew-resize; color: #3A2412; --p: 0; --fins: 0px; background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .22), transparent 60%), radial-gradient(circle at 20% 70%, rgba(150, 100, 50, .12) 0 2px, transparent 3px) 0 0 / 23px 19px, #E2BE8C; transition: opacity .45s, visibility 0s .5s; }
+.gbox .tapa:focus-visible { outline: 3px solid #D9A43A; outline-offset: -3px; }
+.gbox.open .tapa { opacity: 0; visibility: hidden; pointer-events: none; }
+.gbox .pla { position: absolute; left: 0; top: 0; bottom: 0; width: var(--fins); background: linear-gradient(90deg, rgba(246, 224, 186, .55), rgba(246, 224, 186, .3)); }
+.gbox .bony { position: absolute; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #F0D4AA, #CFA570 72%); box-shadow: 0 4px 8px rgba(90, 55, 20, .25); transform: scale(calc(1 - var(--p) * .92)); transition: transform .2s; }
+.gbox .diu { position: absolute; right: 18px; top: 16px; max-width: 62%; text-align: right; font: italic 700 19px/1.25 Georgia, serif; }
+.gbox .diu .estat { font: 700 15px/1.3 var(--body); font-style: normal; }
+.gbox .corro { position: absolute; left: 12px; top: 18%; bottom: 18%; width: 38px; border-radius: 10px; cursor: grab; background: linear-gradient(90deg, #8C5A2B, #D9A46A 45%, #9A6532); box-shadow: 6px 6px 12px rgba(60, 30, 10, .35); }
+.gbox .corro::before, .gbox .corro::after { content: ""; position: absolute; left: 50%; width: 16px; height: 30px; margin-left: -8px; border-radius: 8px; background: linear-gradient(90deg, #6E431F, #B07A43 50%, #6E431F); }
+.gbox .corro::before { top: -28px; } .gbox .corro::after { bottom: -28px; }
+.gbox .corro.solt { transition: transform .5s cubic-bezier(.3, .9, .4, 1); }
+.gbox .serveix { position: absolute; right: 16px; bottom: 14px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: #2A1E12; color: #F8F1E1; font: 800 14px/1 var(--body); cursor: pointer; }
+.gbox .serveix:focus-visible { outline: 3px solid #8A5A16; outline-offset: 3px; }
+
+.reel-recipe .slab.rule { border-color: #A3341F; border-top-width: 4px; cursor: pointer; background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(246, 238, 220, .06) 31px 32px), rgba(32, 26, 20, .95); }
+.reel-recipe .slab.rule.marcada { border-color: #F2ECE0; }
+.reel-recipe:not(.fly) .slab.rule { position: relative; }
+.reel-recipe .slab.rule .toc { display: inline-block; margin-top: 8px; color: #E8B9A9; font: 700 15px/1.3 var(--body); }
+.reel-recipe .slab.rule.marcada .toc { color: #F2ECE0; }
+.ditada { position: absolute; z-index: 3; width: 46px; height: 58px; margin: -29px 0 0 -23px; border-radius: 50% 50% 46% 46%; pointer-events: none; transform: rotate(var(--r)); background: repeating-radial-gradient(ellipse at 50% 62%, rgba(246, 240, 228, .6) 0 2px, transparent 2px 5px); -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent); animation: ditada .4s ease-out; }
+@keyframes ditada { from { opacity: 0; transform: rotate(var(--r)) scale(1.3); } }
+.reel-recipe .menu { margin: 4px 0 16px; padding: 14px 18px; border-top: 4px solid #A3341F; border-radius: 4px; background: #F8F1E1; color: #2A1E12; font: 600 14px/1.7 var(--body); }
+.reel-recipe .menu div { display: flex; justify-content: space-between; }
+.reel-recipe .menu .h { font: italic 700 19px/1.4 Georgia, serif; color: #8A5A16; }
+
+@media (max-width: 1100px) {
+  #messes { top: 64px; right: 10px; width: auto; padding: 6px 10px; display: flex; align-items: baseline; gap: 8px; }
+  #messes b { margin: 0; font-size: 22px; }
+}
+@media (max-width: 760px) {
+  .gbox .code { height: calc(100svh - 386px); }
+  .gbox .diu { max-width: 70%; font-size: 17px; }
+  #kitchen .barra { display: none; }
+  #kitchen .penjador { left: 2vw; top: 12vh; transform: scale(.72); transform-origin: 0 0; }
+}
+@media (max-width: 760px), (max-height: 900px) {
+  .reel-recipe .watch { margin-top: 12px; padding-top: 10px; }
+  .reel-recipe .beats { margin-top: 8px; }
+  .reel-recipe .num { margin-bottom: 10px; }
+  .reel-recipe .slab p { font-size: 15px; line-height: 1.45; }
+  .reel-recipe h2.big { margin-bottom: 10px; }
+}
+@media (min-width: 761px) { .reel-recipe .slab:not(.wide):not(.rule) { padding-top: 20px; padding-bottom: 20px; } }
+@media (min-width: 761px) and (max-height: 900px) {
+  .reel-recipe h2.big { font-size: 34px; }
+  .reel-recipe .slab p { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+  .reel-recipe .beats li { padding-top: 2px; padding-bottom: 2px; }
+  .reel-recipe .beats li::before { top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kitchen .gira.balla, #messes.pop, #galeta.on .estrella, .ditada { animation: none; }
+  #galeta, #galeta.on, .gbox .corro.solt, .gbox .tapa, .gbox .bony, #kitchen .davantal, #kitchen .farina, #kitchen .banc::after { transition: none; }
+}

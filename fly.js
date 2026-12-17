@@ -105,6 +105,7 @@
   //   archive — s endinsa en un passadís de prestatges: sempre endavant, d una paret a l altra i d un prestatge al de sobre
   //   belt — com la cinta de la caixa: tot en una fila recta cap a la dreta, sense pujar ni baixar
   //   slide — com una copa que el cambrer fa lliscar per la barra: cap a la dreta i cap al fons, amb la corba suau del taulell
+  //   split — com la pantalla partida: les parades alternen entre el carril de dalt i el de baix, sempre cap a la dreta
   const modo = document.documentElement.dataset.fly || "drift";
   // ess: la x sigue una S de arriba abajo a lo largo de todo el recorrido
   const nSueltas = stops.reduce((a, s) => a + [...s.children].filter((c) => c.classList.contains("slab")).length, 0);
@@ -396,6 +397,8 @@
     ? [si * 1500, 0, -si * 200]
     : modo === "slide"
     ? [si * 1400, Math.sin(si * .7) * 140, -si * 420]
+    : modo === "split"
+    ? [si * 1100, si % 2 ? 560 : -560, -si * 260]
     : modo === "bays"
     ? [(Math.floor(si / 4) % 2 ? 3 - si % 4 : si % 4) * 1400, Math.floor(si / 4) * 1100, -si * 200]
     : modo === "float"
@@ -521,6 +524,8 @@
     ? [g * 720, g % 2 ? -40 : 40, -g * 150, g % 2 ? 2 : -2]
     : modo === "slide"
     ? [g * 700, Math.sin(g * .7) * 70 + (g % 2 ? -30 : 30), -g * 300, g % 2 ? 1.5 : -1.5]
+    : modo === "split"
+    ? [g * 640, g % 2 ? 340 : -340, -g * 200, g % 2 ? -2 : 2]
     : modo === "bays"
     ? [(Math.floor(g / 4) % 2 ? 3 - g % 4 : g % 4) * 680, Math.floor(g / 4) * 760, -g * 150, g % 2 ? 2 : -2]
     : modo === "float"
