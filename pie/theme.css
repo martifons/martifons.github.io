@@ -1,0 +1,91 @@
+/* PIE (reel115) — "Pull the string". Fons: l'aparador d'una pastisseria a l'hora de tancar, amb neu darrere el vidre
+   i un rètol que passa d'OPEN a CLOSED mentre avances (--p). Cada prompt és dins una capsa blanca de pastisseria amb
+   cordill de ratlles vermelles i blanques i finestra de cel·lofana: estirar el llaç l'obre. Cada capsa oberta talla una
+   porció del pastís del comptador; amb l'última surt "Keep him." */
+.reel-pie body { background: #1A120C; }
+.reel-pie body::before { background: none; }
+
+#forn { position: fixed; inset: 0; z-index: 1; overflow: hidden; --p: 0;
+  background: linear-gradient(180deg, #2B1D13 0%, #3A2817 60%, #23170E 100%); }
+#forn .vidre { position: absolute; left: 6vw; right: 6vw; top: 8vh; bottom: 30vh; border: 14px solid #3E2A19; border-radius: 4px; overflow: hidden;
+  background: linear-gradient(180deg, #0E1730 0%, #1C2A4C 70%, #34466E 100%); box-shadow: inset 0 0 60px rgba(0, 0, 0, .55); }
+#forn .vidre::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 10px; margin-left: -5px; background: #3E2A19; }
+#forn .flocs { position: absolute; inset: 0; }
+#forn .flocs b { position: absolute; top: -10px; width: var(--m); height: var(--m); border-radius: 50%; background: #EEF2F8; opacity: .75; animation: pcau var(--t) linear infinite; animation-delay: var(--d); }
+@keyframes pcau { to { transform: translate(var(--x), 70vh); } }
+#forn .llums { position: absolute; left: 4vw; right: 4vw; top: 5vh; height: 40px; display: flex; justify-content: space-between; }
+#forn .llums i { width: 12px; height: 16px; border-radius: 50%; background: #FFD08A; box-shadow: 0 0 16px 5px rgba(255, 190, 100, .55); transition: background .8s, box-shadow .8s; }
+#forn .llums i:nth-child(2n) { transform: translateY(14px); }
+#forn .llums i.off { background: #4B3A28; box-shadow: none; }
+#forn .retol { position: absolute; right: 9vw; top: 12vh; padding: 6px 12px 7px; border-radius: 4px; background: #F3E9D8; color: #2B6B3A; font: 800 15px/1 var(--body); letter-spacing: .12em; transform: rotate(-3deg); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); transition: color .4s; }
+#forn .retol.tancat { color: #B3261E; }
+#forn .taulell { position: absolute; left: 0; right: 0; bottom: 0; height: 30vh; background: linear-gradient(180deg, #6B4425 0%, #4E301A 18%, #3A2414 100%); border-top: 6px solid #8A5A33; }
+#forn .taulell::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 18px; background: repeating-linear-gradient(90deg, #2F6B3A 0 18px, #3F7F48 18px 30px); opacity: .55; }
+#forn .fosc { position: absolute; inset: 0; background: #080503; opacity: calc(var(--p) * .45); transition: opacity 1.2s; pointer-events: none; }
+
+.mossegada { position: fixed; z-index: 30; pointer-events: none; color: #FFE7C2; font: italic 800 21px/1 Georgia, serif; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); animation: pmos .9s ease-out forwards; }
+@keyframes pmos { 0% { opacity: 0; transform: scale(.6); } 20% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: translateY(-34px); } }
+
+/* ---------- la capsa sobre cada prompt ---------- */
+.cbox { position: relative; overflow: hidden; border-radius: 12px; }
+.cbox .code { height: calc(min(68vh, 660px) - 164px); }
+.cbox .capsa { position: absolute; inset: 0; z-index: 3; border-radius: 10px; background: #F7F4EE; cursor: pointer;
+  box-shadow: inset 0 0 0 2px #E2DCD0, inset 0 -18px 30px rgba(0, 0, 0, .06); transform-origin: 50% 0; transition: transform .7s cubic-bezier(.5, -0.2, .4, 1.2), opacity .4s .5s, visibility 0s 1s; }
+.cbox.open .capsa { transform: translateY(-104%) rotateX(24deg); opacity: 0; visibility: hidden; pointer-events: none; }
+.cbox .capsa:focus-visible { outline: 3px solid #D9332B; outline-offset: -4px; }
+.cbox .finestra { position: absolute; left: 22%; right: 22%; top: 18%; height: 34%; border-radius: 6px; overflow: hidden;
+  background: radial-gradient(circle at 30% 40%, #B3261E 0 7px, transparent 8px), radial-gradient(circle at 64% 62%, #9E1F19 0 7px, transparent 8px), radial-gradient(circle at 46% 22%, #C2302A 0 6px, transparent 7px),
+    repeating-linear-gradient(45deg, #D9A25E 0 10px, #B97A3A 10px 14px), repeating-linear-gradient(-45deg, transparent 0 10px, #B97A3A 10px 14px), #E2B26E;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .7); filter: saturate(.9); }
+.cbox .finestra::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255, 255, 255, .55) 0 18%, transparent 30% 60%, rgba(255, 255, 255, .3) 70%, transparent 80%); }
+.cbox .cordill { position: absolute; background: repeating-linear-gradient(90deg, #D9332B 0 7px, #FFFFFF 7px 14px); transition: transform .45s ease-in, opacity .3s .3s; }
+.cbox .cordill.h { left: 0; right: 0; top: calc(35% - 4px); height: 8px; }
+.cbox .cordill.v { top: 0; bottom: 0; left: calc(50% - 4px); width: 8px; background: repeating-linear-gradient(0deg, #D9332B 0 7px, #FFFFFF 7px 14px); }
+.cbox.estira .cordill.h { transform: translateX(110%); opacity: 0; }
+.cbox.estira .cordill.v { transform: translateY(-110%); opacity: 0; }
+.cbox .llac { position: absolute; left: 50%; top: 35%; width: 64px; height: 40px; margin: -20px 0 0 -32px; transition: transform .45s ease-in, opacity .3s .2s; }
+.cbox .llac::before, .cbox .llac::after { content: ""; position: absolute; top: 4px; width: 30px; height: 26px; border: 6px solid #D9332B; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; box-sizing: border-box; }
+.cbox .llac::before { left: 0; transform: rotate(-18deg); } .cbox .llac::after { right: 0; transform: rotate(18deg); }
+.cbox .llac b { position: absolute; left: 50%; top: 13px; width: 14px; height: 14px; margin-left: -7px; border-radius: 4px; background: #B3261E; }
+.cbox.estira .llac { transform: translate(140px, -40px) rotate(40deg); opacity: 0; }
+.cbox .capsa:hover .llac { transform: scale(1.08); }
+.cbox .diu { position: absolute; left: 0; right: 0; bottom: 26%; text-align: center; color: #3A2A1C; font: italic 700 clamp(17px, 2.4vw, 22px)/1.25 Georgia, serif; }
+.cbox .tirs { position: absolute; left: 0; right: 0; bottom: 17%; display: flex; justify-content: center; gap: 8px; }
+.cbox .tirs i { width: 10px; height: 10px; border-radius: 50%; background: #DDD5C6; transition: background .2s; }
+.cbox .tirs i.on { background: #D9332B; }
+.cbox .obre { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); padding: 9px 16px; border: 0; border-radius: 999px; background: #2B1D13; color: #F7F4EE; font: 700 14px/1 var(--body); cursor: pointer; }
+.cbox .obre:focus-visible { outline: 3px solid #D9332B; outline-offset: 3px; }
+.cbox .capsa.tremola { animation: ptrem .28s; }
+@keyframes ptrem { 30% { transform: rotate(-1.2deg); } 70% { transform: rotate(1deg); } }
+
+/* ---------- el pastís que es talla ---------- */
+#pastis { position: fixed; right: 14px; top: 78px; z-index: 40; width: 200px; padding: 12px 14px; border-radius: 6px; background: #F7F4EE; color: #2B1D13; pointer-events: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+#pastis .k { display: block; color: #6A5A4A; font: 700 12px/1.3 var(--body); }
+#pastis b { display: block; margin: 2px 0 8px; font: italic 700 28px/1 Georgia, serif; }
+#pastis.fi b { color: #B3261E; font-size: 26px; }
+#pastis svg { display: block; width: 84px; height: 84px; margin: 0 auto; overflow: visible; }
+#pastis .tall { stroke: #2B1D13; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 40; stroke-dashoffset: 40; transition: stroke-dashoffset .5s; }
+#pastis .tall.on { stroke-dashoffset: 0; }
+
+#porcio { position: fixed; left: 50%; bottom: 26px; z-index: 60; width: 280px; margin-left: -140px; padding: 16px 18px 14px; border-radius: 4px; background: #F7F4EE; color: #2B1D13; text-align: center; box-shadow: 0 18px 44px rgba(0, 0, 0, .55); transform: translateY(220px); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+#porcio.on { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), visibility 0s; }
+#porcio span { display: block; font: 700 14px/1.3 var(--body); }
+#porcio b { display: block; margin-top: 4px; color: #B3261E; font: italic 700 20px/1.1 Georgia, serif; }
+
+/* ---------- regles: una cirera a sobre ---------- */
+.slab.rule { cursor: pointer; }
+.slab.rule .cirera { position: absolute; right: 18px; top: -30px; width: 22px; height: 22px; border-radius: 50%; background: #B3261E; box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .2); opacity: 0; transition: top .45s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+.slab.rule .cirera::before { content: ""; position: absolute; left: 10px; top: -12px; width: 2px; height: 14px; background: #3F6B2A; transform: rotate(18deg); }
+.slab.rule.amb .cirera { top: 14px; opacity: 1; }
+.slab.rule .toc { display: inline-block; margin-top: 10px; color: #B3261E; font: 700 12px/1 var(--body); letter-spacing: .04em; }
+
+@media (max-width: 1100px) {
+  #pastis { top: 64px; right: 10px; width: auto; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+  #pastis .k { font-size: 11px; } #pastis b { margin: 0; font-size: 20px; } #pastis svg { width: 30px; height: 30px; margin: 0; }
+}
+@media (max-width: 760px) {
+  #forn .retol { top: 9vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbox .capsa, .cbox .cordill, .cbox .llac, #pastis .tall { transition: none; }
+}
