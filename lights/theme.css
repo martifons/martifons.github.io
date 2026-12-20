@@ -1,0 +1,78 @@
+/* LIGHTS (T22) — façana de nit: fusta gris fosc #1B2026, bombetes #FFC864, cable verd #2F5D3A, gorra vermella #B3262D, jaqueta caqui #C2B280. */
+.reel-lights body { background: #0E1116; }
+.reel-lights body::before { background: none; }
+
+#porch { position: fixed; inset: 0; z-index: 1; overflow: hidden; background: radial-gradient(40vw 30vh at 50% 0%, rgba(255, 200, 100, 0), rgba(255, 200, 100, 0)), linear-gradient(180deg, rgba(8, 10, 14, .7), rgba(8, 10, 14, .25) 55%, rgba(8, 10, 14, .75)), repeating-linear-gradient(180deg, #1B2026 0 22px, #161A20 22px 24px); transition: background .8s; }
+#porch.tot { background: radial-gradient(70vw 40vh at 50% 0%, rgba(255, 200, 100, .22), rgba(255, 200, 100, 0) 70%), linear-gradient(180deg, rgba(8, 10, 14, .45), rgba(8, 10, 14, .2) 55%, rgba(8, 10, 14, .7)), repeating-linear-gradient(180deg, #1B2026 0 22px, #161A20 22px 24px); }
+#porch .fil { position: absolute; left: -2%; right: -2%; top: 40px; height: 34px; border-bottom: 2px solid #2F5D3A; border-radius: 0 0 50% 50% / 0 0 100% 100%; opacity: .9; }
+#porch .tira { position: absolute; left: 0; right: 0; top: 52px; height: 40px; display: flex; justify-content: space-around; }
+#porch .tira i { position: relative; width: 14px; height: 20px; margin-top: calc(14px * sin(var(--i) * 0.29)); border-radius: 50% 50% 55% 55%; background: #3A3F46; transition: background .5s, box-shadow .5s; transition-delay: calc(var(--i) * 25ms); }
+#porch .tira i::before { content: ""; position: absolute; left: 3px; top: -5px; width: 8px; height: 6px; border-radius: 2px; background: #2F5D3A; }
+#porch .tira i.on { background: var(--c); box-shadow: 0 0 16px 4px var(--c), 0 0 40px 8px rgba(255, 200, 100, .25); }
+#porch .fanal { position: absolute; left: 7vw; top: 42vh; width: 18px; height: 26px; border-radius: 4px; background: #FFD99A; box-shadow: 0 0 30px 10px rgba(255, 200, 120, .35); }
+#porch .gespa { position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; background: linear-gradient(180deg, rgba(10, 14, 12, 0), #0A0D0B 60%); }
+
+#lit { position: fixed; right: 14px; top: 78px; z-index: 40; width: 176px; padding: 12px 14px; border-top: 4px solid #2F5D3A; border-radius: 6px; background: #F4EFE4; color: #1B2026; pointer-events: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+#lit .k { display: block; color: #4A4F57; font: 800 12px/1.3 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+#lit b { display: block; margin: 2px 0 4px; font: italic 700 40px/1 Georgia, serif; }
+#lit .sub { display: block; color: #2F5D3A; font: 700 14px/1.3 var(--body); }
+#lit.fi { border-top-color: #FFC864; }
+#lit.fi b, #lit.fi .sub { color: #B3262D; }
+#lit.pop { animation: popl .35s ease-out; }
+@keyframes popl { 40% { transform: scale(1.08); } }
+
+.reel-lights .slab { background: rgba(18, 21, 26, .95); border-color: rgba(244, 239, 228, .14); transition: border-color .6s, box-shadow .6s; }
+.reel-lights .slab.passat { border-color: #FFC864; box-shadow: 0 0 0 1px #FFC864, 0 0 50px rgba(255, 200, 100, .16); }
+.reel-lights .num { background: #FFC864; box-shadow: none; color: #1B2026; }
+.reel-lights .step-img { margin: 12px 0 0; }
+.reel-lights .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+.pbox { position: relative; overflow: hidden; border-radius: 12px; }
+.pbox .code { height: calc(min(68vh, 660px) - 164px); }
+.pbox .tapa { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 12px; user-select: none; -webkit-user-select: none; cursor: pointer; background: radial-gradient(80% 50% at 50% 0%, rgba(255, 200, 100, 0), rgba(255, 200, 100, 0)), repeating-linear-gradient(180deg, #1E232A 0 20px, #191D23 20px 22px); color: #F4EFE4; transition: opacity .35s, visibility 0s .9s, background .4s; }
+.pbox .tapa.on { background: radial-gradient(90% 55% at 50% 0%, rgba(255, 200, 100, .35), rgba(255, 200, 100, 0) 75%), repeating-linear-gradient(180deg, #2A2A2A 0 20px, #24221F 20px 22px); }
+.pbox .tapa:focus-visible { outline: 3px solid #FFC864; outline-offset: -3px; }
+.pbox.open .tapa { opacity: 0; visibility: hidden; pointer-events: none; }
+.pbox .mini { position: absolute; left: 0; right: 0; top: 18px; display: flex; justify-content: space-around; padding: 0 12px; border-bottom: 2px solid #2F5D3A; padding-bottom: 6px; }
+.pbox .mini i { width: 14px; height: 20px; border-radius: 50% 50% 55% 55%; background: #3A3F46; transition: background .3s, box-shadow .3s; transition-delay: calc(var(--i) * 35ms); }
+.pbox .tapa.on .mini i { background: var(--c); box-shadow: 0 0 14px 4px var(--c); }
+.pbox .diu { position: absolute; left: 50%; top: 40%; width: 84%; transform: translate(-50%, -50%); text-align: center; font: italic 700 21px/1.25 Georgia, serif; color: #F4EFE4; }
+.pbox .diu .estat { font: 700 15px/1.3 var(--body); font-style: normal; color: #C9CED6; }
+.pbox .tapa.on .diu .estat { color: #FFC864; }
+.pbox .carril { position: absolute; left: 22px; right: 22px; top: 62%; height: 56px; touch-action: none; }
+.pbox .cable { position: absolute; left: 0; top: 50%; width: 24px; height: 8px; margin-top: -4px; border-radius: 4px; background: #2F5D3A; }
+.pbox .endoll { position: absolute; left: 0; top: 0; width: 64px; height: 56px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 10px; padding-right: 0; border-radius: 10px 4px 4px 10px; background: #3C7A4C; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .25), 0 6px 16px rgba(0, 0, 0, .4); cursor: grab; touch-action: none; }
+.pbox .endoll:active { cursor: grabbing; }
+.pbox .endoll span { display: block; width: 14px; height: 6px; margin-right: -14px; border-radius: 1px; background: #C9CED6; }
+.pbox .presa { position: absolute; right: 0; top: -6px; width: 68px; height: 68px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; border-radius: 8px; background: #E9E4D8; box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
+.pbox .presa span { display: block; width: 16px; height: 6px; border-radius: 2px; background: #1B2026; }
+.pbox .tapa.on .presa { box-shadow: 0 0 24px 4px rgba(255, 200, 100, .5); }
+.pbox .serveix { position: absolute; right: 16px; bottom: 14px; z-index: 3; min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: #FFC864; color: #1B2026; font: 800 14px/1 var(--body); cursor: pointer; }
+.pbox .serveix:focus-visible { outline: 3px solid #F4EFE4; outline-offset: 3px; }
+
+.reel-lights .slab.rule { border-color: #2F5D3A; border-top-width: 4px; cursor: pointer; background: linear-gradient(180deg, rgba(47, 93, 58, .25), rgba(18, 21, 26, 0) 45%), rgba(18, 21, 26, .95); transition: border-color .4s, box-shadow .4s, background .4s; }
+.reel-lights .slab.rule.marcada { border-color: #FFC864; box-shadow: 0 0 40px rgba(255, 200, 100, .18); background: linear-gradient(180deg, rgba(255, 200, 100, .18), rgba(18, 21, 26, 0) 55%), rgba(18, 21, 26, .95); }
+.reel-lights .slab.rule .toc { display: inline-block; margin-top: 8px; color: #9FD7AE; font: 700 15px/1.3 var(--body); }
+.reel-lights .slab.rule.marcada .toc { color: #FFC864; }
+
+@media (max-width: 1100px) {
+  #lit { top: 64px; right: 10px; width: auto; padding: 6px 10px; display: flex; align-items: baseline; gap: 8px; }
+  #lit b { margin: 0; font-size: 22px; }
+}
+@media (max-width: 760px) { .pbox .code { height: calc(100svh - 386px); } .pbox .diu { font-size: 17px; } .pbox .carril { top: 58%; } }
+@media (max-width: 760px), (max-height: 900px) {
+  .reel-lights .watch { margin-top: 12px; padding-top: 10px; }
+  .reel-lights .beats { margin-top: 8px; }
+  .reel-lights .num { margin-bottom: 10px; }
+  .reel-lights .slab p { font-size: 15px; line-height: 1.45; }
+  .reel-lights h2.big { margin-bottom: 10px; }
+}
+@media (min-width: 761px) { .reel-lights .slab:not(.wide):not(.rule) { padding-top: 20px; padding-bottom: 20px; } }
+@media (min-width: 761px) and (max-height: 900px) {
+  .reel-lights h2.big { font-size: 34px; }
+  .reel-lights .slab p { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lit.pop { animation: none; }
+  #porch .tira i, .pbox .mini i, .pbox .tapa { transition: none; }
+}
