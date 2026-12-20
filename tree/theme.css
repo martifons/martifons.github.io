@@ -1,0 +1,113 @@
+/* TREE — "Plug it in". Fons: un carrer nevat de nit, una fila de cases amb finestres daurades i, al final, una sola casa
+   fosca. Neva. Cada prompt és darrere una garlanda de llums apagades sobre cartolina verd fosc, amb un endoll desendollat:
+   dos tocs a l'endoll (o "Plug it in", o Enter) l'endollen, les bombetes s'encenen d'una en una i la tapa cau.
+   Cada garlanda endollada encén una finestra de la casa fosca; amb l'última, tota la casa s'il·lumina. */
+.reel-tree body { background: #08131F; }
+.reel-tree body::before { background: none; }
+
+/* ---------- el carrer ---------- */
+#carrer { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #050B14 0%, #0B1A2C 55%, #12263A 100%); }
+#carrer .lluna { position: absolute; right: 12vw; top: 9vh; width: 70px; height: 70px; border-radius: 50%; background: #E9EEF2; box-shadow: 0 0 60px 14px rgba(200, 220, 240, .18); opacity: .8; }
+#carrer .cases { position: absolute; left: 0; right: 0; bottom: 20vh; height: 30vh; display: flex; align-items: flex-end; justify-content: center; gap: 2.2vw; }
+#carrer .casa { position: relative; width: 12vw; max-width: 150px; min-width: 64px; height: 62%; background: #17283A; border-radius: 2px; }
+#carrer .casa::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 100%; height: 48%; background: #12212F; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 6px 0 #E6EEF4; }
+#carrer .casa::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 100%; height: 10%; background: #E6EEF4; clip-path: polygon(50% 0, 100% 100%, 0 100%); transform: translateY(-380%) scaleX(.24); opacity: .0; }
+#carrer .casa i { position: absolute; width: 24%; height: 24%; top: 22%; background: #F5C46A; box-shadow: 0 0 18px 3px rgba(245, 190, 90, .45); border-radius: 2px; }
+#carrer .casa i:nth-child(1) { left: 14%; } #carrer .casa i:nth-child(2) { right: 14%; }
+#carrer .casa i:nth-child(3) { left: 38%; top: auto; bottom: 0; height: 34%; background: #6B3A1E; box-shadow: none; }
+#carrer .casa.fosca { background: #101C29; height: 70%; }
+#carrer .casa.fosca i { background: #1B2A38; box-shadow: none; transition: background .8s, box-shadow .8s; }
+#carrer .casa.fosca i.on { background: #FFD27A; box-shadow: 0 0 26px 6px rgba(255, 200, 100, .6); }
+#carrer .casa.fosca .arbret { position: absolute; left: 50%; bottom: 102%; margin-left: -9px; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 22px solid #1E3A2A; opacity: 0; transition: opacity 1s; }
+#carrer.fi .casa.fosca .arbret { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 210, 120, .9)); }
+#carrer .neu-terra { position: absolute; left: 0; right: 0; bottom: 0; height: 21vh; background: linear-gradient(180deg, #DCE6EE 0%, #B8C7D4 100%); }
+#carrer .neu-terra::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; bottom: 0; background: repeating-linear-gradient(90deg, transparent 0 46%, rgba(90, 110, 130, .25) 46% 47%, transparent 47% 53%, rgba(90, 110, 130, .25) 53% 54%, transparent 54%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); }
+#carrer .flocs b { position: absolute; top: -10px; width: var(--m); height: var(--m); border-radius: 50%; background: #F4F8FB; opacity: .75; animation: cneva var(--t) linear infinite; animation-delay: var(--d); }
+@keyframes cneva { to { transform: translate(var(--x), 110vh); } }
+#carrer .fosc { position: absolute; inset: 0; background: #02060C; opacity: calc(.25 - var(--p, 0) * .2); transition: opacity 1.2s; }
+
+/* ---------- els toasts del carrer ---------- */
+.clic { position: fixed; z-index: 30; pointer-events: none; color: #FFE3A3; font: italic 800 20px/1 Georgia, serif; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); animation: cclic .9s ease-out forwards; }
+@keyframes cclic { to { transform: translateY(-40px); opacity: 0; } }
+
+/* ---------- les targetes ---------- */
+.reel-tree .slab { background: rgba(10, 22, 34, .94); border-color: rgba(255, 210, 122, .16); transition: border-color .6s, box-shadow .6s; }
+.reel-tree .slab.passat { border-color: #FFD27A; box-shadow: 0 0 0 1px #FFD27A, 0 0 50px rgba(255, 210, 122, .18); }
+.reel-tree .num { background: #C8312B; color: #FFF6EA; box-shadow: none; }
+.reel-tree .cp { background: #FFD27A; color: #1A1305; box-shadow: 0 0 30px rgba(255, 210, 122, .3); }
+.reel-tree .cp.done { background: #EAF1F6; color: #0B1A2C; }
+.reel-tree .slab.hero { border-color: rgba(255, 210, 122, .55); box-shadow: 0 0 0 1px rgba(255, 210, 122, .16), 0 0 70px rgba(255, 210, 122, .14), 0 40px 90px rgba(0, 0, 0, .66); }
+.reel-tree .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- la garlanda sobre cada prompt ---------- */
+.gbox { position: relative; overflow: hidden; border-radius: 12px; }
+.gbox .code { height: calc(min(68vh, 660px) - 164px); }
+.gbox .tapa { position: absolute; inset: 0; z-index: 3; border-radius: 10px; background: #12301F; cursor: pointer; color: #EAF1E6;
+  background-image: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, .05) 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .04) 0 2px, transparent 3px);
+  background-size: 38px 38px, 52px 52px; box-shadow: inset 0 0 0 2px #2A5A3E; transform-origin: 50% 100%;
+  transition: transform .8s cubic-bezier(.5, -0.2, .4, 1.1), opacity .4s .5s, visibility 0s 1.1s; }
+.gbox.open .tapa { transform: translateY(105%); opacity: 0; visibility: hidden; pointer-events: none; }
+.gbox .tapa:focus-visible { outline: 3px solid #FFD27A; outline-offset: -4px; }
+.gbox .cap { position: absolute; left: 0; right: 0; top: 8%; text-align: center; font: 800 12px/1 var(--body); letter-spacing: .26em; text-transform: uppercase; color: #9CC7A8; }
+.gbox .tit { position: absolute; left: 0; right: 0; top: 15%; text-align: center; font: italic 700 clamp(26px, 6vw, 42px)/1.05 Georgia, serif; color: #FFF6EA; }
+.gbox .fil { position: absolute; left: 6%; right: 6%; top: 36%; height: 70px; }
+.gbox .fil svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gbox .fil u { position: absolute; width: 14px; height: 20px; margin-left: -7px; border-radius: 50% 50% 45% 45%; background: #3A4550; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .3); text-decoration: none; transform: rotate(var(--r)); transition: background .25s, box-shadow .25s; }
+.gbox .fil u::before { content: ""; position: absolute; left: 3px; top: -6px; width: 8px; height: 7px; border-radius: 2px; background: #1F2B22; }
+.gbox .fil u.on { background: var(--c); box-shadow: 0 0 14px 4px var(--g), inset -3px -3px 0 rgba(0, 0, 0, .15); }
+.gbox .endoll { position: absolute; left: 50%; bottom: 25%; width: 150px; height: 60px; margin-left: -75px; }
+.gbox .presa { position: absolute; right: 0; top: 6px; width: 48px; height: 48px; border-radius: 8px; background: #EDE8DC; box-shadow: inset 0 0 0 3px #CFC7B3; }
+.gbox .presa::before, .gbox .presa::after { content: ""; position: absolute; top: 18px; width: 7px; height: 12px; border-radius: 4px; background: #3A3428; }
+.gbox .presa::before { left: 14px; } .gbox .presa::after { right: 14px; }
+.gbox .clavilla { position: absolute; left: 0; top: 14px; width: 44px; height: 32px; border-radius: 6px 10px 10px 6px; background: #1C1C1C; transition: transform .35s cubic-bezier(.4, 0, .3, 1.4); }
+.gbox .clavilla::before, .gbox .clavilla::after { content: ""; position: absolute; right: -10px; width: 12px; height: 5px; background: #C9C2B0; border-radius: 2px; }
+.gbox .clavilla::before { top: 7px; } .gbox .clavilla::after { bottom: 7px; }
+.gbox .clavilla::selection { background: none; }
+.gbox .cable { position: absolute; left: -60px; top: 28px; width: 62px; height: 4px; background: #1C1C1C; border-radius: 2px; }
+.gbox .endoll.mig .clavilla { transform: translateX(24px); }
+.gbox.endollat .clavilla { transform: translateX(46px); }
+.gbox .tirs { position: absolute; left: 0; right: 0; bottom: 19%; display: flex; justify-content: center; gap: 8px; }
+.gbox .tirs i { width: 10px; height: 10px; border-radius: 50%; background: #2E4A38; transition: background .2s; }
+.gbox .tirs i.on { background: #FFD27A; }
+.gbox .arr { position: absolute; left: 0; right: 0; bottom: 14.5%; text-align: center; font: 700 12px/1 var(--body); letter-spacing: .06em; color: #9CC7A8; }
+.gbox .obre { position: absolute; left: 50%; bottom: 4%; z-index: 2; transform: translateX(-50%); min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFD27A; color: #1A1305; font: 800 14px/1 var(--body); cursor: pointer; white-space: nowrap; }
+.gbox .obre:focus-visible { outline: 3px solid #FFF6EA; outline-offset: 3px; }
+.gbox.endollat .obre, .gbox.endollat .arr { visibility: hidden; }
+.gbox .tapa.tremola { animation: ctrem .28s; }
+@keyframes ctrem { 30% { transform: rotate(-1deg); } 70% { transform: rotate(.8deg); } }
+
+/* ---------- el comptador: la casa fosca ---------- */
+#llums { position: fixed; right: 14px; top: 78px; z-index: 40; width: 210px; padding: 12px 14px; border-radius: 8px; background: #0E1E2E; color: #EAF1F6; pointer-events: none; box-shadow: 0 10px 30px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 210, 122, .25); }
+#llums .k { display: block; color: #9FB3C4; font: 700 12px/1.3 var(--body); }
+#llums b { display: block; margin: 2px 0 8px; font: italic 700 28px/1 Georgia, serif; }
+#llums.fi b { color: #FFD27A; font-size: 22px; }
+#llums .finestres { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+#llums .finestres i { height: 16px; border-radius: 2px; background: #1B2A38; transition: background .5s, box-shadow .5s; }
+#llums .finestres i.on { background: #FFD27A; box-shadow: 0 0 10px 2px rgba(255, 210, 122, .55); }
+
+#toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; width: 280px; margin-left: -140px; padding: 16px 18px 14px; border-radius: 8px; background: #12301F; color: #FFF6EA; text-align: center; box-shadow: 0 18px 44px rgba(0, 0, 0, .55), inset 0 0 0 2px #2A5A3E; transform: translateY(220px); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+#toast.on { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), visibility 0s; }
+#toast span { display: block; font: 700 14px/1.3 var(--body); }
+#toast b { display: block; margin-top: 4px; color: #FFD27A; font: italic 700 20px/1.1 Georgia, serif; }
+
+/* ---------- regles: una estrella a dalt ---------- */
+.slab.rule { cursor: pointer; }
+.slab.rule .estel { position: absolute; right: 18px; top: 14px; width: 26px; height: 26px; background: #3A4550; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); transition: background .4s, filter .4s; }
+.slab.rule.amb .estel { background: #FFD27A; filter: drop-shadow(0 0 8px rgba(255, 210, 122, .9)); }
+.slab.rule .toc { display: inline-block; margin-top: 10px; color: #FFD27A; font: 700 12px/1 var(--body); letter-spacing: .04em; }
+.slab.rule:focus-visible { outline: 3px solid #FFD27A; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  #llums { top: 64px; right: 10px; width: auto; max-width: 62vw; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+  #llums .k { font-size: 11px; } #llums b { margin: 0; font-size: 20px; white-space: nowrap; }
+  #llums .finestres { display: none; }
+}
+@media (max-width: 760px) {
+  #carrer .casa:nth-child(n+6) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gbox .tapa, .gbox .clavilla, #llums .finestres i, #carrer .casa.fosca i { transition: none; }
+  .gbox .tapa.tremola, .clic, #carrer .flocs b { animation: none; }
+}
