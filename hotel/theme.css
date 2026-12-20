@@ -1,0 +1,120 @@
+/* HOTEL — "Check in". Fons: el passadís d'un hotel de luxe de nit, en perspectiva: moqueta bordeus amb rombes daurats,
+   parets d'entapissat verd fosc, apliques de llautó que s'encenen a mesura que baixes i una porta al fons que s'il·lumina
+   amb l'última habitació. Cada prompt és darrere una porta de caoba amb placa de llautó i lector de targeta: dos tocs
+   a la targeta (o "Check in", o Enter), el llum passa de vermell a verd i la porta s'obre cap endins. */
+.reel-hotel body { background: #0C0907; }
+.reel-hotel body::before { background: none; }
+
+/* ---------- el passadís ---------- */
+#passadis { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: #120D0A; }
+#passadis .sostre { position: absolute; left: 0; right: 0; top: 0; height: 34vh; background: linear-gradient(180deg, #0B0806, #1E1612);
+  clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%); }
+#passadis .paret { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #0E1A14, #1B2E24);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 220, 160, .05) 0 2px, transparent 2px 46px), linear-gradient(90deg, #0E1A14, #1B2E24); }
+#passadis .paret.e { left: 0; clip-path: polygon(0 0, 84% 34vh, 84% 66vh, 0 100%); }
+#passadis .paret.d { right: 0; transform: scaleX(-1); clip-path: polygon(0 0, 84% 34vh, 84% 66vh, 0 100%); }
+#passadis .moqueta { position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background-color: #4A1218;
+  background-image: linear-gradient(45deg, rgba(212, 168, 83, .22) 25%, transparent 25% 75%, rgba(212, 168, 83, .22) 75%), linear-gradient(45deg, rgba(212, 168, 83, .22) 25%, transparent 25% 75%, rgba(212, 168, 83, .22) 75%), linear-gradient(180deg, rgba(0, 0, 0, .55), transparent 60%);
+  background-size: 34px 34px, 34px 34px, 100% 100%; background-position: 0 0, 17px 17px, 0 0; }
+#passadis .fons-porta { position: absolute; left: 50%; top: 40vh; width: 7vw; min-width: 34px; height: 26vh; margin-left: -3.5vw; background: #2A1810;
+  box-shadow: inset 0 0 0 3px #6B4A2A; transition: background 1.2s, box-shadow 1.2s; }
+#passadis.fi .fons-porta { background: #F2CF86; box-shadow: inset 0 0 0 3px #D4A853, 0 0 80px 20px rgba(242, 207, 134, .4); }
+#passadis .apl { position: absolute; top: calc(20vh + var(--k) * 6vh); width: calc(26px - var(--k) * 4px); height: calc(40px - var(--k) * 6px); border-radius: 50% 50% 8px 8px;
+  background: #3A2A1A; transition: background .6s, box-shadow .6s; }
+#passadis .apl.e { left: calc(6vw + var(--k) * 8vw); }
+#passadis .apl.d { right: calc(6vw + var(--k) * 8vw); }
+#passadis .apl.on { background: #FFD58A; box-shadow: 0 0 40px 12px rgba(255, 200, 110, .35); }
+#passadis .fosc { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(4, 3, 2, .75) 90%); }
+.clic { position: fixed; z-index: 30; pointer-events: none; color: #F2CF86; font: italic 800 20px/1 Georgia, serif; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); animation: hclic .9s ease-out forwards; }
+@keyframes hclic { to { transform: translateY(-40px); opacity: 0; } }
+
+/* ---------- les targetes ---------- */
+.reel-hotel .slab { background: rgba(20, 14, 11, .94); border-color: rgba(212, 168, 83, .18); transition: border-color .6s, box-shadow .6s; }
+.reel-hotel .slab.passat { border-color: #D4A853; box-shadow: 0 0 0 1px #D4A853, 0 0 50px rgba(212, 168, 83, .18); }
+.reel-hotel .num { background: #6E1A22; color: #FBEFD9; box-shadow: none; }
+.reel-hotel .cp { background: #D4A853; color: #1A1206; box-shadow: 0 0 30px rgba(212, 168, 83, .3); }
+.reel-hotel .cp.done { background: #FBEFD9; color: #2A1810; }
+.reel-hotel .slab.hero { border-color: rgba(212, 168, 83, .55); box-shadow: 0 0 0 1px rgba(212, 168, 83, .16), 0 0 70px rgba(212, 168, 83, .12), 0 40px 90px rgba(0, 0, 0, .66); }
+.reel-hotel .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- la porta sobre cada prompt ---------- */
+.pbox { position: relative; overflow: hidden; border-radius: 12px; perspective: 1400px; }
+.pbox .code { height: calc(min(68vh, 660px) - 164px); }
+.pbox .porta { position: absolute; inset: 0; z-index: 3; cursor: pointer; background: #050403; border-radius: 10px; }
+.pbox .porta:focus-visible { outline: 3px solid #D4A853; outline-offset: -4px; }
+.pbox .fulla { position: absolute; inset: 6px; border-radius: 6px; color: #FBEFD9; transform-origin: 0 50%;
+  background: linear-gradient(90deg, #4A2416, #6A3420 50%, #4A2416);
+  background-image: repeating-linear-gradient(92deg, rgba(0, 0, 0, .08) 0 3px, transparent 3px 11px), linear-gradient(90deg, #4A2416, #6A3420 50%, #4A2416);
+  box-shadow: inset 0 0 0 3px #2E140B, inset 0 0 40px rgba(0, 0, 0, .4);
+  transition: transform 1s cubic-bezier(.5, 0, .3, 1), opacity .4s .7s, visibility 0s 1.2s; }
+.pbox.open .porta { background: transparent; pointer-events: none; transition: background .3s .6s; }
+.pbox.open .fulla { transform: rotateY(-100deg); opacity: 0; visibility: hidden; }
+.pbox.open .porta { visibility: hidden; transition: visibility 0s 1.2s; }
+.pbox .plafo { position: absolute; left: 12%; right: 12%; border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), inset 2px 2px 0 rgba(255, 220, 170, .08); }
+.pbox .plafo.a { top: 6%; height: 34%; } .pbox .plafo.b { bottom: 6%; height: 44%; }
+.pbox .placa { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); padding: 8px 18px 7px; border-radius: 4px; background: linear-gradient(180deg, #F2CF86, #B8873C); color: #2A1608;
+  font: 700 clamp(22px, 4.6vw, 32px)/1 Georgia, serif; letter-spacing: .08em; box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
+.pbox .nom { position: absolute; left: 0; right: 0; top: calc(9% + 54px); text-align: center; font: italic 700 clamp(22px, 5vw, 34px)/1.05 Georgia, serif; color: #FBEFD9; text-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+.pbox .pom { position: absolute; right: 10%; top: 50%; width: 46px; height: 12px; border-radius: 6px; background: linear-gradient(180deg, #F2CF86, #9A6E2E); box-shadow: 0 3px 6px rgba(0, 0, 0, .5); }
+.pbox .pom::before { content: ""; position: absolute; right: -6px; top: -7px; width: 16px; height: 26px; border-radius: 4px; background: linear-gradient(180deg, #D9B26A, #8A6128); z-index: -1; }
+.pbox .lector { position: absolute; right: 9%; top: 34%; width: 58px; height: 80px; border-radius: 6px; background: #151515; box-shadow: inset 0 0 0 2px #2E2E2E, 0 4px 10px rgba(0, 0, 0, .5); }
+.pbox .led { position: absolute; left: 50%; top: 10px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #E0332C; box-shadow: 0 0 10px 2px rgba(224, 51, 44, .7); transition: background .2s, box-shadow .2s; }
+.pbox.verd .led { background: #39D27A; box-shadow: 0 0 12px 3px rgba(57, 210, 122, .8); }
+.pbox .targeta { position: absolute; left: 50%; top: -34px; width: 40px; height: 56px; margin-left: -20px; border-radius: 5px; background: linear-gradient(160deg, #F7F1E4, #D8CDB4); box-shadow: 0 4px 10px rgba(0, 0, 0, .4); }
+.pbox .targeta::after { content: ""; position: absolute; left: 6px; right: 6px; top: 8px; height: 6px; border-radius: 2px; background: #6E1A22; }
+.pbox .lector.passa .targeta { animation: hpassa .38s ease-in-out; }
+@keyframes hpassa { 50% { transform: translateY(58px); } }
+.pbox.verd .targeta { transform: translateY(58px); transition: transform .25s; }
+.pbox .tirs { position: absolute; left: 0; right: 0; bottom: calc(5% + 76px); display: flex; justify-content: center; gap: 8px; }
+.pbox .tirs i { width: 10px; height: 10px; border-radius: 50%; background: #2E140B; box-shadow: inset 0 0 0 1px rgba(242, 207, 134, .3); transition: background .2s; }
+.pbox .tirs i.on { background: #F2CF86; }
+.pbox .arr { position: absolute; left: 0; right: 0; bottom: calc(5% + 52px); text-align: center; font: 700 12px/1 var(--body); letter-spacing: .06em; color: #F2CF86; }
+.pbox .obre { position: absolute; left: 50%; bottom: 5%; z-index: 2; transform: translateX(-50%); min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #D4A853; color: #1A1206; font: 800 14px/1 var(--body); cursor: pointer; white-space: nowrap; }
+.pbox .obre:focus-visible { outline: 3px solid #FBEFD9; outline-offset: 3px; }
+.pbox.verd .obre, .pbox.verd .arr { visibility: hidden; }
+.pbox .porta.tremola .fulla { animation: htrem .28s; }
+@keyframes htrem { 30% { transform: rotateY(-2deg); } 70% { transform: rotateY(1deg); } }
+
+/* ---------- el tauler de claus ---------- */
+#claus { position: fixed; right: 14px; top: 78px; z-index: 40; width: 210px; padding: 12px 14px; border-radius: 8px; background: #1E120C; color: #FBEFD9; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(212, 168, 83, .3); }
+#claus .k { display: block; color: #C9B08A; font: 700 12px/1.3 var(--body); }
+#claus b { display: block; margin: 2px 0 8px; font: italic 700 28px/1 Georgia, serif; }
+#claus.fi b { color: #F2CF86; font-size: 22px; }
+#claus .ganxos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+#claus .ganxos i { position: relative; height: 26px; border-top: 2px solid #4A3020; }
+#claus .ganxos i::after { content: ""; position: absolute; left: 50%; top: 2px; width: 8px; height: 18px; margin-left: -4px; border-radius: 4px 4px 2px 2px; background: #D4A853; box-shadow: 0 0 8px rgba(242, 207, 134, .5);
+  transform: translateY(-8px); opacity: 0; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+#claus .ganxos i.on::after { transform: none; opacity: 1; }
+
+#toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; width: 280px; margin-left: -140px; padding: 16px 18px 14px; border-radius: 8px; background: #2A1810; color: #FBEFD9; text-align: center;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .55), inset 0 0 0 2px #6B4A2A; transform: translateY(220px); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+#toast.on { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), visibility 0s; }
+#toast .camp { display: block; width: 34px; height: 20px; margin: 0 auto 6px; border-radius: 34px 34px 3px 3px; background: linear-gradient(180deg, #F2CF86, #B8873C); }
+#toast span { display: block; font: 700 14px/1.3 var(--body); }
+#toast b { display: block; margin-top: 4px; color: #F2CF86; font: italic 700 20px/1.1 Georgia, serif; }
+
+/* ---------- regles: el cartell de la maneta ---------- */
+.slab.rule { cursor: pointer; }
+.slab.rule .cartell { position: absolute; right: 16px; top: 12px; width: 92px; height: 30px; perspective: 400px; }
+.slab.rule .cartell em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; font: 800 9px/1 var(--body); font-style: normal; letter-spacing: .12em; text-transform: uppercase; backface-visibility: hidden; transition: transform .6s; }
+.slab.rule .cartell em:first-child { background: #6E1A22; color: #FBEFD9; }
+.slab.rule .cartell em:last-child { background: #D4A853; color: #1A1206; transform: rotateY(180deg); }
+.slab.rule.amb .cartell em:first-child { transform: rotateY(-180deg); }
+.slab.rule.amb .cartell em:last-child { transform: none; }
+.slab.rule .toc { display: inline-block; margin-top: 10px; color: #F2CF86; font: 700 12px/1 var(--body); letter-spacing: .04em; }
+.slab.rule:focus-visible { outline: 3px solid #D4A853; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  #claus { top: 64px; right: 10px; width: auto; max-width: 62vw; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+  #claus .k { font-size: 11px; } #claus b { margin: 0; font-size: 20px; white-space: nowrap; }
+  #claus .ganxos { display: none; }
+}
+@media (max-width: 760px) {
+  #passadis .apl:nth-child(n+11) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pbox .fulla, .pbox .led, #claus .ganxos i::after, #passadis .apl, #passadis .fons-porta { transition: none; }
+  .pbox .porta.tremola .fulla, .pbox .lector.passa .targeta, .clic { animation: none; }
+}
