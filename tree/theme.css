@@ -22,7 +22,7 @@
 #carrer .casa.fosca i.on { background: #FFD27A; box-shadow: 0 0 26px 6px rgba(255, 200, 100, .6); }
 #carrer .casa.fosca .arbret { position: absolute; left: 50%; bottom: 102%; margin-left: -9px; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 22px solid #1E3A2A; opacity: 0; transition: opacity 1s; }
 #carrer.fi .casa.fosca .arbret { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 210, 120, .9)); }
-#carrer .neu-terra { position: absolute; left: 0; right: 0; bottom: 0; height: 21vh; background: linear-gradient(180deg, #DCE6EE 0%, #B8C7D4 100%); }
+#carrer .neu-terra { position: absolute; left: 0; right: 0; bottom: 0; height: 21vh; background: linear-gradient(180deg, #4A5D72 0%, #22303F 100%); }
 #carrer .neu-terra::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; bottom: 0; background: repeating-linear-gradient(90deg, transparent 0 46%, rgba(90, 110, 130, .25) 46% 47%, transparent 47% 53%, rgba(90, 110, 130, .25) 53% 54%, transparent 54%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); }
 #carrer .flocs b { position: absolute; top: -10px; width: var(--m); height: var(--m); border-radius: 50%; background: #F4F8FB; opacity: .75; animation: cneva var(--t) linear infinite; animation-delay: var(--d); }
 @keyframes cneva { to { transform: translate(var(--x), 110vh); } }
