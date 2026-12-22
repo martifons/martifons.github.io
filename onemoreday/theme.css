@@ -1,0 +1,84 @@
+/* ONE MORE DAY — "Tear off a day". Fons: la nit freda d'un hospital que, a mesura que vols, es torna la tarda daurada
+   d'una cuina (una finestra amb la llum que canvia i pols que sura). Cada prompt és darrere un full de calendari crema;
+   mantenir-lo premut l'arrenca. Cada dia arrencat afegeix una bola a la polsera (rosa, blau cel, groc; l'estrella, l'última). */
+.reel-onemoreday body { background: #0A1018; }
+.reel-onemoreday body::before { background: none; }
+
+/* ---------- el fons ---------- */
+#dies { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; --p: 0; }
+#dies .nit { position: absolute; inset: 0; background: linear-gradient(180deg, #070D16 0%, #0F1B2A 60%, #16263A 100%); }
+#dies .tarda { position: absolute; inset: 0; background: linear-gradient(180deg, #1A1008 0%, #3A2410 55%, #5A3A1A 100%); opacity: var(--p); transition: opacity 1.4s; }
+#dies .finestra { position: absolute; left: 7vw; top: 12vh; width: 18vw; max-width: 230px; min-width: 110px; aspect-ratio: 3 / 4; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: #1C2633; border-radius: 3px; opacity: .55; }
+#dies .finestra i { background: linear-gradient(180deg, rgb(calc(40 + var(--p) * 215) calc(60 + var(--p) * 140) calc(90 - var(--p) * 10)), rgb(calc(20 + var(--p) * 200) calc(34 + var(--p) * 110) calc(54 - var(--p) * 10)));
+  box-shadow: 0 0 calc(var(--p) * 60px) calc(var(--p) * 10px) rgba(255, 180, 90, .25); transition: background 1.4s, box-shadow 1.4s; }
+#dies .pols b { position: absolute; width: var(--m); height: var(--m); border-radius: 50%; background: #FFE9C4; opacity: calc(.15 + var(--p) * .4); animation: dsura var(--t) ease-in-out infinite alternate; animation-delay: var(--d); }
+@keyframes dsura { from { transform: translate(0, 0); } to { transform: translate(30px, -60px); } }
+#dies .vinyeta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0, 0, 0, .55) 100%); }
+#dies.fi .tarda { opacity: 1; }
+
+/* ---------- les targetes ---------- */
+.reel-onemoreday .slab { background: rgba(14, 18, 26, .94); border-color: rgba(247, 211, 92, .16); transition: border-color .6s, box-shadow .6s; }
+.reel-onemoreday .slab.passat { border-color: #F7D35C; box-shadow: 0 0 0 1px #F7D35C, 0 0 50px rgba(247, 211, 92, .16); }
+.reel-onemoreday .num { background: #F59BB8; color: #1A0E12; box-shadow: none; }
+.reel-onemoreday .cp { background: #F7D35C; color: #1A1305; box-shadow: 0 0 30px rgba(247, 211, 92, .28); }
+.reel-onemoreday .cp.done { background: #EAF1F6; color: #0B1A2C; }
+.reel-onemoreday .slab.hero { border-color: rgba(247, 211, 92, .5); box-shadow: 0 0 0 1px rgba(247, 211, 92, .14), 0 0 70px rgba(247, 211, 92, .12), 0 40px 90px rgba(0, 0, 0, .66); }
+.reel-onemoreday .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- el full de calendari ---------- */
+.cbox { position: relative; overflow: hidden; border-radius: 12px; }
+.cbox .code { height: calc(min(68vh, 660px) - 164px); }
+.cbox .full { position: absolute; inset: 0; z-index: 3; border-radius: 10px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; color: #2A1E14;
+  background: linear-gradient(180deg, #C8312B 0 58px, #F4EBDA 58px 100%); box-shadow: inset 0 -12px 18px rgba(80, 50, 20, .12);
+  transform-origin: 50% 0; transform: rotate(calc(var(--tir, 0) * -2deg)) translateY(calc(var(--tir, 0) * 6px));
+  transition: transform .7s cubic-bezier(.5, 0, .7, .2), opacity .7s, visibility 0s .7s; }
+.cbox .full.tibant { cursor: grabbing; transition: none; }
+.cbox.open .full { transform: translate(40px, 115%) rotate(14deg); opacity: 0; visibility: hidden; pointer-events: none; }
+.cbox .full:focus-visible { outline: 3px solid #F7D35C; outline-offset: -4px; }
+.cbox .anelles { position: absolute; left: 14%; right: 14%; top: -6px; display: flex; justify-content: space-between; }
+.cbox .anelles i { width: 12px; height: 26px; border-radius: 6px; background: #2B2B2B; box-shadow: inset 2px 0 0 #6A6A6A; }
+.cbox .cap { position: absolute; left: 0; right: 0; top: 24px; text-align: center; color: #FFF4E6; font: 800 13px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; }
+.cbox .dnum { position: absolute; left: 0; right: 0; top: 16%; text-align: center; font: 900 clamp(90px, 22vw, 170px)/1 Georgia, serif; letter-spacing: -.04em; color: #2A1E14; }
+.cbox .mes { position: absolute; left: 0; right: 0; top: 52%; text-align: center; font: italic 700 clamp(22px, 5vw, 32px)/1.1 Georgia, serif; color: #8A3A2E; }
+.cbox .barra { position: absolute; left: 22%; right: 22%; bottom: 25%; height: 6px; border-radius: 3px; background: rgba(42, 30, 20, .14); overflow: hidden; }
+.cbox .barra u { display: block; width: 0; height: 100%; background: #C8312B; text-decoration: none; }
+.cbox .arr { position: absolute; left: 0; right: 0; bottom: 17%; text-align: center; font: 700 12px/1 var(--body); letter-spacing: .06em; color: #6A5440; }
+.cbox .obre { position: absolute; left: 50%; bottom: 4%; z-index: 2; transform: translateX(-50%); min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #2A1E14; color: #F7D35C; font: 800 14px/1 var(--body); cursor: pointer; white-space: nowrap; }
+.cbox .full::after { content: ""; position: absolute; left: 0; right: 0; top: 58px; height: 8px; background: radial-gradient(circle at 6px 0, transparent 4px, #F4EBDA 4.5px) 0 0 / 12px 8px repeat-x; opacity: .9; }
+
+/* ---------- la polsera ---------- */
+#polsera { position: fixed; right: 14px; top: 78px; z-index: 40; width: 230px; padding: 12px 14px; border-radius: 8px; background: #141A24; color: #F4EBDA; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(247, 211, 92, .2); }
+#polsera .k { display: block; color: #A9B4C2; font: 700 12px/1.3 var(--body); }
+#polsera b { display: block; margin: 2px 0 10px; font: italic 700 28px/1 Georgia, serif; }
+#polsera.fi b { color: #F7D35C; font-size: 24px; }
+#polsera .fil { position: relative; display: flex; justify-content: space-between; align-items: center; height: 18px; }
+#polsera .fil::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #4A4A4A; border-radius: 1px; }
+#polsera .fil i { position: relative; width: 13px; height: 13px; border-radius: 50%; background: #262E3A; transform: scale(.6); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), background .3s; }
+#polsera .fil i.on { background: var(--c); transform: scale(1); box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .18), 0 0 8px rgba(255, 230, 160, .35); }
+#polsera .fil i.estrella { border-radius: 0; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); width: 17px; height: 17px; }
+
+#toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; width: 260px; margin-left: -130px; padding: 16px 18px 14px; border-radius: 8px; background: #F4EBDA; color: #2A1E14; text-align: center;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .55); transform: translateY(160%); visibility: hidden; transition: transform .3s, visibility 0s .3s; }
+#toast.on { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), visibility 0s; }
+#toast span { display: block; font: 700 14px/1.3 var(--body); }
+#toast b { display: block; margin-top: 4px; color: #C8312B; font: italic 700 20px/1.1 Georgia, serif; }
+
+/* ---------- regles: un dit aixecat ---------- */
+.slab.rule { cursor: pointer; }
+.slab.rule .toc { display: inline-block; margin-top: 10px; color: #F7D35C; font: 700 12px/1 var(--body); letter-spacing: .04em; }
+.slab.rule.amb { border-color: #F59BB8; }
+.slab.rule:focus-visible { outline: 3px solid #F7D35C; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  #polsera { top: 64px; right: 10px; width: auto; max-width: 62vw; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+  #polsera .k { font-size: 11px; } #polsera b { margin: 0; font-size: 20px; white-space: nowrap; }
+  #polsera .fil { display: none; }
+}
+@media (max-width: 760px) {
+  #dies .finestra { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbox .full, #polsera .fil i, #dies .tarda, #dies .finestra i { transition: none; }
+  #dies .pols b { animation: none; }
+}
