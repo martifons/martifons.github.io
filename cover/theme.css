@@ -1,0 +1,99 @@
+/* THE COVER — "The auction". Fons: un saló de gala amb aranyes i cortines blau nit; a l'escenari, una funda de seda crema
+   amb una taca d'or on es va pintant el tigre, una ratlla per lot guanyat. Cada prompt és sota la seva seda: Bid puja el preu
+   i, quan cau el martell, la seda llisca. Crema #F4EBDA, or #E8B23A, taronja tigre #F0701E, blau #0D1A3A, negre #08090F. */
+.reel-cover body { background: #08090F; }
+.reel-cover body::before { background: none; }
+
+/* ---------- el saló ---------- */
+#salo { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; --p: 0; }
+#salo .cortina { position: absolute; inset: 0; background:
+  repeating-linear-gradient(90deg, rgba(0, 0, 0, .35) 0 2vw, rgba(255, 255, 255, .04) 3.5vw, rgba(0, 0, 0, .35) 5vw),
+  linear-gradient(180deg, #1A1208 0%, #0D1A3A 22%, #10224D 60%, #070A16 100%); filter: brightness(calc(.8 + var(--p) * .3)); transition: filter 1.2s; }
+#salo .aranyes { position: absolute; left: 0; right: 0; top: 0; height: 22vh; display: flex; justify-content: space-around; }
+#salo .aranyes b { position: relative; width: 9vw; max-width: 120px; height: 11vh; margin-top: 3vh; border-radius: 0 0 50% 50% / 0 0 80% 80%;
+  background: radial-gradient(ellipse at 50% 30%, #FFF4D6, #F5C96A 35%, rgba(232, 178, 58, .25) 70%, transparent 72%);
+  box-shadow: 0 0 60px 20px rgba(255, 214, 140, .22); animation: brilla 4s ease-in-out infinite; }
+#salo .aranyes b:nth-child(even) { margin-top: 1vh; animation-delay: -2s; }
+@keyframes brilla { 50% { box-shadow: 0 0 80px 28px rgba(255, 214, 140, .3); } }
+#salo .escenari { position: absolute; left: 0; right: 0; bottom: 0; height: 26vh; background: linear-gradient(180deg, #2A1A10, #0B0806); border-top: 2px solid rgba(232, 178, 58, .35); }
+
+/* ---------- la funda gran ---------- */
+#salo .funda { --f: 0; position: absolute; left: 50%; bottom: 17vh; transform: translateX(-50%); width: min(760px, 70vw); height: min(260px, 24vw);
+  border-radius: 46% 54% 8% 8% / 70% 70% 10% 10%; overflow: hidden; opacity: .5; transition: opacity 1s;
+  background: radial-gradient(ellipse at 40% 25%, #FFF9EC, #F4EBDA 40%, #CFC2A8 100%); box-shadow: 0 30px 60px rgba(0, 0, 0, .6); }
+#salo .taca { position: absolute; left: 38%; top: 18%; width: 26%; height: 46%; border-radius: 48% 52% 40% 60% / 55% 45% 55% 45%;
+  background: radial-gradient(circle at 40% 35%, #FFE08A, #E8B23A 55%, #A8781C); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); transition: opacity 1.2s; opacity: calc(1 - var(--f)); }
+#salo .pell { position: absolute; left: 22%; right: 22%; top: 8%; bottom: 14%; border-radius: 45%; background: radial-gradient(ellipse, #F79A3C, #F0701E 60%, #C24E0E);
+  transform: scale(calc(.2 + var(--f) * .8)); opacity: calc(var(--f) * 1.4); transition: transform 1s cubic-bezier(.2, .9, .3, 1), opacity 1s; }
+#salo .ratlles { position: absolute; left: 22%; right: 22%; top: 8%; bottom: 14%; }
+#salo .ratlles i { position: absolute; left: var(--x); top: 12%; width: 4%; height: 76%; border-radius: 50%; background: #120C08; transform: rotate(var(--r)) scaleY(0); transform-origin: 50% 0;
+  transition: transform .7s cubic-bezier(.2, .9, .3, 1); }
+#salo .ratlles i.on { transform: rotate(var(--r)) scaleY(1); }
+#salo .plecs { position: absolute; inset: 0; background: repeating-linear-gradient(100deg, transparent 0 7%, rgba(80, 60, 30, .14) 9%, transparent 12%); mix-blend-mode: multiply; }
+#salo .funda.tigre { opacity: .9; box-shadow: 0 0 80px rgba(240, 112, 30, .45), 0 30px 60px rgba(0, 0, 0, .6); }
+#salo .public { position: absolute; left: -2vw; right: -2vw; bottom: -3vh; height: 14vh; display: flex; justify-content: space-between; }
+#salo .public u { width: 7vw; height: 14vh; border-radius: 50% 50% 0 0; background: #040508; }
+#salo .public u:nth-child(odd) { margin-top: 2vh; }
+#salo .vinyeta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(4, 5, 10, .75) 100%); }
+
+/* ---------- les targetes ---------- */
+.reel-cover .slab { background: rgba(10, 16, 34, .95); border-color: rgba(244, 235, 218, .16); transition: border-color .6s, box-shadow .6s; }
+.reel-cover .slab.venut { border-color: #E8B23A; box-shadow: 0 0 0 1px #E8B23A, 0 0 50px rgba(232, 178, 58, .18); }
+.reel-cover .slab.hero { border-color: rgba(232, 178, 58, .5); box-shadow: 0 0 70px rgba(232, 178, 58, .16), 0 40px 90px rgba(0, 0, 0, .66); }
+.reel-cover .num { background: #F4EBDA; color: #0D1A3A; box-shadow: none; }
+.reel-cover .cp { background: #E8B23A; color: #160F04; box-shadow: 0 0 30px rgba(232, 178, 58, .28); }
+.reel-cover .cp.done { background: #F4EBDA; color: #0D1A3A; }
+.reel-cover .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- la seda sobre el prompt ---------- */
+.lot { position: relative; overflow: hidden; border-radius: 12px; }
+.lot .code { height: calc(min(68vh, 660px) - 164px); }
+.lot .tela { position: absolute; inset: 0; z-index: 3; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; transition: visibility 0s 1.2s; }
+.lot.open .tela { visibility: hidden; pointer-events: none; }
+.tela:focus-visible { outline: 3px solid #E8B23A; outline-offset: -4px; }
+.tela .seda { position: absolute; inset: -6%; border-radius: 10px;
+  background: repeating-linear-gradient(104deg, rgba(255, 255, 255, 0) 0 5%, rgba(255, 255, 255, .5) 8%, rgba(160, 140, 105, .25) 11%, rgba(255, 255, 255, 0) 15%),
+  radial-gradient(ellipse at 30% 20%, #FFF9EC, #F1E5CC 45%, #C9B996 100%);
+  transform-origin: 50% 100%; transition: transform 1.1s cubic-bezier(.6, 0, .3, 1), opacity .5s .7s; }
+.lot.open .tela .seda { transform: translateY(105%) skewX(-6deg) scaleY(.6); opacity: 0; }
+.tela.prement .seda { animation: oneja .5s ease-in-out infinite; }
+@keyframes oneja { 50% { transform: translateY(-1.5%) skewX(1.5deg); } }
+.tela .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 18px; display: grid; gap: 8px; justify-items: start; background: linear-gradient(180deg, transparent, rgba(8, 9, 15, .92) 35%); transition: opacity .3s; }
+.lot.open .info { opacity: 0; }
+.tela .n { color: #E8B23A; font: 800 12px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.tela .preu { color: #F4EBDA; font: 800 34px/1 "JetBrains Mono", monospace; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tela .t { color: #F4EBDA; font: 700 18px/1.2 var(--body); letter-spacing: -.02em; }
+.tela .barra { width: 100%; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.tela .barra u { display: block; width: 0; height: 100%; background: #E8B23A; }
+.tela .puja { padding: 11px 26px; border: 0; border-radius: 999px; background: #F4EBDA; color: #0D1A3A; font: 800 15px/1 var(--body); cursor: pointer; box-shadow: 0 0 26px rgba(244, 235, 218, .3); }
+.tela .puja:focus-visible { outline: 3px solid #E8B23A; outline-offset: 3px; }
+.tela .ajuda { color: #B8BCCB; font: 600 12px/1.3 var(--body); }
+
+/* ---------- el marcador ---------- */
+#marcador { position: fixed; right: 14px; bottom: 64px; z-index: 40; padding: 10px 14px; border-radius: 8px; background: #08090F; color: #F4EBDA; pointer-events: none; border: 1px solid rgba(232, 178, 58, .3); font: 700 12px/1.3 var(--body); }
+#marcador b { font: 800 24px/1 "JetBrains Mono", monospace; color: #E8B23A; margin-right: 6px; }
+#marcador.fi { background: #F0701E; color: #160F04; border-color: #F0701E; } #marcador.fi b { color: #160F04; }
+
+/* ---------- el segell SOLD ---------- */
+.segell { position: fixed; z-index: 70; padding: 10px 18px; margin: -70px 0 0 -56px; pointer-events: none; border: 4px solid #F0701E; border-radius: 6px; color: #F0701E; background: rgba(8, 9, 15, .85);
+  font: 900 30px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; animation: segella 1.1s cubic-bezier(.2, .9, .3, 1) forwards; }
+@keyframes segella { 0% { transform: scale(2.4) rotate(-24deg); opacity: 0; } 18% { transform: scale(1) rotate(-10deg); opacity: 1; } 75% { opacity: 1; } 100% { transform: scale(1) rotate(-10deg); opacity: 0; } }
+
+/* ---------- regles ---------- */
+.reel-cover .slab.rule { cursor: pointer; }
+.slab.rule .paleta { display: inline-block; margin-top: 10px; color: #E8B23A; font: 700 12px/1 var(--body); letter-spacing: .04em; }
+.reel-cover .slab.rule.alcada { border-color: #F0701E; }
+.reel-cover .slab.rule:focus-visible { outline: 3px solid #E8B23A; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  #marcador { top: 64px; bottom: auto; right: 10px; padding: 6px 10px; font-size: 11px; } #marcador b { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  #salo .funda { width: 88vw; height: 30vw; bottom: 20vh; }
+  #salo .aranyes b:nth-child(n+4) { display: none; }
+  .tela .preu { font-size: 28px; } .tela .t { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lot .tela, .tela .seda, .tela .info, #salo .cortina, #salo .pell, #salo .ratlles i, #salo .taca, #salo .funda { transition: none; }
+  #salo .aranyes b, .tela.prement .seda { animation: none; }
+}
