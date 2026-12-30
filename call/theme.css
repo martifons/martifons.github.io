@@ -1,0 +1,163 @@
+/* CALL (T35) — nit de Cap d'Any: blau nit #0E1630, ivori #FFF6E6, groc de finestra #FFD27A i verd de despenjar #1E7A38.
+   Cada prompt és una trucada: es llisca per respondre, parla algú de la pel·li i s'encén una finestra de la casa gran. */
+.reel-call body { background: #0E1630; }
+.reel-call body::before { background: none; }
+
+.reel-call .mark { padding: 4px 8px; margin-left: -8px; border-radius: 4px; background: #FFF6E6; color: #16224A; }
+.reel-call #top b { padding: 5px 9px; border-radius: 4px; background: #FFF6E6; color: #3A4568; }
+.reel-call #now { padding: 4px 8px; border-radius: 4px; background: #FFF6E6; color: #A3241B; }
+.reel-call #rail .dot i { background: #FFD27A; box-shadow: 0 0 0 2px #0E1630; }
+.reel-call #rail .dot.on i { background: #FF2A1F; }
+.reel-call #rail .dot span { padding: 5px 8px; border-radius: 4px; background: #FFF6E6; color: #16224A; }
+.reel-call #nav button:not(#next) { background: #FFF6E6; color: #16224A; }
+.reel-call #foot { color: #D3DBF2; }
+.reel-call #foot kbd { color: #FFF6E6; border-color: rgba(255, 255, 255, .3); }
+
+.reel-call .slab { background: rgba(10, 17, 40, .965); border-color: rgba(255, 210, 122, .4); box-shadow: 0 30px 70px rgba(0, 0, 0, .5); }
+
+.pbox { position: relative; overflow: hidden; border-radius: 12px; }
+.pbox .code { height: calc(min(68vh, 660px) - 164px); }
+.pbox .tapa { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 12px; user-select: none; -webkit-user-select: none; cursor: pointer; transition: visibility 0s .35s, opacity .35s; }
+.pbox.open .tapa { opacity: 0; visibility: hidden; pointer-events: none; }
+.reel-call:not(.fly) .slab.rule { position: relative; }
+.reel-call .slab.rule { border-color: #FFD27A; border-top-width: 4px; cursor: pointer; }
+.reel-call .slab.rule .toc { display: inline-block; margin-top: 8px; padding-right: 112px; color: #FFD995; font: 700 15px/1.3 var(--body); }
+
+.reel-call .beats b { color: #FFD995; }
+
+@media (max-width: 760px) {
+  .pbox .code { height: calc(100svh - 516px); }
+  .reel-call.fly .slab:not(.wide):not(.narrow):not(.rule) { max-height: calc(100svh - 304px); }
+}
+@media (max-width: 760px), (max-height: 900px) {
+  .reel-call .watch { margin-top: 12px; padding-top: 10px; }
+  .reel-call .beats { margin-top: 8px; }
+  .reel-call .num { margin-bottom: 10px; }
+  .reel-call .slab p { font-size: 15px; line-height: 1.45; }
+  .reel-call h2.big { margin-bottom: 10px; }
+}
+@media (min-width: 761px) { .reel-call .slab:not(.wide):not(.rule) { padding-top: 20px; padding-bottom: 20px; } }
+@media (min-width: 761px) and (max-height: 900px) {
+  .reel-call h2.big { font-size: 34px; }
+  .reel-call .slab p { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+}
+
+.reel-call .tags .tag { color: #FFF6E6; border-color: rgba(247, 240, 223, .55); opacity: 1; }
+/* textos petits: contrast ≥ 4,5 sobre la llosa fosca */
+.reel-call .slab .k small { color: #C3CDEB; }
+.reel-call .slab .num { background: #B3261E; }
+
+/* ---------- la casa gran, de nit ---------- */
+#sala { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: linear-gradient(#0A1026 0%, #14204A 46%, #2A3768 74%, #46527F 100%); }
+#sala .lluna { position: absolute; top: 9vh; left: 9vw; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #FFFDF3 0 40%, #F3E8C8 78%, #E4D5AE 100%); box-shadow: 0 0 60px 22px rgba(255, 240, 200, .28), 0 0 180px 80px rgba(255, 240, 200, .12); }
+#sala .casa { position: absolute; left: 50%; bottom: -1vh; width: min(112vw, 1720px); transform: translateX(-50%); }
+#sala .casa svg { display: block; width: 100%; height: auto; overflow: visible; }
+#sala .vidre { fill: #1B2447; transition: fill .5s; }
+#sala .halo { opacity: 0; transition: opacity .8s; }
+#sala .fin.on .vidre { fill: url(#calid); }
+#sala .fin.on .halo { opacity: 1; }
+#sala .neu { transition: transform 1.1s cubic-bezier(.5, 0, .9, .4) .9s, opacity .5s 1.6s; }
+#sala.fi .neu { transform: translateY(240px); opacity: 0; }
+#sala .cotxe { position: absolute; right: 4vw; bottom: 1.4vh; width: min(46vw, 640px); transform: translateX(130vw); transition: transform 2.6s cubic-bezier(.12, .7, .2, 1); }
+#sala .cotxe svg { display: block; width: 100%; height: auto; overflow: visible; }
+#sala.fi .cotxe { transform: none; }
+#sala .neva { position: absolute; inset: -50vh 0 0; background-repeat: repeat; animation: neva 16s linear infinite; }
+#sala .neva.a { opacity: .55; background-size: 220px 50vh; background-image: radial-gradient(circle at 22% 18%, #fff 0 1.4px, transparent 2px), radial-gradient(circle at 71% 47%, #fff 0 1.1px, transparent 1.8px), radial-gradient(circle at 44% 83%, #fff 0 1.5px, transparent 2.1px); }
+#sala .neva.b { opacity: .8; background-size: 340px 50vh; background-image: radial-gradient(circle at 14% 62%, #fff 0 2.4px, transparent 3.4px), radial-gradient(circle at 58% 21%, #fff 0 2px, transparent 3px), radial-gradient(circle at 86% 88%, #fff 0 2.7px, transparent 3.8px); animation-duration: 9s; }
+@keyframes neva { to { transform: translateY(50vh); } }
+#pluja { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- finestres enceses ---------- */
+#compte { position: fixed; left: 14px; bottom: 44px; z-index: 40; width: 214px; box-sizing: border-box; padding: 12px 14px 14px; border: 2px solid #FFD27A; border-radius: 6px; background: #0B1330; color: #FFF6E6; font-family: var(--body); }
+#compte .k { font: 800 12px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: #FFD995; }
+#compte b { display: block; margin: 4px 0 2px; font: 400 42px/1 var(--display); color: #FFF6E6; font-variant-numeric: tabular-nums; }
+#compte .sub { min-height: 2.6em; font: 700 14px/1.3 var(--body); color: #E3E8F8; }
+#compte .llums { display: flex; gap: 6px; margin-top: 9px; }
+#compte .llums i { width: 13px; height: 13px; border-radius: 3px; background: #2B3768; transition: background .4s, box-shadow .4s; }
+#compte .llums i.on { background: #FFD27A; box-shadow: 0 0 9px 1px rgba(255, 210, 122, .75); }
+#compte.pop b { animation: popv .45s ease-out; }
+@keyframes popv { 35% { transform: scale(1.14); } }
+
+/* ---------- la trucada ---------- */
+.pbox .tapa { container-type: size; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; padding: 20px 28px 24px; color: #FFF6E6; background: radial-gradient(90% 80% at 24% 46%, color-mix(in srgb, var(--c, #7A4A2A) 62%, #0B1330) 0%, #0B1330 78%); }
+.pbox .dalt { display: flex; justify-content: space-between; align-items: center; font: 800 14px/1.2 var(--body); }
+.pbox .dalt i { width: 11px; height: 11px; border-radius: 50%; background: #FF5145; animation: batega 1.1s ease-in-out infinite; }
+.pbox .parla .dalt i { background: #5BD47C; animation: none; }
+@keyframes batega { 50% { opacity: .25; } }
+.pbox .qui { display: flex; align-items: center; gap: 28px; min-height: 0; }
+.pbox .foto { position: relative; flex: none; width: 138px; height: 138px; }
+.pbox .foto::before, .pbox .foto::after { content: ""; position: absolute; inset: 0; border: 3px solid #FFD27A; border-radius: 50%; animation: truca 1.8s ease-out infinite; }
+.pbox .foto::after { animation-delay: .6s; }
+.pbox .parla .foto::before, .pbox .parla .foto::after { animation: none; opacity: 0; }
+@keyframes truca { from { transform: scale(1); opacity: .8; } to { transform: scale(1.42); opacity: 0; } }
+.pbox .cara { position: relative; z-index: 1; width: 100%; height: 100%; overflow: hidden; border: 4px solid #FFF6E6; border-radius: 50%; box-sizing: border-box; background: var(--c, #7A4A2A); }
+.pbox .cara svg { display: block; width: 100%; height: 100%; }
+.pbox .text { min-width: 0; }
+.pbox .nom { display: block; font: 400 46px/1 var(--display); color: #FFF6E6; }
+.pbox .estat { display: block; margin-top: 8px; font: 700 16px/1.3 var(--body); color: #FFE2AE; }
+.pbox .frase { display: block; margin-top: 10px; font: italic 700 25px/1.2 Georgia, serif; color: #FFF6E6; }
+.pbox .frase[hidden] { display: none; }
+.pbox .baix { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.pbox .llisca { position: relative; flex: 1; max-width: 420px; height: 64px; box-sizing: border-box; padding: 5px; border-radius: 32px; background: #26305A; }
+.pbox .llisca span { position: absolute; inset: 0 20px 0 66px; display: flex; align-items: center; justify-content: center; font: 700 17px/1 var(--body); color: #FFF6E6; pointer-events: none; }
+.pbox .bola { position: relative; z-index: 2; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: #1E7A38; color: #fff; cursor: grab; touch-action: none; transition: transform .28s cubic-bezier(.2, .8, .3, 1); }
+.pbox .bola svg { width: 26px; height: 26px; }
+.pbox .tira .bola { cursor: grabbing; transition: none; }
+.pbox .tapa:not(.tira):not(.parla):not(.no) .bola svg { animation: sona 1.1s ease-in-out infinite; }
+@keyframes sona { 0%, 40%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-16deg); } 20% { transform: rotate(16deg); } }
+.pbox .penja { display: flex; align-items: center; gap: 9px; height: 54px; padding: 0 20px 0 16px; border: 0; border-radius: 27px; background: #B3261E; color: #fff; font: 800 15px/1 var(--body); cursor: pointer; }
+.pbox .penja svg { width: 24px; height: 24px; transform: rotate(135deg); }
+.pbox .bola:focus-visible, .pbox .penja:focus-visible { outline: 3px solid #FFD27A; outline-offset: 3px; }
+.pbox .ona { display: none; align-items: center; gap: 5px; height: 64px; }
+.pbox .ona i { width: 6px; height: 12px; border-radius: 3px; background: #FFD27A; animation: ona .7s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -.13s); }
+@keyframes ona { to { height: 52px; } }
+.pbox .parla .ona { display: flex; }
+.pbox .parla .llisca, .pbox .parla .penja { display: none; }
+.pbox .tapa.no { animation: nega .42s ease-in-out; }
+@keyframes nega { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+
+/* ---------- el telèfon de la iaia, a les regles ---------- */
+.reel-call .auric { position: absolute; right: 16px; bottom: 14px; width: 96px; height: auto; overflow: visible; }
+.reel-call .auric .mango { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2, .8, .3, 1); }
+.reel-call .slab.rule:hover .auric .mango { animation: sona .5s ease-in-out infinite; }
+.reel-call .slab.rule.mirada .auric .mango { animation: none; transform: translate(-6px, -20px) rotate(-14deg); }
+
+/* mòbil i finestres estretes: les finestres passen a dalt */
+@media (max-width: 1100px) {
+  #compte { top: 64px; right: 10px; bottom: auto; left: auto; width: auto; padding: 6px 10px; display: flex; align-items: center; gap: 10px; }
+  #compte b { margin: 0; font-size: 24px; }
+  #compte .sub { min-height: 0; }
+  #compte .llums { margin: 0 0 0 auto; gap: 4px; }
+  #compte .llums i { width: 8px; height: 8px; border-radius: 2px; }
+}
+@media (max-width: 760px) {
+  #sala .casa { width: 190vw; bottom: 9vh; }
+  #sala .cotxe { right: 3vw; width: 82vw; bottom: 9vh; }
+  #sala .lluna { width: 60px; height: 60px; top: 15vh; }
+  #compte { left: 10px; right: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k sub" "b llums"; column-gap: 14px; row-gap: 1px; padding: 5px 12px; }
+  #compte .k { grid-area: k; font-size: 9.5px; letter-spacing: .02em; white-space: nowrap; }
+  #compte b { grid-area: b; font-size: 21px; }
+  #compte .sub { grid-area: sub; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+  #compte .llums { grid-area: llums; align-self: center; justify-content: flex-end; margin: 0; gap: 7px; }
+  .pbox .tapa { padding: 12px 16px 14px; }
+  .pbox .qui { gap: 16px; }
+  .pbox .foto { width: 88px; height: 88px; }
+  .pbox .nom { font-size: 31px; }
+  .pbox .estat { margin-top: 4px; font-size: 14px; }
+  .pbox .frase { margin-top: 5px; font-size: 19px; }
+  .pbox .baix { gap: 10px; }
+  .pbox .penja { width: 54px; padding: 0; justify-content: center; }
+  .pbox .penja span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@container (max-height: 230px) {
+  .pbox .dalt { display: none; }
+  .pbox .foto { width: 62px; height: 62px; }
+  .pbox .nom { font-size: 24px; }
+  .pbox .frase { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sala .neva, .pbox .foto::before, .pbox .foto::after, .pbox .dalt i, .pbox .bola svg, .pbox .ona i, .pbox .tapa.no, #compte.pop b, .reel-call .auric .mango { animation: none !important; }
+  #sala .cotxe, #sala .neu, #sala .vidre, #sala .halo, .pbox .bola, .pbox .tapa { transition: none; }
+}
+.pbox .tapa { touch-action: pan-y; }
