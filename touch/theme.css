@@ -1,0 +1,113 @@
+/* THE GOLDEN TOUCH — "Touched". Fons: un llac turquesa amb raigs de sol que, en baixar, s'enfosqueix fins a un búnquer
+   amb tres pantalles. Cada prompt és sota una làmina d'aigua: el dit hi fa anells i l'or s'escampa des del punt tocat.
+   Cada prompt tocat encén una pantalla; amb tots, la del mig saluda amb una mà d'or.
+   Fosc #07141A, turquesa #1E8C98, aigua clara #6FD3D6, or #E9B949, or clar #FFE39A, crema #F3EEEB, blau pantalla #5BC8FF. */
+.reel-touch body { background: #07141A; }
+.reel-touch body::before { background: none; }
+
+/* ---------- el llac ---------- */
+#llac { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; --p: 0; }
+#llac .cel { position: absolute; inset: 0; background: linear-gradient(180deg, #2A9AA6 0%, #17707C 30%, #0C3F4A 62%, #07141A 100%);
+  transform: translateY(calc(var(--p) * -30vh)); transition: transform 1.4s cubic-bezier(.3, .7, .2, 1); }
+#llac .aigua { position: absolute; left: -10%; right: -10%; top: 0; height: 40vh;
+  background: repeating-radial-gradient(ellipse 80% 30% at 50% 0, rgba(255, 255, 255, .07) 0 2px, transparent 3px 26px);
+  opacity: calc(1 - var(--p) * 1.6); transition: opacity 1.2s; }
+#llac .raigs { position: absolute; inset: -20% 0 30% 0;
+  background: repeating-linear-gradient(100deg, transparent 0 7vw, rgba(255, 240, 200, .06) 7vw 9vw, transparent 9vw 15vw);
+  opacity: calc(.9 - var(--p) * 1.2); transition: opacity 1.2s; animation: raigs 9s ease-in-out infinite alternate; }
+@keyframes raigs { to { transform: translateX(4vw); } }
+#llac .bombolles b { position: absolute; bottom: -20px; left: calc(8% + var(--k) * 10.5%); width: calc(6px + var(--k) % 3 * 4px); aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid rgba(200, 245, 245, .35); animation: puja calc(9s + var(--k) % 4 * 2.5s) linear infinite; animation-delay: calc(var(--k) * -1.7s); }
+@keyframes puja { to { transform: translateY(-110vh) translateX(2vw); } }
+
+/* ---------- el búnquer ---------- */
+#llac .bunker { position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; opacity: calc(var(--p) * 1.3 - .15); transition: opacity 1.2s;
+  background: linear-gradient(180deg, transparent, rgba(4, 10, 13, .9) 30%, #040A0D); }
+#llac .pantalles { position: absolute; left: 50%; bottom: 13vh; transform: translateX(-50%); display: flex; gap: 2vw; align-items: flex-end; }
+#llac .pt { position: relative; display: block; width: min(150px, 13vw); aspect-ratio: 4 / 3; border: 5px solid #1C2428; border-radius: 6px; background: #05090B;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .7); overflow: hidden; transition: background .6s, box-shadow .6s; }
+#llac .pt.mig { width: min(200px, 17vw); }
+#llac .pt b { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 4px); opacity: 0; transition: opacity .6s; }
+#llac .pt.on { background: radial-gradient(ellipse at 50% 60%, #1E6F86, #0B2A38 80%); box-shadow: 0 0 40px rgba(91, 200, 255, .35), 0 10px 30px rgba(0, 0, 0, .7); }
+#llac .pt.on b { opacity: 1; }
+#llac .ma { position: absolute; left: 50%; bottom: 8%; width: 34%; height: 62%; transform: translateX(-50%); opacity: 0; transform-origin: 50% 100%; transition: opacity .8s .3s; }
+#llac .ma s { position: absolute; left: 10%; right: 10%; bottom: 0; height: 46%; border-radius: 30% 30% 20% 20%; background: linear-gradient(160deg, #FFE39A, #E9B949 60%, #9A6E1E); }
+#llac .ma u { position: absolute; bottom: 38%; width: 17%; height: 58%; border-radius: 40% 40% 20% 20%; background: linear-gradient(160deg, #FFE39A, #E9B949 70%); }
+#llac .ma u:nth-child(1) { left: 10%; height: 46%; } #llac .ma u:nth-child(2) { left: 30%; } #llac .ma u:nth-child(3) { left: 50%; height: 62%; } #llac .ma u:nth-child(4) { left: 70%; height: 50%; }
+#llac .pt em { position: absolute; left: 0; right: 0; top: 8%; text-align: center; color: #FFE39A; font: 700 10px/1.2 var(--body); font-style: normal; letter-spacing: -.02em; opacity: 0; transition: opacity .8s 1s; }
+#llac.saluda .ma { opacity: 1; animation: saluda 1.1s ease-in-out infinite alternate; }
+#llac.saluda .pt em { opacity: 1; }
+@keyframes saluda { from { transform: translateX(-50%) rotate(-14deg); } to { transform: translateX(-50%) rotate(14deg); } }
+#llac .consola { position: absolute; left: 8%; right: 8%; bottom: 0; height: 13vh; background: linear-gradient(180deg, #12191C, #070B0D); border-top: 2px solid #232D31; }
+#llac .vinyeta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(3, 8, 10, .8) 100%); }
+
+/* ---------- les targetes ---------- */
+.reel-touch .slab { background: rgba(8, 22, 27, .95); border-color: rgba(111, 211, 214, .18); transition: border-color .6s, box-shadow .6s; }
+.reel-touch .slab.obert { border-color: #E9B949; box-shadow: 0 0 0 1px #E9B949, 0 0 50px rgba(233, 185, 73, .18); }
+.reel-touch .slab.hero { border-color: rgba(111, 211, 214, .45); box-shadow: 0 0 70px rgba(30, 140, 152, .18), 0 40px 90px rgba(0, 0, 0, .66); }
+.reel-touch .num { background: #E9B949; color: #2A1C04; box-shadow: none; }
+.reel-touch .cp { background: #E9B949; color: #2A1C04; box-shadow: 0 0 30px rgba(233, 185, 73, .3); }
+.reel-touch .cp.done { background: #F3EEEB; color: #07141A; }
+.reel-touch .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+
+/* ---------- la làmina d'aigua sobre el prompt ---------- */
+.estany { position: relative; overflow: hidden; border-radius: 12px; }
+.estany .code { height: calc(min(68vh, 660px) - 164px); }
+.estany .lamina { position: absolute; inset: 0; z-index: 3; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; --x: 50%; --y: 40%; transition: visibility 0s 1.1s; }
+.estany.open .lamina { visibility: hidden; pointer-events: none; }
+.lamina:focus-visible { outline: 3px solid #FFE39A; outline-offset: -4px; }
+.lamina .superficie { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; transition: opacity .9s .1s, transform .9s;
+  background: radial-gradient(ellipse 120% 60% at 30% 10%, rgba(255, 255, 255, .22), transparent 55%),
+    repeating-radial-gradient(ellipse 140% 40% at 50% 120%, rgba(255, 255, 255, .06) 0 2px, transparent 3px 22px),
+    linear-gradient(180deg, #4FC3C8, #1E8C98 45%, #0F5A66); }
+.lamina .or { position: absolute; inset: 0; --r: 0%; transition: --r .3s;
+  background: radial-gradient(circle at var(--x) var(--y), #FFF3C4 0, #FFE39A calc(var(--r) * .25), #E9B949 calc(var(--r) * .7), #B8862C var(--r), transparent calc(var(--r) + .5%));
+  mix-blend-mode: normal; }
+.estany.daurat .or { transition: background 0s; }
+.estany.open .superficie { opacity: 0; transform: scale(1.04); }
+.lamina .anells i { position: absolute; left: var(--x); top: var(--y); width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .7); animation: anell 1.4s ease-out forwards; }
+@keyframes anell { to { transform: scale(22); opacity: 0; border-width: .3px; } }
+.lamina.prement .superficie { filter: brightness(1.05); }
+.lamina .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 18px; display: grid; gap: 8px; justify-items: start;
+  background: linear-gradient(180deg, transparent, rgba(5, 18, 22, .9) 40%); transition: opacity .4s; }
+.estany.daurat .info { opacity: 0; }
+.lamina .n { color: #FFE39A; font: 800 12px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.lamina .barra { width: 100%; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.lamina .barra u { display: block; width: 0; height: 100%; background: #E9B949; }
+.lamina .toca { min-height: 44px; padding: 11px 26px; border: 0; border-radius: 999px; background: #F3EEEB; color: #07141A; font: 800 15px/1 var(--body); cursor: pointer; box-shadow: 0 0 26px rgba(243, 238, 235, .25); }
+.lamina .toca:focus-visible { outline: 3px solid #FFE39A; outline-offset: 3px; }
+.lamina .ajuda { color: #CFE7E8; font: 600 12px/1.3 var(--body); }
+
+/* ---------- el comptador ---------- */
+#tocats { position: fixed; right: 14px; bottom: 64px; z-index: 40; padding: 10px 14px; border-radius: 8px; background: #07141A; color: #F3EEEB; pointer-events: none;
+  border: 1px solid rgba(233, 185, 73, .4); font: 700 12px/1.3 var(--body); }
+#tocats b { font: 800 24px/1 "JetBrains Mono", monospace; color: #E9B949; margin-right: 6px; }
+#tocats.fi { background: #E9B949; color: #2A1C04; border-color: #E9B949; } #tocats.fi b { color: #2A1C04; }
+
+/* ---------- l'empremta d'or ---------- */
+.empremta { position: fixed; z-index: 70; margin: -80px 0 0 -40px; pointer-events: none; display: grid; justify-items: center; gap: 6px;
+  animation: empremta 1.3s cubic-bezier(.2, .9, .3, 1) forwards; }
+.empremta i { width: 54px; height: 68px; border-radius: 50% 50% 46% 46%;
+  background: repeating-radial-gradient(ellipse 60% 50% at 50% 60%, #FFE39A 0 2px, #B8862C 2.5px 5px); box-shadow: 0 0 26px rgba(233, 185, 73, .6); }
+.empremta span { padding: 4px 10px; border-radius: 999px; background: #07141A; color: #FFE39A; font: 800 13px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+@keyframes empremta { 0% { transform: scale(1.8) rotate(-18deg); opacity: 0; } 20% { transform: scale(1) rotate(-8deg); opacity: 1; } 75% { opacity: 1; } 100% { transform: scale(1) rotate(-8deg) translateY(-12px); opacity: 0; } }
+
+/* ---------- regles: daurar-les ---------- */
+.reel-touch .slab.rule { cursor: pointer; transition: background .8s, border-color .6s; }
+.slab.rule .toc { display: inline-block; margin-top: 10px; color: #FFE39A; font: 700 12px/1 var(--body); letter-spacing: .04em; }
+.reel-touch .slab.rule.daurada { border-color: #E9B949; background: linear-gradient(160deg, rgba(233, 185, 73, .22), rgba(8, 22, 27, .95) 60%); }
+.reel-touch .slab.rule:focus-visible { outline: 3px solid #FFE39A; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  #tocats { top: 64px; bottom: auto; right: 10px; padding: 6px 10px; font-size: 11px; } #tocats b { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  #llac .pt { width: 22vw; } #llac .pt.mig { width: 30vw; } #llac .pt em { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #llac .raigs, #llac .bombolles b, #llac.saluda .ma { animation: none; }
+  .estany .lamina, .lamina .superficie, .lamina .info, #llac .cel, #llac .bunker { transition: none; }
+}
+.reel-touch h1 em, .reel-touch h2 em { color: #E9B949; }
+#llac.saluda .bunker { opacity: 1; }

@@ -339,6 +339,8 @@
     ? [-Math.sin(ese(si, stops.length)) * 900, si * 1050, -si * 300]
     : modo === "rise"
     ? [si % 2 ? 160 : -160, -si * 1150, -si * 260]
+    : modo === "midas" // un dit d'or que s'enfonsa fent ziga-zaga lenta, del llac al búnquer
+    ? [Math.sin(si * 1.3) * 260, si * 1100, -si * 280]
     : modo === "sink"
     ? [si % 2 ? -140 : 140, si * 1150, -si * 240]
     : modo === "walk"
@@ -466,6 +468,8 @@
     ? [-Math.sin(ese(g, nSueltas)) * 380, g * 820, -g * 240, -Math.cos(ese(g, nSueltas)) * 5]
     : modo === "rise"
     ? [g % 2 ? 70 : -70, -g * 950, -g * 220, g % 2 ? 4 : -4]
+    : modo === "midas"
+    ? [Math.sin(g * 1.3) * 120, g * 880, -g * 200, Math.sin(g * 1.3) * 4]
     : modo === "sink"
     ? [g % 2 ? -60 : 60, g * 950, -g * 200, g % 2 ? -3 : 3]
     : modo === "walk"
