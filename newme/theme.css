@@ -1,0 +1,105 @@
+/* NEW YEAR, NEW ME — "The line". Fons: la mateixa sala partida per una costura; esquerra 31 de desembre (verd bosc,
+   làmpada), dreta 1 de gener (sàlvia, finestra amb focs). Cada prompt té una tapa de «Dec 31 · 23:59» que s'arrossega
+   cap a la dreta des de la costura. Amb tots, la sala sencera passa a gener.
+   Bosc #0E2A22, bosc fosc #081A15, sàlvia #8FA98A, sàlvia fosc #4F6B4E, crema #F4EFE6, groc subtítol #FDF8A4, làmpada #F2B45A. */
+.reel-newme body { background: #081A15; }
+.reel-newme body::before { background: none; }
+
+/* ---------- la sala ---------- */
+#sala { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; --p: 0; }
+#sala .dec, #sala .gen { position: absolute; top: 0; bottom: 0; width: 50%; transition: background 1.6s; }
+#sala .dec { left: 0; background: radial-gradient(ellipse 60% 45% at 18% 38%, rgba(242, 180, 90, .28), transparent 70%), linear-gradient(180deg, #123628, #081A15); }
+#sala .gen { right: 0; background: radial-gradient(ellipse 70% 50% at 60% 30%, rgba(210, 230, 205, .22), transparent 70%), linear-gradient(180deg, #3F5A40, #1C2D1E); }
+#sala.gener .dec { background: radial-gradient(ellipse 70% 50% at 40% 30%, rgba(210, 230, 205, .22), transparent 70%), linear-gradient(180deg, #3F5A40, #1C2D1E); }
+#sala .lampada { position: absolute; left: 14%; top: 30%; width: 90px; height: 60px; border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #F7CD86, #E09A45); box-shadow: 0 0 90px 40px rgba(242, 180, 90, .22); opacity: .8; transition: opacity 1.6s; }
+#sala.gener .lampada { opacity: .15; }
+#sala .finestra { position: absolute; right: 18%; top: 12%; width: 22vw; max-width: 260px; aspect-ratio: 3 / 4; border: 6px solid #D9D6CC; border-radius: 4px;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .5) 0 1px, transparent 2px) 0 0 / 28px 30px,
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, .4) 0 1px, transparent 2px) 0 0 / 36px 34px, linear-gradient(180deg, #0B1A3A, #1A2F5C);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .5); animation: neu 14s linear infinite; }
+#sala .finestra u { position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: #D9D6CC; }
+@keyframes neu { to { background-position: 0 300px, 0 240px, 0 0; } }
+#sala .garlanda { position: absolute; left: 0; right: 0; top: 18px; height: 20px; }
+#sala .garlanda b { position: absolute; top: calc(var(--k) % 2 * 8px); left: calc(3% + var(--k) * 7%); width: 6px; height: 6px; border-radius: 50%;
+  background: #FFE2A0; box-shadow: 0 0 12px 3px rgba(255, 210, 130, .6); animation: titila 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * -.37s); }
+@keyframes titila { 50% { opacity: .35; } }
+#sala .costura { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+  background: linear-gradient(180deg, transparent, rgba(253, 248, 164, .8) 12%, rgba(253, 248, 164, .8) 88%, transparent); box-shadow: 0 0 18px rgba(253, 248, 164, .45); transition: opacity 1.6s; }
+#sala.gener .costura { opacity: 0; }
+#sala .any { position: absolute; top: 46px; font: 800 clamp(28px, 4vw, 52px)/1 Coolvetica, "Manrope", var(--body); color: #FDF8A4; letter-spacing: -.04em; opacity: .16;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .9); transition: opacity 1.6s; }
+#sala .any.a { left: 25%; transform: translateX(-50%); } #sala .any.b { left: 75%; transform: translateX(-50%); }
+#sala.gener .any.a { opacity: 0; } #sala.gener .any.b { opacity: .3; }
+#sala .focs { position: absolute; inset: 0; }
+.foc { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; }
+.foc i { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c);
+  transform: rotate(var(--a)) translateY(0); animation: espurna 1.3s cubic-bezier(.15, .8, .3, 1) forwards; }
+@keyframes espurna { 70% { opacity: 1; } to { transform: rotate(var(--a)) translateY(-90px); opacity: 0; } }
+
+/* ---------- les targetes ---------- */
+.reel-newme .slab { background: rgba(8, 26, 21, .95); border-color: rgba(143, 169, 138, .22); transition: border-color .6s, box-shadow .6s, background .8s; }
+.reel-newme .slab.obert { border-color: #8FA98A; box-shadow: 0 0 0 1px #8FA98A, 0 0 50px rgba(143, 169, 138, .2); }
+.reel-newme .slab.hero { border-color: rgba(253, 248, 164, .35); box-shadow: 0 0 70px rgba(242, 180, 90, .12), 0 40px 90px rgba(0, 0, 0, .66); }
+.reel-newme .num { background: #FDF8A4; color: #0E2A22; box-shadow: none; }
+.reel-newme .cp { background: #FDF8A4; color: #0E2A22; box-shadow: 0 0 30px rgba(253, 248, 164, .25); }
+.reel-newme .cp.done { background: #8FA98A; color: #081A15; }
+.reel-newme .step-img img { max-height: none; width: 100%; border-radius: 8px; }
+.reel-newme h1 em, .reel-newme h2 em { color: #FDF8A4; }
+
+/* ---------- la tapa del 31 de desembre ---------- */
+.nit { position: relative; overflow: hidden; border-radius: 12px; }
+.nit .code { height: calc(min(68vh, 660px) - 164px); }
+.nit .tapa { position: absolute; inset: 0; z-index: 3; cursor: ew-resize; user-select: none; -webkit-user-select: none; touch-action: none; --w: 0%; }
+.nit.open .tapa { visibility: hidden; pointer-events: none; }
+.tapa:focus-visible { outline: 3px solid #FDF8A4; outline-offset: -4px; }
+.tapa .desembre { position: absolute; inset: 0; border-radius: 10px; clip-path: inset(0 0 0 var(--w)); display: grid; place-content: center; justify-items: center; gap: 4px;
+  background: radial-gradient(ellipse 70% 50% at 30% 30%, rgba(242, 180, 90, .3), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .025) 0 14px, transparent 14px 28px), linear-gradient(180deg, #1A3D2F, #0B2119); }
+.tapa.passa .desembre, .tapa.passa .vora { transition: clip-path .45s cubic-bezier(.5, 0, .2, 1), left .45s cubic-bezier(.5, 0, .2, 1); }
+.tapa .data { color: #F4EFE6; font: 700 14px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.tapa .rellotge { color: #FDF8A4; font: 800 clamp(44px, 7vw, 74px)/1 "JetBrains Mono", monospace; letter-spacing: -.02em; text-shadow: 0 2px 4px rgba(0, 0, 0, .9), 0 3px 14px rgba(0, 0, 0, .7); }
+.tapa .compte { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); color: #FDF8A4; font: 800 120px/1 Coolvetica, "Manrope", var(--body);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .9), 0 6px 30px rgba(0, 0, 0, .45); opacity: 0; }
+.nit.comptant .rellotge { opacity: 0; }
+.nit.comptant .compte { animation: numero .17s ease-out; opacity: 1; }
+@keyframes numero { from { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+.tapa .vora { position: absolute; top: 0; bottom: 0; left: max(16px, var(--w)); width: 0; z-index: 2; }
+.tapa .vora::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: #FDF8A4; box-shadow: 0 0 16px rgba(253, 248, 164, .8); }
+.tapa .vora i { position: absolute; top: 38%; left: -16px; width: 32px; height: 52px; border-radius: 16px; background: #FDF8A4; box-shadow: 0 4px 18px rgba(0, 0, 0, .5); }
+.tapa .vora i::before, .tapa .vora i::after { content: ""; position: absolute; top: 19px; width: 0; height: 0; border: 7px solid transparent; }
+.tapa .vora i::before { left: 1px; border-right-color: #0E2A22; } .tapa .vora i::after { right: 1px; border-left-color: #0E2A22; }
+.tapa.tocant .vora i { transform: scale(1.1); }
+.tapa .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 18px; display: grid; gap: 8px; justify-items: start;
+  background: linear-gradient(180deg, transparent, rgba(6, 20, 16, .92) 40%); transition: opacity .3s; }
+.tapa.passa .info, .tapa.tocant .info { opacity: 0; }
+.tapa .n { color: #FDF8A4; font: 800 12px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.tapa .creua { min-height: 44px; padding: 11px 26px; border: 0; border-radius: 999px; background: #F4EFE6; color: #081A15; font: 800 15px/1 var(--body); cursor: pointer; }
+.tapa .creua:focus-visible { outline: 3px solid #FDF8A4; outline-offset: 3px; }
+.tapa .ajuda { color: #D5E2D2; font: 600 12px/1.3 var(--body); }
+
+/* ---------- el comptador ---------- */
+#propositos { position: fixed; right: 14px; bottom: 64px; z-index: 40; padding: 10px 14px; border-radius: 8px; background: #081A15; color: #F4EFE6; pointer-events: none;
+  border: 1px solid rgba(253, 248, 164, .35); font: 700 12px/1.3 var(--body); }
+#propositos b { font: 800 24px/1 "JetBrains Mono", monospace; color: #FDF8A4; margin-right: 6px; }
+#propositos.fi { background: #8FA98A; color: #081A15; border-color: #8FA98A; } #propositos.fi b { color: #081A15; }
+
+/* ---------- Woo! ---------- */
+.woo { position: fixed; z-index: 70; transform: translate(-50%, -100%); pointer-events: none; color: #FDF8A4; font: 800 44px/1 Coolvetica, "Manrope", var(--body); letter-spacing: -.04em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .9), 0 3px 14px rgba(0, 0, 0, .72); animation: woo 1.2s cubic-bezier(.2, .9, .3, 1) forwards; }
+@keyframes woo { 0% { transform: translate(-50%, -60%) scale(.5); opacity: 0; } 20% { transform: translate(-50%, -100%) scale(1.1); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%, -160%) scale(1); opacity: 0; } }
+
+/* ---------- regles ---------- */
+.reel-newme .slab.rule { cursor: pointer; }
+.slab.rule .toc { display: inline-block; margin-top: 10px; color: #FDF8A4; font: 700 12px/1 var(--body); letter-spacing: .04em; }
+.reel-newme .slab.rule.feta { border-color: #8FA98A; background: linear-gradient(160deg, rgba(143, 169, 138, .3), rgba(8, 26, 21, .95) 60%); }
+.reel-newme .slab.rule:focus-visible { outline: 3px solid #FDF8A4; outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  #propositos { top: 64px; bottom: auto; right: 10px; padding: 6px 10px; font-size: 11px; } #propositos b { font-size: 16px; }
+}
+@media (max-width: 760px) { #sala .finestra { width: 30vw; right: 8%; } #sala .lampada { width: 56px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  #sala .finestra, #sala .garlanda b { animation: none; }
+  .tapa .desembre, .tapa .vora, #sala .dec, #sala .gen { transition: none; }
+}
